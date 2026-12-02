@@ -1,30 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="990" viewBox="0 0 720 990" role="img" aria-labelledby="title desc">
-<title id="title">短评：申论公文格式示意</title>
-<desc id="desc">围绕一个现象提出并解释观点。格式示意：（标题：依题意及形式确定）；……（引出问题，亮明观点）；一、……（理由或分析）；二、……（材料依据及分析）；……（总结、呼应核心观点）。通用说明列出可不写独立标题的情况； 专项又展示了标题写法，具体依题意判断。 正文抓住一点展开：观点 → 依据 → 分析。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="444" viewBox="0 0 1160 444" role="img" aria-labelledby="title desc">
+<title id="title">短评：附文式：二十五格申论答题卡格式示意</title>
+<desc id="desc">题干已给开头的例题式。讲义通用说明将短评列为可不写独立标题的情形；短评专项又介绍了标题、开头、主体、结尾。 城乡发展题的题干已给开头。参考答案未另列标题、称呼和落款；已给开头在原页呈灰色删除线，讲义未解释标记的用意。</desc>
 <g font-family="Times New Roman, Microsoft YaHei, 微软雅黑, PingFang SC, Hiragino Sans GB, sans-serif">
-<rect width="720" height="990" rx="24" fill="#f0f5f7"/>
-<rect width="720" height="120" rx="24" fill="#1e4155"/>
-<path d="M0 92H720V120H0Z" fill="#1e4155"/>
-<text x="38" y="57" fill="#fff" font-size="40" font-weight="700" text-anchor="start">11  短评</text>
-<text x="40" y="96" fill="#d4eaf0" font-size="26" font-weight="400" text-anchor="start">围绕一个现象提出并解释观点</text>
-<rect x="27" y="137" width="666" height="619" rx="12" fill="#fff" stroke="#c7d6dc" stroke-width="2"/>
-<line x1="58" y1="225" x2="662" y2="225" stroke="#e1e8eb" stroke-width="1"/>
-<line x1="58" y1="289" x2="662" y2="289" stroke="#e1e8eb" stroke-width="1"/>
-<line x1="58" y1="353" x2="662" y2="353" stroke="#e1e8eb" stroke-width="1"/>
-<line x1="58" y1="417" x2="662" y2="417" stroke="#e1e8eb" stroke-width="1"/>
-<line x1="58" y1="481" x2="662" y2="481" stroke="#e1e8eb" stroke-width="1"/>
-<line x1="58" y1="545" x2="662" y2="545" stroke="#e1e8eb" stroke-width="1"/>
-<line x1="58" y1="609" x2="662" y2="609" stroke="#e1e8eb" stroke-width="1"/>
-<line x1="58" y1="673" x2="662" y2="673" stroke="#e1e8eb" stroke-width="1"/>
-<text x="360" y="198" fill="#153e57" font-size="33" font-weight="700" text-anchor="middle">（标题：依题意及形式确定）</text>
-<text x="110" y="268" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">……（引出问题，亮明观点）</text>
-<text x="110" y="332" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">一、……（理由或分析）</text>
-<text x="110" y="396" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">二、……（材料依据及分析）</text>
-<text x="110" y="460" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">……（总结、呼应核心观点）</text>
-<rect x="27" y="777" width="666" height="156" rx="12" fill="#e1f0ed"/>
-<text x="48" y="813" fill="#136259" font-size="27" font-weight="700" text-anchor="start">看图记住</text>
-<text x="48" y="849" fill="#29484a" font-size="27" font-weight="400" text-anchor="start">通用说明列出可不写独立标题的情况；</text>
-<text x="48" y="881" fill="#29484a" font-size="27" font-weight="400" text-anchor="start">专项又展示了标题写法，具体依题意判断。</text>
-<text x="48" y="913" fill="#29484a" font-size="27" font-weight="400" text-anchor="start">正文抓住一点展开：观点 → 依据 → 分析。</text>
-<text x="38" y="968" fill="#526b75" font-size="21" font-weight="400" text-anchor="start">依据：Kiwi 讲义  DAY41 · PDF 260—269｜示意图</text>
+<rect width="1160" height="444" rx="18" fill="#fffdf9"/>
+<text x="105" y="46" font-size="34" font-weight="700" fill="#193b4f">短评：附文式｜题干已给开头的例题式</text>
+<text x="105" y="82" font-size="22" fill="#496370">每行 25 格 · “×”表示占位 · 正文内容按材料填写</text>
+<text x="124.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">1</text>
+<text x="162.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">2</text>
+<text x="200.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">3</text>
+<text x="238.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">4</text>
+<text x="276.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">5</text>
+<text x="314.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">6</text>
+<text x="352.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">7</text>
+<text x="390.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">8</text>
+<text x="428.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">9</text>
+<text x="466.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">10</text>
+<text x="504.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">11</text>
+<text x="542.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">12</text>
+<text x="580.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">13</text>
+<text x="618.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">14</text>
+<text x="656.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">15</text>
+<text x="694.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">16</text>
+<text x="732.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">17</text>
+<text x="770.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">18</text>
+<text x="808.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">19</text>
+<text x="846.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">20</text>
+<text x="884.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">21</text>
+<text x="922.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">22</text>
+<text x="960.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">23</text>
+<text x="998.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">24</text>
+<text x="1036.0" y="123" font-size="13" text-anchor="middle" fill="#a66b64">25</text>
+<g data-row="1" data-role="p" data-start="3" data-end="21">
+<rect x="105" y="142" width="76" height="38" fill="#e8f2ed"/>
+<rect x="105" y="142" width="950" height="38" fill="none" stroke="#b9655f" stroke-width="1.5"/>
+<path d="M 143 142 v 38 M 181 142 v 38 M 219 142 v 38 M 257 142 v 38 M 295 142 v 38 M 333 142 v 38 M 371 142 v 38 M 409 142 v 38 M 447 142 v 38 M 485 142 v 38 M 523 142 v 38 M 561 142 v 38 M 599 142 v 38 M 637 142 v 38 M 675 142 v 38 M 713 142 v 38 M 751 142 v 38 M 789 142 v 38 M 827 142 v 38 M 865 142 v 38 M 903 142 v 38 M 941 142 v 38 M 979 142 v 38 M 1017 142 v 38" stroke="#ca8982" stroke-width="1" fill="none"/>
+<text x="95" y="162.0" font-size="17" text-anchor="end" dominant-baseline="central" fill="#506570">新段空两格</text>
+<text data-col="3" x="200.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">从</text>
+<text data-col="4" x="238.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">上</text>
+<text data-col="5" x="276.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">述</text>
+<text data-col="6" x="314.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">现</text>
+<text data-col="7" x="352.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">象</text>
+<text data-col="8" x="390.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">可</text>
+<text data-col="9" x="428.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">以</text>
+<text data-col="10" x="466.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">看</text>
+<text data-col="11" x="504.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">出</text>
+<text data-col="12" x="542.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">，</text>
+<text data-col="13" x="580.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="14" x="618.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="15" x="656.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">具</text>
+<text data-col="16" x="694.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">有</text>
+<text data-col="17" x="732.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">重</text>
+<text data-col="18" x="770.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">要</text>
+<text data-col="19" x="808.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">意</text>
+<text data-col="20" x="846.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">义</text>
+<text data-col="21" x="884.0" y="162.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">。</text>
+</g>
+<g data-row="2" data-role="p" data-start="3" data-end="15">
+<rect x="105" y="196" width="76" height="38" fill="#e8f2ed"/>
+<rect x="105" y="196" width="950" height="38" fill="none" stroke="#b9655f" stroke-width="1.5"/>
+<path d="M 143 196 v 38 M 181 196 v 38 M 219 196 v 38 M 257 196 v 38 M 295 196 v 38 M 333 196 v 38 M 371 196 v 38 M 409 196 v 38 M 447 196 v 38 M 485 196 v 38 M 523 196 v 38 M 561 196 v 38 M 599 196 v 38 M 637 196 v 38 M 675 196 v 38 M 713 196 v 38 M 751 196 v 38 M 789 196 v 38 M 827 196 v 38 M 865 196 v 38 M 903 196 v 38 M 941 196 v 38 M 979 196 v 38 M 1017 196 v 38" stroke="#ca8982" stroke-width="1" fill="none"/>
+<text x="95" y="216.0" font-size="17" text-anchor="end" dominant-baseline="central" fill="#506570">新段空两格</text>
+<text data-col="3" x="200.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">一</text>
+<text data-col="4" x="238.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">方</text>
+<text data-col="5" x="276.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">面</text>
+<text data-col="6" x="314.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">，</text>
+<text data-col="7" x="352.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="8" x="390.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="9" x="428.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="10" x="466.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="11" x="504.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="12" x="542.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="13" x="580.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="14" x="618.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="15" x="656.0" y="216.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">。</text>
+</g>
+<g data-row="3" data-role="p" data-start="3" data-end="15">
+<rect x="105" y="250" width="76" height="38" fill="#e8f2ed"/>
+<rect x="105" y="250" width="950" height="38" fill="none" stroke="#b9655f" stroke-width="1.5"/>
+<path d="M 143 250 v 38 M 181 250 v 38 M 219 250 v 38 M 257 250 v 38 M 295 250 v 38 M 333 250 v 38 M 371 250 v 38 M 409 250 v 38 M 447 250 v 38 M 485 250 v 38 M 523 250 v 38 M 561 250 v 38 M 599 250 v 38 M 637 250 v 38 M 675 250 v 38 M 713 250 v 38 M 751 250 v 38 M 789 250 v 38 M 827 250 v 38 M 865 250 v 38 M 903 250 v 38 M 941 250 v 38 M 979 250 v 38 M 1017 250 v 38" stroke="#ca8982" stroke-width="1" fill="none"/>
+<text x="95" y="270.0" font-size="17" text-anchor="end" dominant-baseline="central" fill="#506570">新段空两格</text>
+<text data-col="3" x="200.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">另</text>
+<text data-col="4" x="238.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">一</text>
+<text data-col="5" x="276.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">方</text>
+<text data-col="6" x="314.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">面</text>
+<text data-col="7" x="352.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">，</text>
+<text data-col="8" x="390.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="9" x="428.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="10" x="466.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="11" x="504.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="12" x="542.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="13" x="580.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="14" x="618.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="15" x="656.0" y="270.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">。</text>
+</g>
+<g data-row="4" data-role="p" data-start="3" data-end="15">
+<rect x="105" y="304" width="76" height="38" fill="#e8f2ed"/>
+<rect x="105" y="304" width="950" height="38" fill="none" stroke="#b9655f" stroke-width="1.5"/>
+<path d="M 143 304 v 38 M 181 304 v 38 M 219 304 v 38 M 257 304 v 38 M 295 304 v 38 M 333 304 v 38 M 371 304 v 38 M 409 304 v 38 M 447 304 v 38 M 485 304 v 38 M 523 304 v 38 M 561 304 v 38 M 599 304 v 38 M 637 304 v 38 M 675 304 v 38 M 713 304 v 38 M 751 304 v 38 M 789 304 v 38 M 827 304 v 38 M 865 304 v 38 M 903 304 v 38 M 941 304 v 38 M 979 304 v 38 M 1017 304 v 38" stroke="#ca8982" stroke-width="1" fill="none"/>
+<text x="95" y="324.0" font-size="17" text-anchor="end" dominant-baseline="central" fill="#506570">新段空两格</text>
+<text data-col="3" x="200.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">因</text>
+<text data-col="4" x="238.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">此</text>
+<text data-col="5" x="276.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">，</text>
+<text data-col="6" x="314.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">应</text>
+<text data-col="7" x="352.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">继</text>
+<text data-col="8" x="390.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">续</text>
+<text data-col="9" x="428.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">做</text>
+<text data-col="10" x="466.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">好</text>
+<text data-col="11" x="504.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="12" x="542.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="13" x="580.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">工</text>
+<text data-col="14" x="618.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">作</text>
+<text data-col="15" x="656.0" y="324.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">。</text>
+</g>
+<text x="105" y="394" font-size="21" fill="#355c5b">绿色：新段前空两格　　浅黄：日期右侧留四格</text>
+<text x="105" y="426" font-size="19" fill="#65727a">DAY41 · 讲解 PDF 182、264 · 对照页 PDF 269 · 位置示意，具体以题意和考场要求为准</text>
 </g></svg>

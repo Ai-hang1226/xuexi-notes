@@ -118,16 +118,17 @@
 <text data-col="15" x="656.0" y="378.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
 <text data-col="16" x="694.0" y="378.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">。</text>
 </g>
-<g data-row="6" data-role="sign" data-start="16" data-end="21">
+<g data-row="6" data-role="sign" data-start="13" data-end="19">
 <rect x="105" y="412" width="950" height="38" fill="none" stroke="#b9655f" stroke-width="1.5"/>
 <path d="M 143 412 v 38 M 181 412 v 38 M 219 412 v 38 M 257 412 v 38 M 295 412 v 38 M 333 412 v 38 M 371 412 v 38 M 409 412 v 38 M 447 412 v 38 M 485 412 v 38 M 523 412 v 38 M 561 412 v 38 M 599 412 v 38 M 637 412 v 38 M 675 412 v 38 M 713 412 v 38 M 751 412 v 38 M 789 412 v 38 M 827 412 v 38 M 865 412 v 38 M 903 412 v 38 M 941 412 v 38 M 979 412 v 38 M 1017 412 v 38" stroke="#ca8982" stroke-width="1" fill="none"/>
 <text x="95" y="432.0" font-size="17" text-anchor="end" dominant-baseline="central" fill="#506570">署名单位</text>
-<text data-col="16" x="694.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">建</text>
-<text data-col="17" x="732.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">议</text>
-<text data-col="18" x="770.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">人</text>
-<text data-col="19" x="808.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">：</text>
-<text data-col="20" x="846.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
-<text data-col="21" x="884.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="13" x="580.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">建</text>
+<text data-col="14" x="618.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">议</text>
+<text data-col="15" x="656.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">人</text>
+<text data-col="16" x="694.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">：</text>
+<text data-col="17" x="732.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="18" x="770.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="19" x="808.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
 </g>
 <g data-row="7" data-role="date" data-start="11" data-end="21">
 <rect x="903" y="466" width="152" height="38" fill="#fff0d8"/>

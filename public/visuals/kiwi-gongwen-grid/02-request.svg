@@ -137,15 +137,15 @@
 <text data-col="11" x="504.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">批</text>
 <text data-col="12" x="542.0" y="432.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">。</text>
 </g>
-<g data-row="7" data-role="sign" data-start="16" data-end="20">
+<g data-row="7" data-role="sign" data-start="14" data-end="18">
 <rect x="105" y="466" width="950" height="38" fill="none" stroke="#b9655f" stroke-width="1.5"/>
 <path d="M 143 466 v 38 M 181 466 v 38 M 219 466 v 38 M 257 466 v 38 M 295 466 v 38 M 333 466 v 38 M 371 466 v 38 M 409 466 v 38 M 447 466 v 38 M 485 466 v 38 M 523 466 v 38 M 561 466 v 38 M 599 466 v 38 M 637 466 v 38 M 675 466 v 38 M 713 466 v 38 M 751 466 v 38 M 789 466 v 38 M 827 466 v 38 M 865 466 v 38 M 903 466 v 38 M 941 466 v 38 M 979 466 v 38 M 1017 466 v 38" stroke="#ca8982" stroke-width="1" fill="none"/>
 <text x="95" y="486.0" font-size="17" text-anchor="end" dominant-baseline="central" fill="#506570">署名单位</text>
+<text data-col="14" x="618.0" y="486.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="15" x="656.0" y="486.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
 <text data-col="16" x="694.0" y="486.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
-<text data-col="17" x="732.0" y="486.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
-<text data-col="18" x="770.0" y="486.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
-<text data-col="19" x="808.0" y="486.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">单</text>
-<text data-col="20" x="846.0" y="486.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">位</text>
+<text data-col="17" x="732.0" y="486.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">单</text>
+<text data-col="18" x="770.0" y="486.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">位</text>
 </g>
 <g data-row="8" data-role="date" data-start="11" data-end="21">
 <rect x="903" y="520" width="152" height="38" fill="#fff0d8"/>

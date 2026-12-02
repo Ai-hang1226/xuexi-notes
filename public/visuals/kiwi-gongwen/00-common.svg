@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="714" viewBox="0 0 1160 714" role="img" aria-labelledby="title desc">
 <title id="title">通用位置：二十五格申论答题卡格式示意</title>
-<desc id="desc">讲义通用格式位置示意。讲义通用图示：标题居中、称谓顶格、正文另起段空两格；日期在右侧，右边约空四格，单位大致居于日期的“月”字上方。 这张图用于认识位置。是否出现称谓、落款和结语，要根据具体题目、文种及材料决定。</desc>
+<desc id="desc">讲义通用格式位置示意。讲义通用图示：标题居中、称谓顶格、正文另起段空两格；日期在右侧，右边约空四格，单位名称与日期整体的中线对齐。 这张图用于认识位置。是否出现称谓、落款和结语，要根据具体题目、文种及材料决定。</desc>
 <g font-family="Times New Roman, Microsoft YaHei, 微软雅黑, PingFang SC, Hiragino Sans GB, sans-serif">
 <rect width="1160" height="714" rx="18" fill="#fffdf9"/>
 <text x="105" y="46" font-size="34" font-weight="700" fill="#193b4f">通用位置｜讲义通用格式位置示意</text>
@@ -153,15 +153,15 @@
 <text data-col="6" x="314.0" y="486.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">告</text>
 <text data-col="7" x="352.0" y="486.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">。</text>
 </g>
-<g data-row="8" data-role="sign" data-start="16" data-end="20">
+<g data-row="8" data-role="sign" data-start="14" data-end="18">
 <rect x="105" y="520" width="950" height="38" fill="none" stroke="#b9655f" stroke-width="1.5"/>
 <path d="M 143 520 v 38 M 181 520 v 38 M 219 520 v 38 M 257 520 v 38 M 295 520 v 38 M 333 520 v 38 M 371 520 v 38 M 409 520 v 38 M 447 520 v 38 M 485 520 v 38 M 523 520 v 38 M 561 520 v 38 M 599 520 v 38 M 637 520 v 38 M 675 520 v 38 M 713 520 v 38 M 751 520 v 38 M 789 520 v 38 M 827 520 v 38 M 865 520 v 38 M 903 520 v 38 M 941 520 v 38 M 979 520 v 38 M 1017 520 v 38" stroke="#ca8982" stroke-width="1" fill="none"/>
 <text x="95" y="540.0" font-size="17" text-anchor="end" dominant-baseline="central" fill="#506570">署名单位</text>
+<text data-col="14" x="618.0" y="540.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
+<text data-col="15" x="656.0" y="540.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
 <text data-col="16" x="694.0" y="540.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
-<text data-col="17" x="732.0" y="540.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
-<text data-col="18" x="770.0" y="540.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">×</text>
-<text data-col="19" x="808.0" y="540.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">单</text>
-<text data-col="20" x="846.0" y="540.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">位</text>
+<text data-col="17" x="732.0" y="540.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">单</text>
+<text data-col="18" x="770.0" y="540.0" font-size="29" text-anchor="middle" dominant-baseline="central" fill="#1e3442">位</text>
 </g>
 <g data-row="9" data-role="date" data-start="11" data-end="21">
 <rect x="903" y="574" width="152" height="38" fill="#fff0d8"/>

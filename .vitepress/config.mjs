@@ -203,6 +203,7 @@ const sidebar = [
             collapsed: true,
             items: [
               { text: '📖 讲义精读 · 13 种文种格式速查', link: '/shenlun/gongwen-geshi' },
+              { text: '🖼️ 13 类公文格式图解', link: '/shenlun/gongwen-geshi-tu' },
               { text: '📖 讲义方法 → Kiwi 总纲', link: `${kiwi}#五、公文写作-文种和任务决定结构` },
             ],
           },
@@ -403,6 +404,7 @@ const sectionSidebars = {
         { text: '综合分析', link: '/shenlun/zonghe-fenxi' },
         { text: '问题对策', link: '/shenlun/wenti-duice' },
         { text: '公文写作', link: '/shenlun/gongwen-geshi' },
+        { text: '公文格式图解', link: '/shenlun/gongwen-geshi-tu' },
         { text: '文章写作', link: '/shenlun/wenzhang-xiezuo' },
         { text: '评分与进步', link: '/shenlun/scores' },
       ],

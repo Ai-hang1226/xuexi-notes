@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="990" viewBox="0 0 720 990" role="img" aria-labelledby="title desc">
+<title id="title">编者按：申论公文格式示意</title>
+<desc id="desc">对原文作提示、说明或评论。格式示意：；编者按：……（点明写作目的）；……（概括原文的主要信息）；……（解释意义或提出观点）；……（需要时作简短收束）。“编者按：”是起笔标识，可与正文连写。 紧扣原文；一般无需另写称呼与落款。 是介绍、评论还是综合，要看题目要求。</desc>
+<g font-family="Times New Roman, Microsoft YaHei, 微软雅黑, PingFang SC, Hiragino Sans GB, sans-serif">
+<rect width="720" height="990" rx="24" fill="#f0f5f7"/>
+<rect width="720" height="120" rx="24" fill="#1e4155"/>
+<path d="M0 92H720V120H0Z" fill="#1e4155"/>
+<text x="38" y="57" fill="#fff" font-size="40" font-weight="700" text-anchor="start">10  编者按</text>
+<text x="40" y="96" fill="#d4eaf0" font-size="26" font-weight="400" text-anchor="start">对原文作提示、说明或评论</text>
+<rect x="27" y="137" width="666" height="619" rx="12" fill="#fff" stroke="#c7d6dc" stroke-width="2"/>
+<line x1="58" y1="225" x2="662" y2="225" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="289" x2="662" y2="289" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="353" x2="662" y2="353" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="417" x2="662" y2="417" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="481" x2="662" y2="481" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="545" x2="662" y2="545" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="609" x2="662" y2="609" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="673" x2="662" y2="673" stroke="#e1e8eb" stroke-width="1"/>
+<text x="60" y="195" fill="#a15a17" font-size="25" font-weight="400" text-anchor="start">（直接开始，不另列独立标题）</text>
+<text x="110" y="268" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">编者按：……（点明写作目的）</text>
+<text x="110" y="332" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">……（概括原文的主要信息）</text>
+<text x="110" y="396" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">……（解释意义或提出观点）</text>
+<text x="110" y="460" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">……（需要时作简短收束）</text>
+<rect x="27" y="777" width="666" height="156" rx="12" fill="#e1f0ed"/>
+<text x="48" y="813" fill="#136259" font-size="27" font-weight="700" text-anchor="start">看图记住</text>
+<text x="48" y="849" fill="#29484a" font-size="27" font-weight="400" text-anchor="start">“编者按：”是起笔标识，可与正文连写。</text>
+<text x="48" y="881" fill="#29484a" font-size="27" font-weight="400" text-anchor="start">紧扣原文；一般无需另写称呼与落款。</text>
+<text x="48" y="913" fill="#29484a" font-size="27" font-weight="400" text-anchor="start">是介绍、评论还是综合，要看题目要求。</text>
+<text x="38" y="968" fill="#526b75" font-size="21" font-weight="400" text-anchor="start">依据：Kiwi 讲义  DAY40 · PDF 253—259｜示意图</text>
+</g></svg>

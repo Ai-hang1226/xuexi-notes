@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="990" viewBox="0 0 720 990" role="img" aria-labelledby="title desc">
+<title id="title">发言稿：申论公文格式示意</title>
+<desc id="desc">在特定场合面向对象讲话。格式示意：关于……的发言稿；各位……：；大家好！（问候视场合）；……（开场：背景、主题）；一、……（第一个要点）；二、……（第二个要点）；……（重申主题或发出号召）；谢谢大家！（视场合）。称呼、问候和致谢要与实际场合相匹配。 正文分层表达，重点内容依据给定材料。 是否需要标题、署名等，以题目要求为准。</desc>
+<g font-family="Times New Roman, Microsoft YaHei, 微软雅黑, PingFang SC, Hiragino Sans GB, sans-serif">
+<rect width="720" height="990" rx="24" fill="#f0f5f7"/>
+<rect width="720" height="120" rx="24" fill="#1e4155"/>
+<path d="M0 92H720V120H0Z" fill="#1e4155"/>
+<text x="38" y="57" fill="#fff" font-size="40" font-weight="700" text-anchor="start">06  发言稿</text>
+<text x="40" y="96" fill="#d4eaf0" font-size="26" font-weight="400" text-anchor="start">在特定场合面向对象讲话</text>
+<rect x="27" y="137" width="666" height="619" rx="12" fill="#fff" stroke="#c7d6dc" stroke-width="2"/>
+<line x1="58" y1="225" x2="662" y2="225" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="289" x2="662" y2="289" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="353" x2="662" y2="353" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="417" x2="662" y2="417" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="481" x2="662" y2="481" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="545" x2="662" y2="545" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="609" x2="662" y2="609" stroke="#e1e8eb" stroke-width="1"/>
+<line x1="58" y1="673" x2="662" y2="673" stroke="#e1e8eb" stroke-width="1"/>
+<text x="360" y="198" fill="#153e57" font-size="33" font-weight="700" text-anchor="middle">关于……的发言稿</text>
+<text x="60" y="268" fill="#1c4f6a" font-size="32" font-weight="400" text-anchor="start">各位……：</text>
+<text x="110" y="332" fill="#92602b" font-size="32" font-weight="400" text-anchor="start">大家好！（问候视场合）</text>
+<text x="110" y="396" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">……（开场：背景、主题）</text>
+<text x="110" y="460" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">一、……（第一个要点）</text>
+<text x="110" y="524" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">二、……（第二个要点）</text>
+<text x="110" y="588" fill="#263a4b" font-size="32" font-weight="400" text-anchor="start">……（重申主题或发出号召）</text>
+<text x="110" y="652" fill="#92602b" font-size="32" font-weight="400" text-anchor="start">谢谢大家！（视场合）</text>
+<rect x="27" y="777" width="666" height="156" rx="12" fill="#e1f0ed"/>
+<text x="48" y="813" fill="#136259" font-size="27" font-weight="700" text-anchor="start">看图记住</text>
+<text x="48" y="849" fill="#29484a" font-size="27" font-weight="400" text-anchor="start">称呼、问候和致谢要与实际场合相匹配。</text>
+<text x="48" y="881" fill="#29484a" font-size="27" font-weight="400" text-anchor="start">正文分层表达，重点内容依据给定材料。</text>
+<text x="48" y="913" fill="#29484a" font-size="27" font-weight="400" text-anchor="start">是否需要标题、署名等，以题目要求为准。</text>
+<text x="38" y="968" fill="#526b75" font-size="21" font-weight="400" text-anchor="start">依据：Kiwi 讲义  DAY36 · PDF 224—231｜示意图</text>
+</g></svg>

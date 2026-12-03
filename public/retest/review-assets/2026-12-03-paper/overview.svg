@@ -1,18 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 545" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="920" viewBox="0 0 450 460" role="img" aria-labelledby="title desc">
  <title id="title">135题混合卷分模块正确情况</title>
  <desc id="desc">政治理论5/10，常识判断3/10，言语理解21/30，数量关系10/20，判断推理30/45，资料分析17/20。</desc>
- <rect width="1000" height="545" rx="24" fill="#f5f8ff"/>
- <text x="48" y="56" font-family="Microsoft YaHei,sans-serif" font-size="30" font-weight="700" fill="#172554">这套卷子的分模块答对情况</text>
- <text x="48" y="91" font-family="Microsoft YaHei,sans-serif" font-size="19" fill="#475569">86 / 135 题 · 平台 63.7 分 · 1小时57分53秒</text>
- <g font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#1e293b">
-  <text x="48" y="152">政治理论</text><text x="48" y="216">常识判断</text><text x="48" y="280">言语理解</text>
-  <text x="48" y="344">数量关系</text><text x="48" y="408">判断推理</text><text x="48" y="472">资料分析</text>
+ <rect width="450" height="460" rx="18" fill="#f5f8ff"/>
+ <text x="20" y="37" font-family="Microsoft YaHei,sans-serif" font-size="20" font-weight="700" fill="#172554">这套卷子的分模块答对情况</text>
+ <text x="20" y="63" font-family="Microsoft YaHei,sans-serif" font-size="14" fill="#475569">86 / 135 题 · 平台 63.7 分 · 1小时57分53秒</text>
+ <g font-family="Microsoft YaHei,sans-serif" font-size="16" fill="#1e293b">
+  <text x="20" y="111">政治理论</text><text x="20" y="163">常识判断</text><text x="20" y="215">言语理解</text>
+  <text x="20" y="267">数量关系</text><text x="20" y="319">判断推理</text><text x="20" y="371">资料分析</text>
  </g>
- <g fill="#dbe5f7"><rect x="210" y="127" width="500" height="31" rx="15"/><rect x="210" y="191" width="500" height="31" rx="15"/><rect x="210" y="255" width="500" height="31" rx="15"/><rect x="210" y="319" width="500" height="31" rx="15"/><rect x="210" y="383" width="500" height="31" rx="15"/><rect x="210" y="447" width="500" height="31" rx="15"/></g>
- <g fill="#4f6fd5"><rect x="210" y="127" width="250" height="31" rx="15"/><rect x="210" y="191" width="150" height="31" rx="15"/><rect x="210" y="255" width="350" height="31" rx="15"/><rect x="210" y="319" width="250" height="31" rx="15"/><rect x="210" y="383" width="333.33" height="31" rx="15"/><rect x="210" y="447" width="425" height="31" rx="15"/></g>
- <g font-family="Microsoft YaHei,sans-serif" font-size="22" font-weight="700" fill="#172554">
-  <text x="735" y="151">5 / 10　50%</text><text x="735" y="215">3 / 10　30%</text><text x="735" y="279">21 / 30　70%</text>
-  <text x="735" y="343">10 / 20　50%</text><text x="735" y="407">30 / 45　约67%</text><text x="735" y="471">17 / 20　85%</text>
+ <g fill="#dbe5f7"><rect x="111" y="94" width="170" height="22" rx="11"/><rect x="111" y="146" width="170" height="22" rx="11"/><rect x="111" y="198" width="170" height="22" rx="11"/><rect x="111" y="250" width="170" height="22" rx="11"/><rect x="111" y="302" width="170" height="22" rx="11"/><rect x="111" y="354" width="170" height="22" rx="11"/></g>
+ <g fill="#4f6fd5"><rect x="111" y="94" width="85" height="22" rx="11"/><rect x="111" y="146" width="51" height="22" rx="11"/><rect x="111" y="198" width="119" height="22" rx="11"/><rect x="111" y="250" width="85" height="22" rx="11"/><rect x="111" y="302" width="113.33" height="22" rx="11"/><rect x="111" y="354" width="144.5" height="22" rx="11"/></g>
+ <g font-family="Microsoft YaHei,sans-serif" font-size="15" font-weight="700" fill="#172554">
+  <text x="290" y="111">5 / 10　50%</text><text x="290" y="163">3 / 10　30%</text><text x="290" y="215">21 / 30　70%</text>
+  <text x="290" y="267">10 / 20　50%</text><text x="290" y="319">30 / 45　约67%</text><text x="290" y="371">17 / 20　85%</text>
  </g>
- <text x="48" y="518" font-family="Microsoft YaHei,sans-serif" font-size="16" fill="#475569">本图是单次平台表现；模块题量不同，不能直接推断长期能力。</text>
+ <text x="20" y="416" font-family="Microsoft YaHei,sans-serif" font-size="13" fill="#475569">单次平台表现；模块题量不同，</text>
+ <text x="20" y="437" font-family="Microsoft YaHei,sans-serif" font-size="13" fill="#475569">不能直接推断长期能力。</text>
 </svg>

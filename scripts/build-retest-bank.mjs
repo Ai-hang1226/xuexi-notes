@@ -396,7 +396,7 @@ for (const item of JSON.parse(read('retest/fenbi-verified.json')).questions) {
 const reviewUrls = new Set(catalog.map((item) => item.url))
 for (const item of reviewedQuestions.questions) {
   const material = reviewedQuestions.materials[item.materialKey]
-  if (!item.id || !item.reviewUrl || !reviewUrls.has(item.reviewUrl) || !material?.markdown
+  if (!item.id || !item.reviewUrl || !reviewUrls.has(item.reviewUrl) || (item.materialKey && !material?.markdown)
       || !item.sourceUrl || !item.source || !Array.isArray(item.options)) {
     throw new Error('复盘题缺少来源、材料或目录关联：' + (item.id || '未知题目'))
   }
@@ -408,7 +408,7 @@ for (const item of reviewedQuestions.questions) {
     id: item.id, number: item.number, title: item.module + ' · ' + practiceGroup + '第' + item.number + '题', type: item.module, module: item.module,
     correct: item.correct, source: item.source, sourceUrl: item.sourceUrl,
     stemHtml: html(item.stem), options: item.options.map((o) => ({ label: o.label, html: inline(o.text) })),
-    materialTitle: material.title, materialHtml: html(material.markdown),
+    materialTitle: material?.title || '', materialHtml: material ? html(material.markdown) : '',
     reviewUrl: item.reviewUrl, gradingNote: item.gradingNote, origin: '历史错题与复盘',
   }, 'retest/reviewed-questions.json')
   if (!questions.some((question) => question.id === item.id && question.correct === item.correct)) {

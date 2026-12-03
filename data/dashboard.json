@@ -5,27 +5,27 @@
     "days": 158
   },
   "questions": {
-    "total": 221,
+    "total": 262,
     "byType": {
-      "错题": 174,
-      "猜题": 32,
+      "错题": 207,
+      "猜题": 41,
       "答对复习": 14,
-      "不确定": 10,
-      "耗时较长": 44,
+      "不确定": 18,
+      "耗时较长": 58,
       "未作答": 5
     },
     "byModule": {
-      "言语理解": 53,
-      "数量关系": 50,
-      "图形推理": 27,
-      "定义判断": 3,
-      "类比推理": 19,
-      "逻辑判断": 20,
-      "资料分析": 37,
+      "言语理解": 59,
+      "数量关系": 60,
+      "图形推理": 32,
+      "定义判断": 6,
+      "类比推理": 23,
+      "逻辑判断": 30,
+      "资料分析": 40,
       "常识判断": 9,
       "政治理论": 3
     },
-    "pendingVerification": 50,
+    "pendingVerification": 91,
     "awaitingReview": 0
   },
   "quizzes": {
@@ -128,8 +128,8 @@
       "name": "言语理解",
       "link": "/xingce/yanyu-lijie",
       "icon": "🗣️",
-      "沉淀": 53,
-      "progress": 77,
+      "沉淀": 59,
+      "progress": 65,
       "tone": "mid",
       "status": "持续沉淀"
     },
@@ -137,8 +137,8 @@
       "name": "数量关系",
       "link": "/xingce/shuliang-guanxi",
       "icon": "🔢",
-      "沉淀": 50,
-      "progress": 72,
+      "沉淀": 60,
+      "progress": 66,
       "tone": "mid",
       "status": "持续沉淀"
     },
@@ -146,7 +146,7 @@
       "name": "判断推理",
       "link": "/xingce/panduan-tuili",
       "icon": "🧩",
-      "沉淀": 69,
+      "沉淀": 91,
       "progress": 100,
       "tone": "done",
       "status": "沉淀最多"
@@ -155,17 +155,17 @@
       "name": "资料分析",
       "link": "/xingce/ziliao-fenxi",
       "icon": "📊",
-      "沉淀": 37,
-      "progress": 54,
-      "tone": "mid",
-      "status": "持续沉淀"
+      "沉淀": 40,
+      "progress": 44,
+      "tone": "start",
+      "status": "已有积累"
     },
     {
       "name": "政治理论",
       "link": "/xingce/zhengzhi-lilun",
       "icon": "🚩",
       "沉淀": 3,
-      "progress": 4,
+      "progress": 3,
       "tone": "todo",
       "status": "待积累"
     },
@@ -174,7 +174,7 @@
       "link": "/xingce/changshi-panduan",
       "icon": "🌍",
       "沉淀": 9,
-      "progress": 13,
+      "progress": 10,
       "tone": "todo",
       "status": "待积累"
     }

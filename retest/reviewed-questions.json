@@ -24,6 +24,22 @@
     "b3": {
       "title": "第二套材料三｜纸及纸板",
       "markdown": "2023年，我国制浆造纸及纸制品全行业完成纸浆、纸及纸板和纸制品产量合计29139万吨，同比增长2.63%。其中纸及纸板产量12965万吨，与2022年的12425万吨相比同比增长4.35%，增速比2022年扩大了1.71个百分点。\n\n2023年，全国纸及纸板消费量13165万吨，同比增长6.14%，增速比2022年扩大了8.08个百分点；人均年消费量93.37千克，同比增长6.30%。\n\n2023年，全国2567家造纸及纸板生产企业部分经济指标如下：营业收入8019亿元；成品存货440亿元，同比下降7.65%；利润总额269亿元，同比增长3.01%；资产11316亿元，同比增长2.11%；资产负债率58.05%；负债总额6569亿元，同比增长2.82%。\n\n2023年，我国东部地区11个省（区、市）纸及纸板产量为8843万吨，占全国纸及纸板产量比例为68.2%，同比增长5.44%；中部地区8个省占比为19.2%，同比增长2.51%；西部地区12个省（区、市）占比为12.6%，同比增长1.43%。我国有18个省（区、市）纸及纸板产量超过100万吨，产量合计12597万吨，占全国纸及纸板总产量的97.16%。"
+    },
+    "paper-42b1ipr-departments": {
+      "title": "共同材料：候选人",
+      "markdown": "年终某单位评优，拟从所属甲、乙、丙、丁、戊、己、庚、辛8个部门中推选出12名候选人。要求：\n\n（1）甲、乙、丁、辛4部门人数较少，4部门合计推选出2名候选人；\n\n（2）没有合适人选的部门不必勉强推荐，有合适人选的部门至多可以推选出4名候选人；\n\n（3）若甲、丙两部门至少有1个部门推选出候选人，则戊、己、庚3部门至多有1个部门可推选出候选人。"
+    },
+    "paper-42b1ipr-119": {
+      "title": "2013—2022 年亿元以上食品、饮料及烟酒市场成交情况",
+      "markdown": "<img src=\"/retest/review-assets/2026-12-03-paper/q119-material.png\" alt=\"原始统计表\" />"
+    },
+    "paper-42b1ipr-130": {
+      "title": "2022 年 1—5 月全球新能源乘用车企业销量",
+      "markdown": "<img src=\"/retest/review-assets/2026-12-03-paper/q130-material.png\" alt=\"原始统计表\" />"
+    },
+    "paper-42b1ipr-131": {
+      "title": "2024 年一季度文化企业营业收入",
+      "markdown": "2024年一季度，全国规模以上文化及相关产业企业（以下简称“文化企业”）实现营业收入31057亿元，比上年同期增长8.5%；实现利润总额2116亿元；营业收入利润率（实现利润总额／实现营业收入）为6.81%，同比下降0.17个百分点。其中，文化新业态特征较为明显的16个行业小类实现营业收入12633亿元。增速快于全部规模以上文化企业3.4个百分点。\n\n        分产业类型看，文化制造业实现营业收入9240亿元，比上年同期增长5.4%；文化批发和零售业5485亿元，增长6.8%；文化服务业16331亿元，增长10.9%。\n\n        分领域看，文化核心领域实现营业收入20921亿元，比上年同期增长10.3%；文化相关领域实现营业收入10136亿元。\n\n        分行业类别看，新闻信息服务实现营业收入4101亿元，比上年同期增长11.1%；内容创作生产7054亿元，增长12.0%；创意设计服务5219亿元，增长10.4%；文化传播渠道4026亿元，增长6.8%：文化投资运营145亿元，增长10.4%；文化娱乐休闲服务375亿元，增长10.5%；文化辅助生产和中介服务3583亿元，增长7.3%；文化装备生产1378亿元，增长6.0%；文化消费终端生产5175亿元，增长2.7%。\n\n       分区域看，东部地区实现营业收入24759亿元，比上年同期增长9.2%；中部地区3491亿元，增长6.5%；西部地区2524亿元，增长4.9%；东北地区282亿元，增长5.0%。"
     }
   },
   "questions": [
@@ -282,6 +298,909 @@
       "gradingNote": "粉笔回忆版参考，题干、材料和选项按原练习记录；参考答案不等同考试机关公布答案。",
       "legacyUnscored": true,
       "practiceGroup": "第二套"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q32",
+      "number": 32,
+      "module": "言语理解",
+      "source": "粉笔标注2025年天津市公务员录用考试《行测》题（网友回忆版）第31题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "A",
+      "stem": "区块链与人工智能等技术有所不同，其应用的过程是在寻求全局最优解，一定会带来已有管理体系及价值分配模式的改变。如果相应的体制机制等无法适应这种改变，区块链技术的应用将不会展现出应有的技术特性。我国金融市场严重依赖主体信用，即使利用区块链技术匹配了供应链金融场景，商业银行还是要重复线下非区块链流程，有的商业银行如果没有担保函依然不敢服务链上中小企业。此外，区块链技术在金融交易中的增信作用并未得到相应制度激励。\n\n这段文字意在说明：",
+      "options": [
+        {
+          "label": "A",
+          "text": "区块链技术尚未在金融领域发挥出应有价值"
+        },
+        {
+          "label": "B",
+          "text": "区块链技术的应用必将带来管理模式的更新"
+        },
+        {
+          "label": "C",
+          "text": "金融行业需要优化体制机制以匹配区块链技术"
+        },
+        {
+          "label": "D",
+          "text": "商业银行限制了区块链技术在金融领域的应用"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q32",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q33",
+      "number": 33,
+      "module": "言语理解",
+      "source": "粉笔标注2025年国家公务员录用考试《行测》题（地市级网友回忆版）第62题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "A",
+      "stem": "与传统业态相比，新业态顺应多元化、多样化、个性化的产品或服务需求，实现产业与互联网、大数据、云计算、人工智能等新技术深度融合，通过采用新技术和新模式，为市场引入新元素、丰富新场景，促进新岗位、新就业形态不断涌现，创造更多就业机会。新业态既提供新的高技能岗位，扩大对高水平劳动力的需求，又通过带动传统产业转型升级，实现对传统职业和岗位的再造，释放新的就业需求。当前，我国有超2亿灵活就业人员，新就业形态                    。\n\n填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "已经成为吸纳就业的重要“蓄水池”"
+        },
+        {
+          "label": "B",
+          "text": "有助于促进区域间劳动资源的互补与共享"
+        },
+        {
+          "label": "C",
+          "text": "为高技能劳动力流动提供充足机会"
+        },
+        {
+          "label": "D",
+          "text": "是有效缓解重点群体就业压力的“缓冲器”"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q33",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q34",
+      "number": 34,
+      "module": "言语理解",
+      "source": "粉笔标注2026年湖北省公务员录用考试《行测》题（网友回忆版）第55题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "B",
+      "stem": "①一段时间里，长视频葆有一种艺术优越感，认为台网联动就是把影视作品切成片段挪到网上\n\n②这种长短阵营划分实际上是专业作品和民间段子的区分\n\n③但在当今短视频崛起的网络视频生态中，长视频不可再孤芳自赏，而应打开视野，与更多短视频及受众进行联结交流\n\n④剧场化不是让长视频成为网络视听阵营的“孤勇者”，而是在精品化战略基础上思考如何利用短视频为作品铺垫引流\n\n⑤的确，长视频是一种综合艺术，包含文学、戏剧、音乐、歌舞等多种艺术元素\n\n⑥网络视频原无长短之分，只因短视频的崛起，专业生产的影视作品才以长视频的概念区别于用户生产模式的短视频\n\n将以上6个句子重新排列，语序正确的是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "⑥④①②③⑤"
+        },
+        {
+          "label": "B",
+          "text": "④⑥②①⑤③"
+        },
+        {
+          "label": "C",
+          "text": "⑤①②③⑥④"
+        },
+        {
+          "label": "D",
+          "text": "①⑤③②④⑥"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q34",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q35",
+      "number": 35,
+      "module": "言语理解",
+      "source": "粉笔标注2025年云南省公务员录用考试《行测》题（网友回忆版）第36题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "D",
+      "stem": "在机场过安检时，有时会遇到这样的情景：安检人员用一张白色的小纸片在你的手提行李、电子设备，甚至你的衣服上擦拭一遍，再将试纸放入一旁的仪器中。这张白色的小纸片其实是一种专门设计的爆炸物痕量检测纸，用于探测行李或物品表面是否残留有爆炸物的痕迹。它的使用起源于对航空安全的严格要求，尤其是在现代航空业面对的恐怖主义威胁日益增多的背景下，痕量检测技术已成为机场安检系统中的重要组成部分。\n\n这段文字接下来最不可能谈及的是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "爆炸物痕量检测纸的工作原理"
+        },
+        {
+          "label": "B",
+          "text": "安检中使用痕量检测纸的利弊"
+        },
+        {
+          "label": "C",
+          "text": "机场采用痕量检测技术的背景"
+        },
+        {
+          "label": "D",
+          "text": "候机楼发现爆炸物的处置程序"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q35",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q37",
+      "number": 37,
+      "module": "言语理解",
+      "source": "粉笔标注2026年贵州省公务员录用考试《行测》题（网友回忆版）第24题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "B",
+      "stem": "大杜鹃（俗称布谷鸟）不筑巢，而是将卵产在其他鸟类的巢中，幼鸟出生后会将宿主的蛋或幼鸟挤出巢外，        宿主的喂养，其繁殖方式十分独特。2024年，有两只大杜鹃在云南新平县金山丫口鸟类监测环志站被标上环志，先是飞往非洲过冬，后又在俄罗斯的堪察加半岛度夏，        展现出跨越洲际的强大迁徙能力。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "攫取 客观"
+        },
+        {
+          "label": "B",
+          "text": "独占 清晰"
+        },
+        {
+          "label": "C",
+          "text": "骗取 直观"
+        },
+        {
+          "label": "D",
+          "text": "独享 完整"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q37",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q52",
+      "number": 52,
+      "module": "数量关系",
+      "source": "粉笔标注2026年广东省公务员录用考试《行测》题（网友回忆版）第34题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "D",
+      "stem": "3，5，20，4，6，30，7，9，72，12，14，（    ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "143"
+        },
+        {
+          "label": "B",
+          "text": "168"
+        },
+        {
+          "label": "C",
+          "text": "177"
+        },
+        {
+          "label": "D",
+          "text": "182"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q52",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q54",
+      "number": 54,
+      "module": "数量关系",
+      "source": "粉笔标注2026年广东省公务员录用考试《行测》题（网友回忆版）第33题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "A",
+      "stem": "82，68，142，208，342，548，（    ）",
+      "options": [
+        {
+          "label": "A",
+          "text": "882"
+        },
+        {
+          "label": "B",
+          "text": "888"
+        },
+        {
+          "label": "C",
+          "text": "902"
+        },
+        {
+          "label": "D",
+          "text": "908"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q54",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q59",
+      "number": 59,
+      "module": "数量关系",
+      "source": "粉笔标注2022年湖北省选调生招录考试综合知识和行政职业能力测验试卷（网友回忆版）第70题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "B",
+      "stem": "为庆祝北京奥运会，小静和小北分别收集了若干个冬奥会吉祥物冰墩墩的联名款玩偶。若小静给小北三个冰墩墩，则小北的冰墩墩是小静的n倍，若小北给小静n个冰墩墩，则小静的冰墩墩是小北的3倍，假设n为大于3的整数，请问小北和小静共有多少个冰墩墩？",
+      "options": [
+        {
+          "label": "A",
+          "text": "15"
+        },
+        {
+          "label": "B",
+          "text": "16"
+        },
+        {
+          "label": "C",
+          "text": "24"
+        },
+        {
+          "label": "D",
+          "text": "30"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q59",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q62",
+      "number": 62,
+      "module": "数量关系",
+      "source": "粉笔标注2022年重庆市选调优秀大学生到基层工作考试《行测》题第55题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "D",
+      "stem": "甲、乙两个工厂共同完成某项生产任务，如同时开工，需要25天完成。但实际上甲工厂开工1天后停工5天升级生产设备，升级后的效率比开始时提升了50%，结果提前1天完成。问开工时甲工厂的效率是乙工厂的：",
+      "options": [
+        {
+          "label": "A",
+          "text": "2倍"
+        },
+        {
+          "label": "B",
+          "text": "3倍"
+        },
+        {
+          "label": "C",
+          "text": "1/2"
+        },
+        {
+          "label": "D",
+          "text": "1/3"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q62",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q63",
+      "number": 63,
+      "module": "数量关系",
+      "source": "粉笔标注2026年天津市公务员录用考试《行测》题（网友回忆版）第65题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "D",
+      "stem": "维修工小周从13：00开始修理①、②、③、④、⑤共5部手机，15：30修完第3部手机后休息10分钟继续工作，并于17：00完成修理。已知①的修理用时65分钟，②的修理用时比③长10分钟，比④短20分钟，⑤的修理时长是③的2倍，且修理时间均无重合。则他16：20正在修理的手机：",
+      "options": [
+        {
+          "label": "A",
+          "text": "可能是①、②或⑤"
+        },
+        {
+          "label": "B",
+          "text": "可能是③或④"
+        },
+        {
+          "label": "C",
+          "text": "只可能是①"
+        },
+        {
+          "label": "D",
+          "text": "只可能是④"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q63",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q65",
+      "number": 65,
+      "module": "数量关系",
+      "source": "粉笔标注2026年浙江省公务员录用考试《行测》题（B类）（网友回忆版）第65题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "A",
+      "stem": "根据节假日放假规定，当且仅当元旦在周三时，不会形成小长假。问在连续的10年中，这种情况最少会出现多少次？",
+      "options": [
+        {
+          "label": "A",
+          "text": "0"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "2"
+        },
+        {
+          "label": "D",
+          "text": "3"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q65",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q67",
+      "number": 67,
+      "module": "数量关系",
+      "source": "粉笔标注2023年国家公务员录用考试《行测》题（副省级网友回忆版）第74题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "D",
+      "stem": "甲、乙、丙三家科技企业2021年的收入之和比2020年提升了20%。其中甲企业的收入上升了400万元，乙企业的收入下降了100万元且是甲企业收入的一半，丙企业的收入上升了30%且其2020年的收入与甲、乙两企业同年收入之和相同。问2020年甲企业的收入比乙企业高多少万元？",
+      "options": [
+        {
+          "label": "A",
+          "text": "900"
+        },
+        {
+          "label": "B",
+          "text": "1100"
+        },
+        {
+          "label": "C",
+          "text": "400"
+        },
+        {
+          "label": "D",
+          "text": "600"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q67",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q69",
+      "number": 69,
+      "module": "数量关系",
+      "source": "粉笔标注2022年重庆市选调优秀大学生到基层工作考试《行测》题第51题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "C",
+      "stem": "A、B两地分别与某个半径150米的圆形池塘边缘相距100米、且AB的连线经过池塘的圆心，张某从A地出发以1米/秒的速度匀速行走。全程除转向1次外均保持直线行进。问他从A地到B地的最短用时在以下哪个范围内？",
+      "options": [
+        {
+          "label": "A",
+          "text": "不到9分30秒"
+        },
+        {
+          "label": "B",
+          "text": "9分30秒~10分之间"
+        },
+        {
+          "label": "C",
+          "text": "10分~10分30秒之间"
+        },
+        {
+          "label": "D",
+          "text": "10分30秒以上"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q69",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q70",
+      "number": 70,
+      "module": "数量关系",
+      "source": "粉笔标注2026年天津市公务员录用考试《行测》题（网友回忆版）第52题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "A",
+      "stem": "小陈连续6天看一本书，每天看整数页，且每天看的页数都比上一天多。已知前3天看的页数正好是连续的自然数，第6天看的页数等于第4、5天之和，第5天的页数等于第1、2、3天之和。若6天一共看了100页，则第4天看了多少页？",
+      "options": [
+        {
+          "label": "A",
+          "text": "14"
+        },
+        {
+          "label": "B",
+          "text": "15"
+        },
+        {
+          "label": "C",
+          "text": "16"
+        },
+        {
+          "label": "D",
+          "text": "17"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q70",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q77",
+      "number": 77,
+      "module": "判断推理",
+      "source": "粉笔标注2023年山东省公务员录用考试《行测》试题（网友回忆版）第62题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "B",
+      "stem": "文学：古代文学：古代小说",
+      "options": [
+        {
+          "label": "A",
+          "text": "花：花苞：花蕊"
+        },
+        {
+          "label": "B",
+          "text": "科学：基础科学：数学"
+        },
+        {
+          "label": "C",
+          "text": "地球：亚洲：中国"
+        },
+        {
+          "label": "D",
+          "text": "全日制大学生：大学生：学生"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q77",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q79",
+      "number": 79,
+      "module": "判断推理",
+      "source": "粉笔标注2026年贵州省公务员录用考试《行测》题（网友回忆版）第75题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "D",
+      "stem": "江山：画卷",
+      "options": [
+        {
+          "label": "A",
+          "text": "琴弦：心声"
+        },
+        {
+          "label": "B",
+          "text": "节气：农事"
+        },
+        {
+          "label": "C",
+          "text": "火药：军事"
+        },
+        {
+          "label": "D",
+          "text": "春雨：甘露"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q79",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q81",
+      "number": 81,
+      "module": "判断推理",
+      "source": "粉笔标注2026年国家公务员录用考试《行测》题（副省级网友回忆版）第85题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "B",
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定的规律性：\n\n<img src=\"/retest/review-assets/2026-12-03-paper/q81.png\" alt=\"第81题原题图及图中选项\" />",
+      "options": [
+        {
+          "label": "A",
+          "text": "A"
+        },
+        {
+          "label": "B",
+          "text": "B"
+        },
+        {
+          "label": "C",
+          "text": "C"
+        },
+        {
+          "label": "D",
+          "text": "D"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q81",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q83",
+      "number": 83,
+      "module": "判断推理",
+      "source": "粉笔标注2023年深圳市考公务员录用考试《行测》试题（网友回忆版）第29题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "B",
+      "stem": "从所给的四个选项中，选择最合适的一个填入问号处，使之呈现一定规律性。\n\n<img src=\"/retest/review-assets/2026-12-03-paper/q83.png\" alt=\"第83题原题图及图中选项\" />",
+      "options": [
+        {
+          "label": "A",
+          "text": "A"
+        },
+        {
+          "label": "B",
+          "text": "B"
+        },
+        {
+          "label": "C",
+          "text": "C"
+        },
+        {
+          "label": "D",
+          "text": "D"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q83",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q84",
+      "number": 84,
+      "module": "判断推理",
+      "source": "粉笔标注2025年甘肃公务员录用考试《行测》题（网友回忆版）第75题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "A",
+      "stem": "下面为15个白色块和3个黑色块立体图的左视图和主视图，那么俯视图应该是（    ）。\n\n<img src=\"/retest/review-assets/2026-12-03-paper/q84.png\" alt=\"第84题原题图及图中选项\" />",
+      "options": [
+        {
+          "label": "A",
+          "text": "A"
+        },
+        {
+          "label": "B",
+          "text": "B"
+        },
+        {
+          "label": "C",
+          "text": "C"
+        },
+        {
+          "label": "D",
+          "text": "D"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q84",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q86",
+      "number": 86,
+      "module": "判断推理",
+      "source": "粉笔标注2026年四川省考/选调公务员录用考试《行测》试题（网友回忆版）第60题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "C",
+      "stem": "左图给定的是纸盒的外表面，下列哪一项能由它所折叠而成？\n\n<img src=\"/retest/review-assets/2026-12-03-paper/q86.png\" alt=\"第86题原题图及图中选项\" />",
+      "options": [
+        {
+          "label": "A",
+          "text": "A"
+        },
+        {
+          "label": "B",
+          "text": "B"
+        },
+        {
+          "label": "C",
+          "text": "C"
+        },
+        {
+          "label": "D",
+          "text": "D"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q86",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q88",
+      "number": 88,
+      "module": "判断推理",
+      "source": "粉笔标注2025年江苏省公务员录用考试《行测》题（C类）（网友回忆版）第86题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "D",
+      "stem": "左边给定的图形是由右边哪些图形拼合（只可平移，不可旋转和翻转）而成的？\n\n<img src=\"/retest/review-assets/2026-12-03-paper/q88.png\" alt=\"第88题原题图及图中选项\" />",
+      "options": [
+        {
+          "label": "A",
+          "text": "①②③④"
+        },
+        {
+          "label": "B",
+          "text": "①②③⑤"
+        },
+        {
+          "label": "C",
+          "text": "②③④⑤"
+        },
+        {
+          "label": "D",
+          "text": "①③④⑤"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q88",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q93",
+      "number": 93,
+      "module": "判断推理",
+      "source": "粉笔标注2022年四川省公务员录用考试《行测》题（网友回忆版）第84题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "A",
+      "stem": "在年终考评中，黄某带领的团队7人中有4人被评为优秀，已知：\n\n(1)黄、丁、陈3人中有2人是优秀；\n\n(2)李、杨、肖、贾4人中有2人是优秀；\n\n(3)如果杨、贾两人中有人被评为优秀的，则陈也是优秀。\n\n根据以上陈述，可以得出以下哪项？",
+      "options": [
+        {
+          "label": "A",
+          "text": "陈、肖中至少有1人被评为优秀"
+        },
+        {
+          "label": "B",
+          "text": "黄、李中至少有1人被评为优秀"
+        },
+        {
+          "label": "C",
+          "text": "丁、肖中至少有1人被评为优秀"
+        },
+        {
+          "label": "D",
+          "text": "丁、李中至少有1人被评为优秀"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q93",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q94",
+      "number": 94,
+      "module": "判断推理",
+      "source": "粉笔标注2023年陕西省公务员录用考试《行测》题（网友回忆版）第88题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "D",
+      "stem": "某班级拟更换班主任，甲、乙、丙、丁、戊五位同学分别从不同渠道打听到这位新班主任的情况。五人打听到的情况如下：\n\n甲：姓王，女老师，33岁，来自于铁一中\n\n乙：姓张，男老师，31岁，来自于高新一中\n\n丙：姓李，女老师，33岁，来自于铁一中\n\n丁：姓刘，男老师，31岁，来自于交大附中\n\n戊：姓张，男老师，32岁，来自于铁一中\n\n事实上，这位新班主任的情况已经涵盖在以上五位同学的陈述中，而且这五位同学的消息都仅有一项是正确的。那么，这位新班主任的姓是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "王"
+        },
+        {
+          "label": "B",
+          "text": "张"
+        },
+        {
+          "label": "C",
+          "text": "李"
+        },
+        {
+          "label": "D",
+          "text": "刘"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q94",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q95",
+      "number": 95,
+      "module": "判断推理",
+      "source": "粉笔标注2023年上海市公务员录用考试《行测》题（A类）（网友回忆版）第89题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "A",
+      "stem": "根据上述信息，可以得出下列        项中的两个部门均推选出了候选人。",
+      "options": [
+        {
+          "label": "A",
+          "text": "戊和己"
+        },
+        {
+          "label": "B",
+          "text": "庚和辛"
+        },
+        {
+          "label": "C",
+          "text": "乙和丙"
+        },
+        {
+          "label": "D",
+          "text": "戊和丁"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q95",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。",
+      "materialKey": "paper-42b1ipr-departments"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q96",
+      "number": 96,
+      "module": "判断推理",
+      "source": "粉笔标注2023年上海市公务员录用考试《行测》题（A类）（网友回忆版）第90题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "C",
+      "stem": "若丙和戊两部门合计推选出2名候选人，则可以得出下列        项。",
+      "options": [
+        {
+          "label": "A",
+          "text": "甲和乙两部门合计推选出2名候选人"
+        },
+        {
+          "label": "B",
+          "text": "戊和辛两部门合计推选出3名候选人"
+        },
+        {
+          "label": "C",
+          "text": "丙和己两部门合计推选出4名候选人"
+        },
+        {
+          "label": "D",
+          "text": "己和辛两部门合计推选出5名候选人"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q96",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。",
+      "materialKey": "paper-42b1ipr-departments"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q97",
+      "number": 97,
+      "module": "判断推理",
+      "source": "粉笔标注2022年云南公务员录用考试《行测》题（网友回忆版）第85题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "B",
+      "stem": "日前，某区物价管理部门修改了停车费收费方案和标准，将机动车停车位收费价格上调了50%，并把部分原来免费的车位也纳入了收费管理，同时对新能源车免收停车费，这样能够增加车位的流动性，根治部分车主久占车位的乱象，有效缓解交通压力。\n\n以下哪项如果为真，最能支持上述方案？",
+      "options": [
+        {
+          "label": "A",
+          "text": "该方案通过网络征求了广大市民的意见和建议"
+        },
+        {
+          "label": "B",
+          "text": "停车费收费方案调整后大大提升了车位空置率"
+        },
+        {
+          "label": "C",
+          "text": "增加后的停车费标准仅与相邻城市的标准持平"
+        },
+        {
+          "label": "D",
+          "text": "提高燃油机动车使用成本市民会购买新能源车"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q97",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。空置率与周转率并不等同，本选项仅提供有限间接支持。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q99",
+      "number": 99,
+      "module": "判断推理",
+      "source": "粉笔标注2023年江苏省公务员录用考试《行测》题（B类）（网友回忆版）第98题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "B",
+      "stem": "在一些网络平台的讨论区，许多人常用“幼齿化”的语言（如“爱了”“醉了”等）来讨论严肃的问题，这种表达方式常能够引起人们的好感。然而，有专家认为，在面对严肃问题时，人们更应该使用冷静、审慎的话语来讨论。\n\n以下哪项如果为真，最能支持上述专家的观点？",
+      "options": [
+        {
+          "label": "A",
+          "text": "人在现实生活中需要舒展情绪，许多人际关系也需要情感润滑，而“幼齿化”的语言恰能表达这些情绪和情感"
+        },
+        {
+          "label": "B",
+          "text": "只靠情绪或情感无助于提出具体有效的解决方案，只有依靠理性的论证，才能把握问题的本质"
+        },
+        {
+          "label": "C",
+          "text": "“幼齿化”的语言表面上能引起人们的共鸣，但实际上正好是使用者不理性思考的证明"
+        },
+        {
+          "label": "D",
+          "text": "有些人刚开始会受到“幼齿化”语言的吸引，一旦发现问题的严肃性，这些“幼齿化”语言便远远不够了"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q99",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q100",
+      "number": 100,
+      "module": "判断推理",
+      "source": "粉笔标注2026年广东省公务员录用考试《行测》题（网友回忆版）第61题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "B",
+      "stem": "绿化率高的小区，居民幸福感强。居民幸福感强的小区，环境卫生状况好。因此，绿化率高的小区环境卫生状况好。\n\n下列选项与上述推理的逻辑结构最为相似的是（    ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "粉尘浓度高的区域遇明火易发生爆炸，易发生爆炸的区域都应严禁烟火。因此粉尘浓度不高的区域无需禁止烟火"
+        },
+        {
+          "label": "B",
+          "text": "员工满意度较高的公司离职率较低，而绩效考核合理的公司员工满意度较高。因此绩效考核合理的公司离职率较低"
+        },
+        {
+          "label": "C",
+          "text": "利润增长快的企业都进行了技术创新，这是因为企业通过技术创新可以提高生产效率，而生产效率的提高可以促进利润增长"
+        },
+        {
+          "label": "D",
+          "text": "双减政策的落实减轻了学生的学习压力，课外活动时间的增加也减轻了学生的学习压力。因此，课外活动时间的增加体现了双减政策的落实"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q100",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q104",
+      "number": 104,
+      "module": "判断推理",
+      "source": "粉笔标注2024年山东省公务员录用考试《行测》试题（网友回忆版）第98题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "B",
+      "stem": "外来物种入侵已成为当前急需解决的生态环境问题，在国内环境下，由于外来物种没有天敌，放生或弃养的鳄雀鳝已对相关水域水生生物多样性以及生态安全造成重大影响。捕捞鳄雀鳝已成为相当棘手的问题。对此，有人认为，可以通过从国外引进天敌来制约外来物种。\n\n以下哪项如果为真，最能反驳上述结论？",
+      "options": [
+        {
+          "label": "A",
+          "text": "外来物种的天敌并不适宜中国国内的生存环境"
+        },
+        {
+          "label": "B",
+          "text": "引入外来物种的天敌将对国内生态环境造成更大破坏"
+        },
+        {
+          "label": "C",
+          "text": "外来物种天敌的引入需要经过复杂的论证"
+        },
+        {
+          "label": "D",
+          "text": "我国每年对外来物种入侵的治理投入难以估算"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q104",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q119",
+      "number": 119,
+      "module": "资料分析",
+      "source": "粉笔标注2024年辽宁省公务员录用考试《行测》题（网友回忆版）第114题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "C",
+      "stem": "2016-2018年，全国亿元以上茶叶市场成交总额占食品、饮料及烟酒市场成交总额的比重为：",
+      "options": [
+        {
+          "label": "A",
+          "text": "不到15%"
+        },
+        {
+          "label": "B",
+          "text": "15%-20%"
+        },
+        {
+          "label": "C",
+          "text": "20%-25%"
+        },
+        {
+          "label": "D",
+          "text": "超过25%"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q119",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。",
+      "materialKey": "paper-42b1ipr-119"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q131",
+      "number": 131,
+      "module": "资料分析",
+      "source": "粉笔标注2026年四川省考/选调公务员录用考试《行测》试题（网友回忆版）第96题",
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "correct": "A",
+      "stem": "2024年第一季度，东部地区规模以上文化企业实现营业收入同比增量约占全国规模以上文化企业营业收入同比增量的：",
+      "options": [
+        {
+          "label": "A",
+          "text": "86%"
+        },
+        {
+          "label": "B",
+          "text": "79%"
+        },
+        {
+          "label": "C",
+          "text": "73%"
+        },
+        {
+          "label": "D",
+          "text": "68%"
+        }
+      ],
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q131",
+      "gradingNote": "粉笔原练习参考答案；原题来源和回忆版标注以平台为准，不等同考试机关公布的官方答案。",
+      "materialKey": "paper-42b1ipr-131"
     }
   ],
   "existingLinks": [
@@ -368,7 +1287,70 @@
       "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_41jc4o9?routecs=xingce&examcatid=1000187",
       "sourceNote": "粉笔回忆版参考；本次与旧记录的地区卷别标注不同，题干、选项、材料和参考答案一致，地区卷别待核。",
       "legacyUnscored": true
+    },
+    {
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q43",
+      "questionId": "q27",
+      "correct": "B",
+      "stem": "中国人对地域文化的执着，或许从对“籍贯”的强调中            。每个人一出生，就要标记出“籍贯”，从此它成为伴随人一生的身份信息。籍贯，不仅是简单的地理坐标，更是家族历史、文化基因的        。陌生人初次见面，“你是哪里人”的询问，本质上是对地域文化背后情感联结与身份认同的        。\n\n依次填入画横线部分最恰当的一项是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "见微知著 传承 探讨"
+        },
+        {
+          "label": "B",
+          "text": "可见一斑 承载 探寻"
+        },
+        {
+          "label": "C",
+          "text": "略知一二 延续 追究"
+        },
+        {
+          "label": "D",
+          "text": "以偏概全 印记 追寻"
+        }
+      ],
+      "sourceUrl": "https://spa.fenbi.com/ti/exam/solution/1_1_42b1ipr?routecs=xingce&examcatid=1000187",
+      "sourceNote": "题面和答案与既有题相同；粉笔本卷标注贵州，既有记录标注福建，来源地区待核。"
     }
   ],
-  "deferred": []
+  "deferred": [
+    {
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q51",
+      "reason": "粉笔标注为模拟卷，用户后续只做真题；保留历史复盘，不进入自动判分练习。"
+    },
+    {
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q72",
+      "reason": "作品与人物的次级比较存在争议，平台标注有争议，唯一判分依据待核。"
+    },
+    {
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q76",
+      "reason": "社区治理与基层自治、业主议事的关系存在未决争议，参考 A 尚不足以排除 D。"
+    },
+    {
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q102",
+      "reason": "设备测量人体动作不必然削弱公司控制，粉笔参考 C 推理有缺口，待核。"
+    },
+    {
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q105",
+      "reason": "动物模型海马体损伤不能必然推出人群痴呆风险，粉笔参考 D 推理有缺口。"
+    },
+    {
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q108",
+      "reason": "本人接受粉笔参考 A，③和④是否构成乞题仍存在未决分歧，暂缓判分。"
+    },
+    {
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q112",
+      "reason": "参考 C，但 A 中孩子吃得多是否满足价值高估条件仍需核验。"
+    },
+    {
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q113",
+      "reason": "平台 D 的愿望理解及 B 的反事实联系存在争议，暂缓判分。"
+    },
+    {
+      "reviewUrl": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q130",
+      "reason": "粉笔标注为模拟卷，用户后续只做真题；保留历史复盘，不进入自动判分练习。"
+    }
+  ]
 }

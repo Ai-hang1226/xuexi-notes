@@ -1,6 +1,6 @@
 {
-  "sourceRecords": 203,
-  "mappedRecords": 186,
+  "sourceRecords": 244,
+  "mappedRecords": 218,
   "unavailableReviews": [
     {
       "id": "2026-11-04-jiangsu-a-assessment-q7",
@@ -179,6 +179,101 @@
       "date": "2026-10-07",
       "url": "/cuotiben/资料分析专项复盘-2026-10-07#data-15",
       "status": "题源待补充"
+    },
+    {
+      "id": "2026-12-03-42b1ipr-q51",
+      "title": "混合卷第51题｜数字推理：幂与修正项",
+      "types": [
+        "错题",
+        "猜题"
+      ],
+      "date": "2026-12-03",
+      "url": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q51",
+      "status": "待核对"
+    },
+    {
+      "id": "2026-12-03-42b1ipr-q72",
+      "title": "混合卷第72题｜作品与人物：题源争议",
+      "types": [
+        "错题",
+        "猜题",
+        "不确定"
+      ],
+      "date": "2026-12-03",
+      "url": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q72",
+      "status": "待核对"
+    },
+    {
+      "id": "2026-12-03-42b1ipr-q76",
+      "title": "混合卷第76题｜社区治理与基层自治",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "url": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q76",
+      "status": "待核对"
+    },
+    {
+      "id": "2026-12-03-42b1ipr-q102",
+      "title": "混合卷第102题｜元宇宙控制风险：答案疑点",
+      "types": [
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "url": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q102",
+      "status": "待核对"
+    },
+    {
+      "id": "2026-12-03-42b1ipr-q105",
+      "title": "混合卷第105题｜动物实验与人群风险",
+      "types": [
+        "不确定",
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "url": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q105",
+      "status": "待核对"
+    },
+    {
+      "id": "2026-12-03-42b1ipr-q108",
+      "title": "混合卷第108题｜乞题与预设结论",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "url": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q108",
+      "status": "待核对"
+    },
+    {
+      "id": "2026-12-03-42b1ipr-q112",
+      "title": "混合卷第112题｜选非与鸡蛋理论",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "url": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q112",
+      "status": "待核对"
+    },
+    {
+      "id": "2026-12-03-42b1ipr-q113",
+      "title": "混合卷第113题｜反事实条件与愿望",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "url": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q113",
+      "status": "待核对"
+    },
+    {
+      "id": "2026-12-03-42b1ipr-q130",
+      "title": "混合卷第130题｜单月与累计：五倍比较",
+      "types": [
+        "错题",
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "url": "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q130",
+      "status": "待核对"
     }
   ],
   "questions": [
@@ -2064,6 +2159,372 @@
         "/cuotiben/数量关系专项复盘-2026-11-23#q4"
       ],
       "reenteredReviewDate": "2026-11-23"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q100",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q100"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q104",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q104"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q119",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q119"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q131",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q131"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q32",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q32"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q33",
+      "types": [
+        "不确定",
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q33"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q34",
+      "types": [
+        "错题",
+        "猜题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q34"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q35",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q35"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q37",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q37"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q52",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q52"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q54",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q54"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q59",
+      "types": [
+        "错题",
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q59"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q62",
+      "types": [
+        "错题",
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q62"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q63",
+      "types": [
+        "错题",
+        "猜题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q63"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q65",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q65"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q67",
+      "types": [
+        "错题",
+        "猜题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q67"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q69",
+      "types": [
+        "错题",
+        "猜题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q69"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q70",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q70"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q77",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q77"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q79",
+      "types": [
+        "错题",
+        "猜题",
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q79"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q81",
+      "types": [
+        "不确定",
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q81"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q83",
+      "types": [
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q83"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q84",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q84"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q86",
+      "types": [
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q86"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q88",
+      "types": [
+        "错题",
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q88"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q93",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q93"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q94",
+      "types": [
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q94"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q95",
+      "types": [
+        "错题",
+        "猜题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q95"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q96",
+      "types": [
+        "猜题",
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q96"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q97",
+      "types": [
+        "错题",
+        "耗时较长"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q97"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "fenbi-review-20261203-42b1ipr-q99",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q99"
+      ],
+      "reenteredReviewDate": "2026-12-03"
+    },
+    {
+      "id": "q27",
+      "types": [
+        "错题"
+      ],
+      "date": "2026-12-03",
+      "reviewUrls": [
+        "/cuotiben/135题混合卷综合复盘-2026-12-03#paper-q43"
+      ],
+      "reenteredReviewDate": "2026-12-03"
     },
     {
       "id": "site-706e68207f793929",

@@ -2,10 +2,13 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import skillPool from './xingcezhenti-pool.json'
+import topicPractice from './topic-practice.json'
+import OriginalFigure from '../.vitepress/theme/components/OriginalFigure.vue'
 import RecordBackup from './components/RecordBackup.vue'
 import { getAnswerEvidence } from './question-evidence.js'
 import { createQuestionClock } from './question-clock.js'
 import { countCleanCorrectStreak } from './review-priority-logic.mjs'
+import { buildKnownQuestions, topicQuestionIsKnown } from './topic-practice.mjs'
 import { saveStudyAttempt, syncCurrentDeviceInBackground } from './sync/study-records.js'
 import { fetchSkillQuestions, normalizeQuestionText } from '../scripts/xingcezhenti-runtime.mjs'
 
@@ -44,6 +47,9 @@ const confirmSubmit = ref(false)
 const storageWarning = ref(false)
 const loadingQuiz = ref(false)
 const poolNotice = ref('')
+const topicPanelOpen = ref(false)
+const selectedTopic = ref('')
+const topicMessage = ref('')
 let timer = null
 let recordSyncTimer = null
 let initialSyncTimer = null
@@ -138,10 +144,15 @@ const elapsedSeconds = computed(() => startedAt.value
   ? Math.max(0, Math.floor(((submittedAt.value || now.value) - startedAt.value) / 1000))
   : 0)
 const progress = computed(() => Math.round((answeredCount.value / activeQuestionCount.value) * 100))
-const availableQuestions = computed(() => [
-  ...questions.value,
-  ...Object.values(questionArchive.value).filter((question) => !questions.value.some((item) => item.id === question.id)),
-])
+const availableQuestions = computed(() => {
+  // 云端历史快照只保存纯文字；已作答的固定题源优先恢复完整题图与材料。
+  const restoredTopicQuestions = topicPractice.entries
+    .map((entry) => ({ ...entry.question, relatedReviewUrls: [entry.reviewUrl] }))
+    .filter((question) => questionHistory.value[question.id]?.length && !questions.value.some((item) => item.id === question.id))
+  const fullQuestions = [...questions.value, ...restoredTopicQuestions]
+  const ids = new Set(fullQuestions.map((question) => question.id))
+  return [...fullQuestions, ...Object.values(questionArchive.value).filter((question) => !ids.has(question.id))]
+})
 const availableRealQuestions = computed(() => availableQuestions.value.filter(isEligibleRealQuestion))
 const reviewPriorityCount = computed(() => availableRealQuestions.value.filter(isReviewPriority).length)
 const mistakeRecords = computed(() => availableQuestions.value
@@ -467,7 +478,7 @@ async function startQuiz(scope = 'mixed') {
   }
 }
 
-function startMistakeReview(question) {
+function startMistakeReview(question, scope = 'mixed') {
   selectedQuestions.value = [question]
   answers.value = {}
   uncertainAnswers.value = {}
@@ -476,11 +487,35 @@ function startMistakeReview(question) {
   submittedAt.value = 0
   mistakeResult.value = null
   confirmSubmit.value = false
-  currentRunScope.value = 'mixed'
+  currentRunScope.value = scope
   questionClock.reset()
   mode.value = 'mistake-answer'
   questionClock.select(question.id)
   scrollToTop()
+}
+
+async function startTopicPractice() {
+  const entry = topicPractice.entries.find((item) => item.topic === selectedTopic.value)
+  topicMessage.value = ''
+  if (!entry || loadingQuiz.value || !recordDataReady.value) return
+  loadingQuiz.value = true
+  try {
+    const catalogue = (await import('./full-catalog.json')).default
+    const pastSnapshots = Object.values(questionHistory.value).flatMap((items) => items.map((item) => item.question).filter(Boolean))
+    const known = buildKnownQuestions(
+      [...questions.value, ...Object.values(questionArchive.value), ...pastSnapshots, ...(catalogue.entries || [])],
+      [...Object.keys(questionHistory.value), ...Object.keys(mistakeCounts.value), ...historicalReviewById.keys()],
+    )
+    if (topicQuestionIsKnown(entry.question, known)) {
+      topicMessage.value = '这道题已在当前读取到的站内题库或作答记录中；本考点暂没有其他已核验题，请换一个考点。'
+      return
+    }
+    startMistakeReview({ ...entry.question, relatedReviewUrls: [entry.reviewUrl] }, 'topic-new')
+  } catch {
+    topicMessage.value = '暂时无法检查已有题目记录，未开始本题；请检查网络后重试。'
+  } finally {
+    loadingQuiz.value = false
+  }
 }
 
 function selectAnswer(label) {
@@ -580,8 +615,9 @@ function submitMistakeReview() {
     finishedAt: new Date(submittedAt.value).toISOString(),
   }
   const id = `${submittedAt.value}-${Math.random().toString(36).slice(2, 8)}`
-  recordQuestionAttempt(result, id, '单题复测', result.durationSeconds)
+  recordQuestionAttempt(result, id, currentRunScope.value === 'topic-new' ? '同考点真题' : '单题复测', result.durationSeconds)
   if (!result.isCorrect) mistakeCounts.value = { ...mistakeCounts.value, [question.id]: (mistakeCounts.value[question.id] || 0) + 1 }
+  if (isSkillQuestion(question)) questionArchive.value = { ...questionArchive.value, [question.id]: question }
   mistakeResult.value = result
   persistLocalRecords()
   saveStudyAttempt({
@@ -595,6 +631,7 @@ function submitMistakeReview() {
       questionId: result.id,
       question: snapshotQuestion(result),
       answer: questionHistory.value[result.id]?.at(-1),
+      practiceScope: currentRunScope.value === 'topic-new' ? 'topic-new' : 'retest',
     },
   })
   mode.value = 'mistake-result'
@@ -647,7 +684,7 @@ function readLocalRecords() {
         id,
         Array.isArray(rows) ? rows.map((row) => ({
           ...row,
-          durationScope: row.durationScope || (row.kind === '单题复测' ? 'question' : 'round'),
+          durationScope: row.durationScope || (['单题复测', '同考点真题'].includes(row.kind) ? 'question' : 'round'),
           isUncertain: Boolean(row.isUncertain),
           isSlow: Boolean(row.isSlow),
         })) : [],
@@ -709,6 +746,17 @@ function formatHtml(html = '') {
     const cleanUrl = url.split(',')[0].trim().split(/\s+/)[0]
     return `${attribute}=${quote}${baseInHtmlUrl(cleanUrl)}${quote}`
   })
+}
+
+function isTopicFigure(question) {
+  return question?.sourceQid === '11367773' || question?.id === 'xingce-11367773'
+}
+
+function questionStemForDisplay(question) {
+  const html = question?.stemHtml || ''
+  return isTopicFigure(question)
+    ? html.replace(/<p>\s*<img\b[^>]*qid-11367773\.png[^>]*>\s*<\/p>/i, '')
+    : html
 }
 
 function formatDuration(seconds) {
@@ -790,6 +838,10 @@ onMounted(() => {
   document.addEventListener('visibilitychange', syncQuestionClock)
   document.addEventListener('visibilitychange', syncAccountOnFocus)
   const params = new URLSearchParams(window.location.search)
+  if (topicPractice.entries.some((item) => item.topic === params.get('topic'))) {
+    selectedTopic.value = params.get('topic')
+    topicPanelOpen.value = true
+  }
   const scope = params.get('scope') === 'pending-originals' ? 'pending-originals' : 'mixed'
   if (params.get('start') === '1') {
     window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.hash}`)
@@ -821,14 +873,27 @@ onBeforeUnmount(() => {
           <button class="button button--primary" type="button" :disabled="loadingQuiz" @click="startQuiz('mixed')">{{ loadingQuiz ? '正在组 20 题…' : '开始20题真题复测' }} <span v-if="!loadingQuiz" aria-hidden="true">→</span></button>
           <button class="button button--outline pending-scope-button" type="button" :disabled="loadingQuiz || (questionDataLoaded && pendingOriginalQuestions.length < questionCount)" @click="startQuiz('pending-originals')">{{ questionDataLoaded ? `复做待验证原题（${pendingOriginalQuestions.length} 道）` : '读取题库后复做待验证原题' }}</button>
           <small class="pending-scope-note">复做原题用于回忆和检查，不会自动清除“独立运用待验证”状态。</small>
+          <details id="topic-practice" class="topic-practice" :open="topicPanelOpen" @toggle="topicPanelOpen = $event.target.open">
+            <summary>练同考点的另一道真题</summary>
+            <p>先提供三个考点、各一道江苏 A 类网友回忆版真题。按当前读到的站内记录排重；是否在粉笔或其他设备做过，仍需你判断。答对不会自动改变原题的独立验证状态。</p>
+            <label for="topic-choice">选择考点</label>
+            <select id="topic-choice" v-model="selectedTopic" @change="topicMessage = ''">
+              <option value="" disabled>请选择</option>
+              <option v-for="item in topicPractice.entries" :key="item.topic" :value="item.topic">{{ item.label }}</option>
+            </select>
+            <button class="button button--outline" type="button" :disabled="loadingQuiz || !selectedTopic || !recordDataReady" @click="startTopicPractice">{{ loadingQuiz ? '正在检查已有记录…' : '开始一题' }}</button>
+            <p v-if="!recordDataReady">正在读取题库和已有记录，完成后可开始。</p>
+            <p v-if="topicMessage" role="status">{{ topicMessage }}</p>
+          </details>
           <small class="preflight-caveat">参考答案取自固定版原卷，尚未逐题与粉笔核对；有疑问请核对同题版本。</small>
           <a class="button button--quiet library-entry" :href="withBase('/retest/library/')">查看全站题库 →</a>
           <a class="button button--quiet library-entry" :href="withBase('/retest/essay.html')">申论复测 →</a>
           <details class="intro-rules">
-            <summary>查看出题、答案和记录说明</summary>
+            <summary>查看出题、记录与数量说明</summary>
             <p>每轮先复测你以前做错、猜测、不确定或超时偏慢的题。旧题连续两次答对、未标不确定且没有超过题型用时线后，才退出优先池；旧题优先池清空后才加入2020年及以后的技能真题。熟题得分不代表陌生题水平。</p>
             <p>旧题再次复盘后，连续答对次数从新复盘之后重新计算；仅记录到日期的，同日作答保留但不推定先后。</p>
             <p>每次仍为20题；旧题不足时先用已做过的本站题补足。记录先保存在本机；登录同一邮箱后可跨设备同步，不改写原有成绩和复测台账。</p>
+            <p>错题本按复盘条目统计；“旧题待熟悉”按符合复测条件的题统计；“待验证原题”是已关联且符合条件的原题；下方错题库则来自已读取的复测作答。统计口径不同，数字不必相等。</p>
             <p v-if="unscoredReviewCount">另有 {{ unscoredReviewCount }} 条历史记录因自编或题源、答案未达到自动判分要求，仍可从错题本查看，但不会误当成可判分真题。</p>
           </details>
         </div>
@@ -838,6 +903,7 @@ onBeforeUnmount(() => {
           <div><strong>{{ questionDataLoaded ? reviewPriorityCount.toLocaleString('zh-CN') : '…' }}</strong><span>道旧题待熟悉</span></div>
         </div>
       </header>
+      <p class="count-scope-note">复盘条目、待熟悉原题与已保存的作答使用不同统计口径，详见上方说明。</p>
       <p v-if="poolNotice" class="pool-notice" role="status">{{ poolNotice }}</p>
 
       <section class="how-it-works" aria-label="测验流程">
@@ -967,7 +1033,7 @@ onBeforeUnmount(() => {
 
     <template v-else-if="(mode === 'answer' || mode === 'mistake-answer') && currentQuestion">
       <header class="quiz-topbar">
-        <div><span class="eyebrow">{{ mode === 'mistake-answer' ? '行测单题复测' : '行测20题复测' }} · 第 {{ currentIndex + 1 }} / {{ activeQuestionCount }} 题</span><h1>按自己的节奏完成</h1></div>
+        <div><span class="eyebrow">{{ currentRunScope === 'topic-new' ? '同考点真题' : (mode === 'mistake-answer' ? '行测单题复测' : '行测20题复测') }} · 第 {{ currentIndex + 1 }} / {{ activeQuestionCount }} 题</span><h1>按自己的节奏完成</h1></div>
         <div class="timer-pills">
           <div class="timer-pill"><span class="timer-dot"></span><span>整卷</span><strong>{{ formatDuration(elapsedSeconds) }}</strong></div>
           <div class="timer-pill timer-pill--question"><span>本题</span><strong>{{ formatDuration(questionSeconds(currentQuestion.id)) }}</strong></div>
@@ -986,13 +1052,15 @@ onBeforeUnmount(() => {
             <summary>{{ currentQuestion.materialTitle }} <small>本题需要结合材料作答</small></summary>
             <div class="material-content" v-html="formatHtml(currentQuestion.materialHtml)"></div>
           </details>
-          <div class="question-content" v-html="formatHtml(currentQuestion.stemHtml)"></div>
+          <div class="question-content" v-html="formatHtml(questionStemForDisplay(currentQuestion))"></div>
+          <OriginalFigure v-if="isTopicFigure(currentQuestion)" src="/retest/topic-practice/qid-11367773.png" alt="原题图及 A 至 D 选项" caption="原题图与选项；可以放大并左右滑动查看。" />
           <fieldset class="answer-options">
             <legend>选择一个答案</legend>
             <label v-for="option in currentQuestion.options" :key="option.label" class="answer-option" :class="{ 'is-selected': answers[currentQuestion.id] === option.label }">
               <input type="radio" :name="`answer-${currentQuestion.id}`" :value="option.label" :checked="answers[currentQuestion.id] === option.label" @change="selectAnswer(option.label)">
               <span class="answer-letter">{{ option.label }}</span>
-              <span v-if="option.html" class="answer-option__content" v-html="formatHtml(option.html)"></span>
+              <span v-if="isTopicFigure(currentQuestion)" class="answer-option__content">参见上方原题图</span>
+              <span v-else-if="option.html" class="answer-option__content" v-html="formatHtml(option.html)"></span>
               <span v-else class="answer-option__content">按题干原图选择 {{ option.label }}</span>
             </label>
           </fieldset>
@@ -1043,9 +1111,10 @@ onBeforeUnmount(() => {
 
     <template v-else-if="mode === 'mistake-result' && mistakeResult">
       <header class="result-hero">
-        <span class="eyebrow">单题复测已记录 · {{ formatDate(mistakeResult.finishedAt) }}</span>
+        <span class="eyebrow">{{ currentRunScope === 'topic-new' ? '同考点真题已记录' : '单题复测已记录' }} · {{ formatDate(mistakeResult.finishedAt) }}</span>
         <div class="score-line"><strong>{{ mistakeResult.isCorrect ? '答对' : '再看' }}</strong><b>你的答案 {{ answerText(mistakeResult) }} · 参考答案 {{ mistakeResult.correct }}</b></div>
         <p>本题用时 {{ formatDuration(mistakeResult.durationSeconds) }}<template v-if="mistakeResult.isUncertain"> · 你标记了不确定 / 猜题</template><template v-if="mistakeResult.isSlow"> · 超过该题型复盘阈值</template>。这次结果已追加保存；过去记录仍保留。</p>
+        <p v-if="currentRunScope === 'topic-new'">本题仅按当前读到的站内记录排重；结果不自动改变关联错题的独立验证状态。</p>
         <div class="result-actions">
           <button class="button button--primary" type="button" @click="startMistakeReview(mistakeResult)">再复测一次 →</button>
           <button class="button button--quiet" type="button" @click="mode = 'intro'">回到错题复测库</button>
@@ -1056,7 +1125,8 @@ onBeforeUnmount(() => {
         <article class="result-item result-item--open">
           <div class="result-detail">
             <div v-if="mistakeResult.materialHtml" class="result-material"><b>{{ mistakeResult.materialTitle }}</b><div class="material-content" v-html="formatHtml(mistakeResult.materialHtml)"></div></div>
-            <div class="question-content" v-html="formatHtml(mistakeResult.stemHtml)"></div>
+            <div class="question-content" v-html="formatHtml(questionStemForDisplay(mistakeResult))"></div>
+            <OriginalFigure v-if="isTopicFigure(mistakeResult)" src="/retest/topic-practice/qid-11367773.png" alt="原题图及 A 至 D 选项" caption="原题图与选项；可以放大并左右滑动查看。" />
             <div class="review-options">
               <div v-for="option in mistakeResult.options" :key="option.label" class="review-option" :class="{ 'review-option--correct': option.label === mistakeResult.correct, 'review-option--wrong': option.label === mistakeResult.answer && !mistakeResult.isCorrect }">
                 <span class="answer-letter">{{ option.label }}</span><span v-if="option.html" v-html="formatHtml(option.html)"></span><span v-else>按题干原图选择 {{ option.label }}</span>
@@ -1113,7 +1183,8 @@ onBeforeUnmount(() => {
           </summary>
           <div class="result-detail">
             <div v-if="item.materialHtml" class="result-material"><b>{{ item.materialTitle }}</b><div class="material-content" v-html="formatHtml(item.materialHtml)"></div></div>
-            <div class="question-content" v-html="formatHtml(item.stemHtml)"></div>
+            <div class="question-content" v-html="formatHtml(questionStemForDisplay(item))"></div>
+            <OriginalFigure v-if="isTopicFigure(item)" src="/retest/topic-practice/qid-11367773.png" alt="原题图及 A 至 D 选项" caption="原题图与选项；可以放大并左右滑动查看。" />
             <div class="review-options">
               <div v-for="option in item.options" :key="option.label" class="review-option" :class="{ 'review-option--correct': option.label === item.correct, 'review-option--wrong': option.label === item.answer && !item.isCorrect }">
                 <span class="answer-letter">{{ option.label }}</span><span v-if="option.html" v-html="formatHtml(option.html)"></span><span v-else>按题干原图选择 {{ option.label }}</span>
@@ -1152,11 +1223,18 @@ onBeforeUnmount(() => {
 .library-entry { margin-left: 8px; text-decoration: none; }
 .button--outline { width: 100%; border-color: color-mix(in srgb, var(--quiz-accent) 32%, var(--vp-c-divider)); color: var(--quiz-accent); background: var(--vp-c-bg); }
 .pending-scope-button { margin-top: 10px; }
-.pending-scope-note { display: block; margin-top: 6px; color: var(--vp-c-text-2); font-size: 11px; line-height: 1.55; }
+.pending-scope-note { display: block; margin-top: 6px; color: var(--vp-c-text-2); font-size: 13px; line-height: 1.55; }
 .intro-rules { margin-top: 14px; color: var(--vp-c-text-2); font-size: 14px; line-height: 1.65; }
 .intro-rules summary { color: var(--vp-c-brand-1); cursor: pointer; font-weight: 700; }
 .intro-copy .intro-rules p { margin: 8px 0; font-size: 14px; }
-.preflight-caveat { display: block; margin-top: 12px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--quiz-accent) 24%, var(--vp-c-divider)); border-left: 3px solid var(--quiz-accent); border-radius: 9px; color: var(--vp-c-text-2); background: color-mix(in srgb, var(--quiz-accent) 6%, var(--vp-c-bg)); font-size: 12px; line-height: 1.65; }
+.topic-practice { margin-top: 14px; padding: 12px; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg); }
+.topic-practice summary { cursor: pointer; color: var(--vp-c-brand-1); font-weight: 700; }
+.intro-copy .topic-practice p { margin: 9px 0; font-size: 14px; line-height: 1.65; }
+.topic-practice label { display: block; margin: 8px 0 4px; font-size: 14px; font-weight: 700; }
+.topic-practice select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--vp-c-divider); border-radius: 8px; color: var(--vp-c-text-1); background: var(--vp-c-bg); font: inherit; }
+.topic-practice button { margin-top: 8px; }
+.count-scope-note { margin: 10px 0 0; color: var(--vp-c-text-2); font-size: 13px; line-height: 1.6; }
+.preflight-caveat { display: block; margin-top: 12px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--quiz-accent) 24%, var(--vp-c-divider)); border-left: 3px solid var(--quiz-accent); border-radius: 9px; color: var(--vp-c-text-2); background: color-mix(in srgb, var(--quiz-accent) 6%, var(--vp-c-bg)); font-size: 13px; line-height: 1.65; }
 .privacy-note { display: block; margin-top: 11px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.55; }
 .priority-note { display: block; margin-top: 11px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.6; }
 .pool-notice { margin: 12px 0 0; padding: 11px 14px; border: 1px solid var(--vp-c-divider); border-left: 3px solid var(--quiz-accent); border-radius: 10px; color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); font-size: 12px; line-height: 1.6; }

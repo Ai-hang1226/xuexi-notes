@@ -21,8 +21,9 @@ import ReviewCatalog from './components/ReviewCatalog.vue'
 .retest-entry div { display:grid; gap:4px; }
 .retest-entry strong { font-size:15px; }
 .retest-entry span { color:var(--vp-c-text-2); font-size:13px; line-height:1.5; }
-.retest-entry a { flex:0 0 auto; padding:10px 14px; border-radius:9px; color:#fff; background:#4f46e5; font-size:13px; font-weight:700; text-decoration:none; }
-.retest-entry a:hover { background:#4338ca; }
+.vp-doc .retest-entry a,
+.vp-doc .retest-entry a:visited { flex:0 0 auto; padding:10px 14px; border-radius:9px; color:#fff; background:#4f46e5; font-size:14px; font-weight:700; text-decoration:none; }
+.vp-doc .retest-entry a:hover { color:#fff; background:#4338ca; }
 @media(max-width:560px) { .retest-entry { align-items:flex-start; flex-direction:column; } }
 </style>
 

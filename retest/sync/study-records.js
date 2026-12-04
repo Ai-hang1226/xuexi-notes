@@ -249,7 +249,7 @@ export function collectLocalStudyRecords(context = {}) {
 
   for (const [questionId, history] of Object.entries(quiz.questionHistory || {})) {
     for (const record of Array.isArray(history) ? history : []) {
-      if (record.kind !== '单题复测' || !record.sessionId || !record.finishedAt) continue
+      if (!['单题复测', '同考点真题'].includes(record.kind) || !record.sessionId || !record.finishedAt) continue
       const question = questionSnapshot(record.question || quiz.questionArchive?.[questionId] || questionById.get(questionId) || catalogueById.get(questionId) || { id: questionId })
       rows.push(makeRecord({
         id: stableId('xingce-single', record.sessionId),
@@ -258,7 +258,7 @@ export function collectLocalStudyRecords(context = {}) {
         finishedAt: record.finishedAt,
         durationSeconds: record.durationSeconds,
         total: 1,
-        payload: { questionId, question, answer: record },
+        payload: { questionId, question, answer: record, practiceScope: record.kind === '同考点真题' ? 'topic-new' : 'retest' },
       }))
     }
   }

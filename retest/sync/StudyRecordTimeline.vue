@@ -21,6 +21,7 @@ const records = ref([])
 const status = ref(isCloudSyncConfigured ? 'signed-out' : 'unconfigured')
 const message = ref('')
 const busy = ref(false)
+const initializing = ref(true)
 const filter = ref('全部')
 const search = ref('')
 let contextPromise
@@ -31,6 +32,11 @@ const kindLabels = {
   xingce_single: '行测 · 单题复测',
   library_answer: '全站题库作答',
   essay_retest: '申论复测',
+}
+
+function recordLabel(record) {
+  if (record.kind === 'xingce_single' && (record.payload?.practiceScope === 'topic-new' || record.payload?.answer?.kind === '同考点真题')) return '行测 · 同考点真题'
+  return kindLabels[record.kind] || '做题记录'
 }
 const syncStatusLabels = {
   unconfigured: '云端待连接',
@@ -68,7 +74,7 @@ const visibleRecords = computed(() => {
     if (filter.value === '题库作答' && record.kind !== 'library_answer') return false
     if (!term) return true
     return JSON.stringify(record.payload || {}).toLocaleLowerCase().includes(term)
-      || (kindLabels[record.kind] || record.kind).toLocaleLowerCase().includes(term)
+      || recordLabel(record).toLocaleLowerCase().includes(term)
   })
 })
 
@@ -247,7 +253,7 @@ onMounted(async () => {
   window.addEventListener(syncEventName, onSyncEvent)
   window.addEventListener('focus', onFocus)
   document.addEventListener('visibilitychange', onFocus)
-  await refreshRecords()
+  try { await refreshRecords() } finally { initializing.value = false }
 })
 
 onBeforeUnmount(() => {
@@ -266,17 +272,18 @@ onBeforeUnmount(() => {
         <h1>做题记录</h1>
         <p>按北京时间查看每次行测、题库和申论作答；展开记录可复盘答案、用时与结果。</p>
       </div>
-      <div class="record-count"><strong>{{ visibleRecords.length }}</strong><span>{{ user ? '账号记录' : '本机记录' }}</span></div>
+      <div class="record-count"><strong>{{ initializing ? '…' : visibleRecords.length }}</strong><span>{{ initializing ? '正在读取' : (user ? '账号记录' : '本机记录') }}</span></div>
     </header>
 
     <section class="sync-panel" aria-label="跨设备记录同步">
       <div class="sync-copy">
-        <div class="sync-copy__heading"><strong>{{ user ? `已登录：${user.email}` : '让不同设备的记录汇总到一起' }}</strong><span class="sync-state" :data-state="status">{{ syncStatusLabel }}</span></div>
-        <p v-if="!isCloudSyncConfigured">云端同步还未连接；目前继续保存在当前设备。连接云端后，可用同一邮箱验证码登录并合并旧记录。</p>
+        <div class="sync-copy__heading"><strong>{{ initializing ? '正在确认登录与记录状态' : (user ? `已登录：${user.email}` : '让不同设备的记录汇总到一起') }}</strong><span v-if="!initializing" class="sync-state" :data-state="status">{{ syncStatusLabel }}</span></div>
+        <p v-if="initializing">正在读取本机记录，并确认当前账号状态。</p>
+        <p v-else-if="!isCloudSyncConfigured">云端同步还未连接；目前继续保存在当前设备。连接云端后，可用同一邮箱验证码登录并合并旧记录。</p>
         <p v-else-if="user">本机新记录会在联网后补传；同一邮箱在 iPad 或电脑登录后即可查看。提交的答案文本也会保存在你的账号中。</p>
         <p v-else>用同一邮箱接收验证码登录。首次登录会合并这台设备已有记录，其他设备也需要各登录一次来上传各自旧记录。</p>
       </div>
-      <div v-if="isCloudSyncConfigured && !user" class="login-form">
+      <div v-if="!initializing && isCloudSyncConfigured && !user" class="login-form">
         <template v-if="step === 'email'">
           <label class="sr-only" for="sync-email">邮箱地址</label>
           <input id="sync-email" v-model="email" type="email" autocomplete="email" placeholder="输入邮箱地址" @keydown.enter="requestCode">
@@ -289,7 +296,7 @@ onBeforeUnmount(() => {
           <button class="quiet-button" type="button" :disabled="busy" @click="step = 'email'; code = ''">改邮箱</button>
         </template>
       </div>
-      <div v-else-if="user" class="account-actions">
+      <div v-else-if="!initializing && user" class="account-actions">
         <button type="button" :disabled="busy" @click="refreshRecords">{{ busy ? '正在同步…' : '立即同步' }}</button>
         <button class="quiet-button" type="button" @click="logout">退出登录</button>
       </div>
@@ -303,7 +310,11 @@ onBeforeUnmount(() => {
       <label class="search-records"><span class="sr-only">搜索做题记录</span><input v-model="search" type="search" placeholder="搜索题目、模块或来源"></label>
     </div>
 
-    <p v-if="busy && !records.length" class="empty-records" role="status">正在读取做题记录…</p>
+    <p v-if="initializing || (busy && !records.length)" class="empty-records" role="status">正在读取做题记录…</p>
+    <section v-else-if="status === 'error' && !visibleRecords.length" class="empty-records">
+      <strong>暂时无法确认全部记录</strong>
+      <p>请检查网络和登录状态后重试；不要清除浏览器数据。</p>
+    </section>
     <section v-else-if="!visibleRecords.length" class="empty-records">
       <strong>{{ records.length ? '没有符合筛选条件的记录' : '这里还没有已保存的作答' }}</strong>
       <p>{{ records.length ? '换一个类别或关键词试试。' : '完成一轮行测、题库作答或申论复测后，记录会自动出现在这里。' }}</p>
@@ -316,7 +327,7 @@ onBeforeUnmount(() => {
         <span class="timeline-mark" aria-hidden="true"></span>
         <div class="attempt-content">
           <div class="attempt-summary">
-            <strong>{{ kindLabels[record.kind] || '做题记录' }}</strong>
+            <strong>{{ recordLabel(record) }}</strong>
             <span v-if="record.score !== null && record.total !== null">{{ record.score }} 分 · {{ record.total }} 题</span>
             <span v-else-if="record.kind === 'xingce_single' || record.kind === 'library_answer'">1 题</span>
             <span v-else-if="record.kind === 'essay_retest'">{{ record.payload?.attempt?.characterCount ?? record.payload?.attempt?.answer?.length ?? 0 }} 字</span>

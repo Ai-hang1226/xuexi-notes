@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, shallowRef } from 'vue'
 import { withBase } from 'vitepress'
 import skillPool from './xingcezhenti-pool.json'
+import reviewedQuestions from './reviewed-questions.json'
 import RecordBackup from './components/RecordBackup.vue'
 import { getAnswerEvidenceForCatalog } from './question-evidence.js'
 import { saveStudyAttempt, syncCurrentDeviceInBackground } from './sync/study-records.js'
@@ -13,6 +14,7 @@ const importedQuestionCount = ref(0)
 const loadingCatalogue = ref(true)
 const catalogueError = ref('')
 const questionById = new Map()
+const deferredReasons = new Map((reviewedQuestions.deferred || []).map((item) => [item.reviewUrl, item.reason]))
 const transferPendingIds = new Set()
 const pendingReviewUrls = new Set()
 const query = ref('')
@@ -131,6 +133,12 @@ const current = computed(() => selected.value?.quizId
 const isEssay = computed(() => selected.value?.subject === '申论')
 const canChoose = computed(() => !isEssay.value && current.value?.options?.length === 4)
 const isScored = computed(() => selected.value?.status === '可自动判分' && !!current.value?.correct)
+const deferredReview = computed(() => {
+  if (!selected.value || isScored.value) return null
+  const urls = [selected.value.sourceUrl, selected.value.reviewUrl, ...(selected.value.sources || []).map((item) => item.url)]
+  const url = urls.find((value) => deferredReasons.has(value))
+  return url ? { url, reason: deferredReasons.get(url) } : null
+})
 const resultCorrect = computed(() => isScored.value && picked.value === current.value.correct)
 const markedCount = computed(() => catalogue.value.entries.filter((q) => isMarked(q)).length)
 
@@ -416,6 +424,11 @@ onMounted(() => {
         <p v-else-if="!isScored && !isEssay" class="reader-note">{{ selected.reviewNote || '这道题的题源、题面或答案尚需核对，暂不自动判断对错。' }}</p>
         <p v-if="isEssay" class="reader-note">先根据材料作答，再查看原页的参考内容。申论按主观题处理，不自动给分。</p>
         <div v-if="!isEssay && evidenceFor(selected)" class="answer-evidence" :class="`answer-evidence--${evidenceFor(selected).key}`"><strong>答案核验：{{ evidenceFor(selected).label }}</strong><span>{{ evidenceFor(selected).explanation }}</span></div>
+        <details v-if="deferredReview" class="deferred-note">
+          <summary>查看待核原因（含参考答案或分析）</summary>
+          <p>{{ deferredReview.reason }}</p>
+          <a :href="sourceLink(deferredReview.url)">打开对应复盘 →</a>
+        </details>
 
         <div v-if="current.materialHtml" class="material-box"><strong>{{ current.materialTitle || '题目材料' }}</strong><div class="question-text" v-html="formatHtml(current.materialHtml)"></div></div>
         <div v-if="current.stemHtml" class="question-text" v-html="formatHtml(current.stemHtml)"></div>
@@ -465,6 +478,10 @@ onMounted(() => {
 .library-header h1, .reader-card h1 { margin: 12px 0 8px; border: 0; padding: 0; font-size: clamp(28px, 4vw, 39px); line-height: 1.25; }
 .library-header p, .scope-note { margin: 0; color: var(--vp-c-text-2); font-size: 15px; line-height: 1.75; }
 .back-link, .text-action, .source-links a { color: #4f46e5; font-size: 14px; font-weight: 700; text-decoration: none; }
+.deferred-note { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--vp-c-divider); border-radius: 10px; line-height: 1.65; }
+.deferred-note summary { cursor: pointer; font-weight: 700; }
+.deferred-note p { margin: 10px 0 4px; }
+.deferred-note a { color: var(--vp-c-brand-1); font-weight: 700; }
 .primary-action, .primary-button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 0 17px; border: 0; border-radius: 10px; color: #fff; background: #4f46e5; font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; text-decoration: none; }
 .primary-button:disabled { cursor: not-allowed; opacity: .48; }
 .library-summary { display: flex; flex-wrap: wrap; gap: 10px 30px; padding: 18px 0 8px; color: var(--vp-c-text-2); font-size: 13px; }

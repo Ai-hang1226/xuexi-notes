@@ -163,5 +163,5 @@ source: "《公开课课件》DAY30—DAY43，PDF第178—284页"
 ## 相关
 
 - [Kiwi 申论知识框架](kiwi-framework)：五大题型总纲
-- [五大题型导航](五大题型导航)：按题型找练习
+- [Kiwi 申论知识框架](kiwi-framework)：按题型找练习
 - [DAY7 背包银行](day7-backpack-bank)：特点与作用题的实例

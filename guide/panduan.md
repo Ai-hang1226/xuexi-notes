@@ -11,7 +11,7 @@ title: 判断推理 · 学习入口
 - [花生十三 · 图形推理知识框架与六册图例](/xingce/图推特征与操作速查)：先看框架，再按定性、定量、位置、特殊图、文字和立体图查图例。
 - [图形推理方法](/xingce/panduan-tuxing) · [定义判断体系](/xingce/panduan-dingyi)。
 - [类比推理体系](/xingce/panduan-leibi) · [逻辑判断体系](/xingce/panduan-luoji)。
-- [判断推理四类题型总览](/xingce/panduan-tuili) · [章节导航](/xingce/判断推理章节导航)。
+- [判断推理四类题型总览](/xingce/panduan-tuili)；各题型可在左侧目录展开。。
 
 ## 我的易错与错题
 
@@ -27,4 +27,4 @@ title: 判断推理 · 学习入口
 
 ---
 
-[返回行测六大模块](/xingce/) · [查看全站地图](/guide/)
+[返回行测六大模块](/xingce/) · [返回首页](/)

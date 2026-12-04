@@ -41,7 +41,7 @@ description: 从备考档案里提炼出可独立阅读、可分享的结论
 ## 相关入口
 
 <LinkCards :columns="3" :items="[
-  { icon: '🗺️', title: '全站地图', desc: '按总纲 / 题型 / 练习 / 复盘找页', link: '/guide/' },
+  { icon: '📖', title: '目录使用说明', desc: '了解如何展开左侧学习目录', link: '/guide/help' },
   { icon: '🏠', title: '返回首页', desc: '今日面板与内容沉淀度', link: '/' },
   { icon: '🧭', title: '申论学习路径', desc: '五大题型与练习顺序', link: '/guide/shenlun' }
 ]" />

@@ -1,0 +1,46 @@
+:root { --vp-sidebar-width: 310px; }
+.VPSidebar .nav > .group { display: none; }
+.VPDocAside, .VPLocalNavOutlineDropdown { display: none !important; }
+.VPSidebar .nav { width: 100%; }
+.unified-navigation { padding: 12px 0 30px; font-family: "Times New Roman", "Microsoft YaHei", sans-serif; }
+.unified-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 4px 0 14px; padding: 0 3px 12px; border-bottom: 1px solid var(--vp-c-divider); font-size: 19px; font-weight: 750; color: var(--vp-c-text-1); }
+.unified-heading small { font-size: 12px; font-weight: 400; color: var(--vp-c-text-3); }
+.unified-roots, .unified-children { list-style: none; padding: 0; margin: 0; }
+.unified-node { margin: 1px 0; }
+.unified-row { display: flex; align-items: flex-start; padding-left: calc(var(--nav-depth) * 8px); border-radius: 8px; min-width: 0; }
+.unified-row:hover { background: var(--vp-c-default-soft); }
+.unified-toggle, .unified-spacer { flex: 0 0 23px; width: 23px; min-height: 34px; text-align: center; color: var(--vp-c-text-2); }
+.unified-toggle { cursor: pointer; font-size: 15px; border-radius: 6px; }
+.unified-label { display: block; flex: 1; min-width: 0; padding: 6px 7px 6px 0; color: var(--vp-c-text-2); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; text-align: left; text-decoration: none; }
+.unified-group { cursor: pointer; font-weight: 700; color: var(--vp-c-text-1); }
+.unified-roots > .unified-node > .unified-row .unified-label { font-size: 16px; font-weight: 750; }
+.unified-node.is-current > .unified-row { background: var(--vp-c-brand-soft); }
+.unified-node.is-current > .unified-row .unified-label { color: var(--vp-c-brand-1); font-weight: 750; }
+.unified-node.is-heading > .unified-row .unified-label { font-size: 14px; }
+.unified-navigation :focus-visible { outline: 3px solid var(--vp-c-brand-1); outline-offset: 2px; }
+@media (min-width: 960px) {
+  .VPSidebar { padding-left: 20px !important; padding-right: 18px !important; }
+  .VPDoc.has-sidebar .content-container { max-width: 940px; }
+}
+@media (max-width: 959px) { .VPSidebar { width: min(88vw, 360px) !important; max-width: 360px !important; } }
+@media print { .VPSidebar, .VPLocalNav { display: none !important; } }
+.original-figure { margin: 1.5rem 0 2.1rem; border: 1px solid var(--vp-c-divider); border-radius: 14px; background: var(--vp-c-bg-soft); overflow: hidden; }
+.original-figure__label { padding: 12px 16px 0; font-size: 16px; font-weight: 700; color: var(--vp-c-text-2); }
+.original-figure__stage, .original-figure__original { max-height: 760px; overflow: auto; overscroll-behavior: contain; background: #fff; }
+.original-figure__stage { margin: 12px; border-radius: 8px; }
+.vp-doc .original-figure__stage img { display: block; max-width: none; height: auto; margin: 0; }
+.original-figure__controls { display: flex; align-items: center; gap: 10px; padding: 0 14px 12px; font-size: 15px; color: var(--vp-c-text-2); }
+.original-figure__controls button { width: 34px; height: 34px; border: 1px solid var(--vp-c-divider); border-radius: 8px; background: var(--vp-c-bg); font-size: 21px; line-height: 1; cursor: pointer; }
+.original-figure__controls button:disabled { opacity: .4; cursor: default; }
+.original-figure__hint { margin-left: auto; font-size: 14px; }
+.original-figure__full { padding: 0 14px 12px; font-size: 16px; }
+.original-figure__full summary { color: var(--vp-c-brand-1); cursor: pointer; font-weight: 650; }
+.original-figure__original { margin-top: 10px; padding: 8px; }
+.vp-doc .original-figure__original img { display: block; width: 100%; max-width: none; height: auto; }
+.original-figure figcaption { padding: 0 14px 14px; font-size: 15px; line-height: 1.55; color: var(--vp-c-text-2); }
+@media (max-width: 640px) {
+  .original-figure__stage, .original-figure__original { max-height: 65vh; }
+  .original-figure__hint { font-size: 13px; }
+  .original-figure__original img { min-width: 720px; }
+}
+@media print { .original-figure__controls { display: none; } .original-figure__stage { max-height: none; overflow: visible; } }

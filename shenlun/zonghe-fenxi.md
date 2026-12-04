@@ -134,4 +134,4 @@ source: "《公开课课件》DAY16—DAY24，PDF第106—154页"
 - [Kiwi 申论知识框架](kiwi-framework)：五大题型总纲
 - [公文写作 · 13 种文种格式](gongwen-geshi)
 - [问题对策 · 三种命题形态](wenti-duice)
-- [五大题型导航](五大题型导航)
+- [Kiwi 申论知识框架](kiwi-framework)

@@ -44,4 +44,4 @@ title: 每日测验归档
 
 ## 相关入口
 
-- [📁 返回全站地图](/guide/) · [🕘 更新日志](/guide/changelog)
+- [返回首页](/) · [🕘 更新日志](/guide/changelog)

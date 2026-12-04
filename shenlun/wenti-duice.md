@@ -117,4 +117,4 @@ source: "《公开课课件》DAY25—DAY29，PDF第155—177页"
 - [Kiwi 申论知识框架](kiwi-framework)：五大题型总纲
 - [综合分析 · 五类答题框架](zonghe-fenxi)
 - [公文写作 · 13 种文种格式](gongwen-geshi)
-- [五大题型导航](五大题型导航)
+- [Kiwi 申论知识框架](kiwi-framework)

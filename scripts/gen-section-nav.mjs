@@ -240,24 +240,18 @@ const buildChapters = (cfg) => {
 const payload = { generated: new Date().toISOString().slice(0, 10), sections: {} }
 const pageLines = (cfg) => [
   '---',
-  `title: ${cfg.title}`,
-  `description: ${cfg.title}：按章节列出要点，可快速跳转到原文`,
+  `title: ${cfg.title}已合并`,
+  'description: 原章节目录已并入左侧学习目录',
   '---',
   '',
-  `# ${cfg.icon} ${cfg.title}`,
+  '# 章节目录已合并',
   '',
-  cfg.intro,
+  '原章节导航已经并入左侧学习目录。展开对应板块、知识正文和标题，即可查看一、二、三级内容；手机上点击“学习目录”。',
   '',
-  cfg.component ? '<ChapterNav />' : `<SectionNav section="${cfg.key}" />`,
-  '',
-  '## 相关入口',
-  '',
-  '<LinkCards :columns="3" :items="[',
-  ...cfg.related.map((r, i) =>
-    `  { icon: '${r.icon}', title: '${r.title}', desc: '${r.desc}', link: '${r.link}' }${i < cfg.related.length - 1 ? ',' : ''}`),
-  ']" />',
+  `[${cfg.sourceLabel}](${cfg.sourceLink})`,
   '',
 ]
+
 
 fs.mkdirSync(dataDir, { recursive: true })
 for (const cfg of sections) {

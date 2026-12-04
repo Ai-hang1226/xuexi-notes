@@ -35,7 +35,7 @@ function checkLinks(file, contents) {
     if (url.origin !== 'https://example.invalid') continue
     count++
     const pathname = decodeURIComponent(url.pathname).replace(/^\//, '')
-    let target = pathname.endsWith('/') ? pathname + 'index.md' : pathname + '.md'
+    let target = !pathname || pathname.endsWith('/') ? pathname + 'index.md' : pathname + '.md'
     if (!fs.existsSync(path.join(root, target))) {
       issues.push(`${file}: 目标页面不存在 ${href}`)
       continue
@@ -65,4 +65,4 @@ for (const file of methods) {
   checkLinks(file, tip[0])
 }
 if (issues.length) throw new Error(issues.join('\n'))
-console.log(`学习入口检查通过：全站地图、${guides.length} 个总入口、${methods.length} 个内容页、${count} 个链接及目标锚点。`)
+console.log(`学习入口检查通过：目录说明、${guides.length} 个总入口、${methods.length} 个内容页、${count} 个链接及目标锚点。`)

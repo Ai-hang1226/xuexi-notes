@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { readableTables } from './readable-tables.mjs'
+import { completeSidebar } from './navigation.mjs'
 import dailyQuizSidebar from '../daily-quizzes/sidebar.json'
 
 // ─────────────────────────────────────────────────────────────
@@ -100,7 +101,7 @@ const sidebar = [
             text: '🔺 图形推理',
             collapsed: true,
             items: [
-              { text: '知识框架与操作方法', link: '/xingce/图推特征与操作速查' },
+              { text: '图推知识库', link: '/xingce/图推特征与操作速查' },
               { text: '图推逐点图解', link: '/xingce/panduan-tuxing' },
               { text: '空间折叠 · 公共边与顶点', link: '/xingce/空间折叠-公共边与顶点对应' },
               { text: '图例 · 定性分析', link: '/xingce/图推图例/01-定性' },
@@ -139,7 +140,7 @@ const sidebar = [
           { text: '📖 体系 · 方法体系导航', link: '/xingce/资料分析章节导航' },
           { text: '📖 方法库', link: '/xingce/ziliao-fenxi' },
           { text: '专题 · 平均数与比重', link: '/xingce/平均数与比重-先辨问法再选公式' },
-          { text: '🔍 速查 · 读数与百��分 1—20', link: '/xingce/资料分析读数与百化分速查' },
+          { text: '🔍 速查 · 读数与百化分 1—20', link: '/xingce/资料分析读数与百化分速查' },
         ],
       },
       {
@@ -368,101 +369,6 @@ const sidebar = [
   },
 ]
 
-const sidebarGroup = (title) => sidebar.find((group) => group.text === title)
-const sectionSidebars = {
-  '/xingce/': [
-    {
-      text: '📗 行测学习',
-      collapsed: false,
-      items: [
-        { text: '行测知识入口', link: '/xingce/' },
-        { text: '政治理论', link: '/guide/zhengzhi' },
-        { text: '言语理解', link: '/guide/yanyu' },
-        { text: '数量关系', link: '/guide/shuliang' },
-        { text: '判断推理', link: '/guide/panduan' },
-        { text: '　图形 · 花生十三', link: '/xingce/图推特征与操作速查' },
-        { text: '　定义判断', link: '/xingce/panduan-dingyi' },
-        { text: '　类比推理', link: '/xingce/panduan-leibi' },
-        { text: '　逻辑判断', link: '/xingce/panduan-luoji' },
-        { text: '资料分析', link: '/guide/ziliao' },
-        { text: '常识判断', link: '/guide/changshi' },
-        { text: '跨模块图解速查', link: '/xingce/图解速查' },
-        { text: '全站题库', link: '/retest/library/' },
-        { text: '错题复盘', link: '/cuotiben/' },
-      ],
-    },
-  ],
-  '/shenlun/': [
-    {
-      text: '📘 申论学习',
-      collapsed: false,
-      items: [
-        { text: '申论总览', link: '/shenlun/' },
-        { text: '学习路径', link: '/guide/shenlun' },
-        { text: 'Kiwi 五大题型总纲', link: '/shenlun/kiwi-framework' },
-        { text: '归纳概括', link: '/shenlun/guina-gaikuo' },
-        { text: '综合分析', link: '/shenlun/zonghe-fenxi' },
-        { text: '问题对策', link: '/shenlun/wenti-duice' },
-        { text: '公文写作', link: '/shenlun/gongwen-geshi' },
-        { text: '公文格式图解', link: '/shenlun/gongwen-geshi-tu' },
-        { text: '文章写作', link: '/shenlun/wenzhang-xiezuo' },
-        { text: '评分与进步', link: '/shenlun/scores' },
-      ],
-    },
-  ],
-  '/daily-quizzes/': [sidebarGroup('📝 每日测验')],
-  '/cuotiben/': [sidebarGroup('🧠 错题本')],
-  '/share/': [sidebarGroup('✨ 精选导读')],
-  '/tools/': [sidebarGroup('🧰 工具与指南')],
-  '/guide/': [
-    {
-      text: '📗 行测学习路径',
-      collapsed: false,
-      items: [
-        { text: '政治理论', link: '/guide/zhengzhi' },
-        { text: '言语理解', link: '/guide/yanyu' },
-        { text: '数量关系', link: '/guide/shuliang' },
-        { text: '判断推理', link: '/guide/panduan' },
-        { text: '资料分析', link: '/guide/ziliao' },
-        { text: '常识判断', link: '/guide/changshi' },
-      ],
-    },
-    {
-      text: '📘 申论学习路径',
-      collapsed: true,
-      items: [
-        { text: '申论总览', link: '/shenlun/' },
-        { text: 'Kiwi 五大题型总纲', link: '/shenlun/kiwi-framework' },
-        { text: '五大题型导航', link: '/shenlun/五大题型导航' },
-      ],
-    },
-    {
-      text: '📚 网站指南',
-      collapsed: true,
-      items: [
-        { text: '全站地图', link: '/guide/' },
-        { text: '精选导读', link: '/share/' },
-        { text: '使用指南', link: '/guide/help' },
-        { text: '更新日志', link: '/guide/changelog' },
-        { text: '历史归档', link: '/guide/archive' },
-      ],
-    },
-  ],
-  '/retest/': [
-    {
-      text: '复测工具',
-      collapsed: false,
-      items: [
-        { text: '行测20题复测', link: '/retest/' },
-        { text: '做题记录 · 跨设备同步', link: '/retest/records' },
-        { text: '全站题库筛选', link: '/retest/library/' },
-        { text: '申论复测', link: '/retest/essay' },
-        { text: '错题复盘', link: '/cuotiben/' },
-      ],
-    },
-  ],
-}
-
 export default defineConfig({
   title: '考公知识库',
   description: '行测知识、申论训练、真题测验与错题复盘的清晰入口',
@@ -472,6 +378,9 @@ export default defineConfig({
   // 首页链接较多，默认预加载会同时拉取大体积练习页脚本，造成点击迟滞。
   // 改为用户实际点击时再加载对应页面。
   router: { prefetchLinks: false },
+
+  // 所有正式页面使用同一棵左侧目录，即便旧页面设置过 sidebar: false。
+  transformPageData(pageData) { pageData.frontmatter.sidebar = true; pageData.frontmatter.aside = false },
 
   // 分享卡片必须用绝对 URL，相对路径多数平台抓取不到
   sitemap: { hostname: 'https://ai-hang1226.github.io/xuexi-notes' },
@@ -495,22 +404,12 @@ export default defineConfig({
 
   themeConfig: {
     logo: '/logo.svg',
-    sidebarMenuLabel: '菜单',
+    sidebarMenuLabel: '学习目录',
     returnToTopLabel: '返回顶部',
     darkModeSwitchLabel: '外观',
-    nav: [
-      { text: '🏠 首页', link: '/' },
-      { text: '📗 行测', link: '/xingce/' },
-      { text: '📘 申论', link: '/shenlun/' },
-      { text: '🧠 错题本', link: '/cuotiben/' },
-      { text: '📝 测验历史', link: '/daily-quizzes/' },
-      { text: '🗺️ 全站地图', link: '/guide/' },
-      { text: '🧰 速算工具箱', link: '/tools/' },
-      { text: '🖨️ 江苏 A4 打印讲义', link: '/jiangsu/printable.html', target: '_blank', rel: 'noopener' },
-    ],
-
-    // 使用按路径收敛的侧栏，让页面只显示当前学习区常用入口，降低平板导航负担。
-    sidebar: sectionSidebars,
+    nav: [],
+    sidebar: completeSidebar(sidebar),
+    aside: false,
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/Ai-hang1226/xuexi-notes' }
@@ -536,7 +435,7 @@ export default defineConfig({
     },
 
     // 目录纳入 h1 章标题，让「第一章」「一、倍数特性」这类章节直接进入右侧本页目录。
-    outline: { level: [2, 3], label: '本页目录' },
+    outline: false,
     docFooter: { prev: '← 上一篇', next: '下一篇 →' },
   },
 

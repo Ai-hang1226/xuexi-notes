@@ -27,7 +27,7 @@ updated: 2026-11-15
 - **公文写作**：[题型方法详页](/shenlun/gongwen-geshi) · [Kiwi总纲对应章节](/shenlun/kiwi-framework#五、公文写作-文种和任务决定结构)。暂无专项练习。
 - **文章写作**：[题型方法详页](/shenlun/wenzhang-xiezuo) · [Kiwi总纲对应章节](/shenlun/kiwi-framework#六、文章写作-从立意到论证)。暂无专项练习。
 
-[五大题型导航](/shenlun/五大题型导航) · [完整申论学习路径](/guide/shenlun)
+[Kiwi 申论知识框架](/shenlun/kiwi-framework) · [完整申论学习路径](/guide/shenlun)
 
 ## 近期复习重点
 

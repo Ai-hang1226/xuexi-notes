@@ -9,9 +9,12 @@ import SectionNav from './components/SectionNav.vue'
 import ChapterNav from './components/ChapterNav.vue'
 import BreakPointCard from './components/BreakPointCard.vue'
 import ReadingLegend from './components/ReadingLegend.vue'
+import UnifiedSidebar from './components/UnifiedSidebar.vue'
+import OriginalFigure from './components/OriginalFigure.vue'
 import './custom.css'
 import './brand.css'
 import './links.css'
+import './unified-navigation.css'
 
 export default {
   extends: DefaultTheme,
@@ -33,6 +36,7 @@ export default {
     app.component('BreakPointCard', BreakPointCard)
     // 读题三色图例：页面顶部放 <ReadingLegend />
     app.component('ReadingLegend', ReadingLegend)
+    app.component('OriginalFigure', OriginalFigure)
   },
   Layout: {
     setup() {
@@ -51,6 +55,7 @@ export default {
       onUnmounted(() => { revision++; disconnect() })
       return () => h(DefaultTheme.Layout, null, {
         'layout-top': () => h(SiteEnhancements),
+        'sidebar-nav-before': () => h(UnifiedSidebar),
       })
     }
   }

@@ -8,7 +8,7 @@ title: 申论 · 学习入口
 
 ## 系统知识与图解
 
-- [Kiwi 申论知识框架](/shenlun/kiwi-framework) · [五大题型导航](/shenlun/五大题型导航)。
+- [Kiwi 申论知识框架](/shenlun/kiwi-framework)；五大题型可在左侧目录展开。。
 - [归纳概括](/shenlun/guina-gaikuo) · [综合分析](/shenlun/zonghe-fenxi) · [问题对策](/shenlun/wenti-duice)。
 - [公文写作](/shenlun/gongwen-geshi) · [文章写作](/shenlun/wenzhang-xiezuo)。
 - [申论总览与已有图解](/shenlun/)。
@@ -35,4 +35,4 @@ title: 申论 · 学习入口
 
 ---
 
-[返回申论总览](/shenlun/) · [查看全站地图](/guide/)
+[返回申论总览](/shenlun/) · [返回首页](/)

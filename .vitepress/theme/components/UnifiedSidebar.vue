@@ -77,7 +77,11 @@ const syncHeading = () => {
     let current = ''
     for (const h of headings.value) {
       const el = document.getElementById(h.id)
-      if (el && el.getClientRects().length && el.getBoundingClientRect().top <= 140) current = h.id
+      if (el && el.getClientRects().length) {
+        // Anchor navigation respects scroll-margin-top; use the same offset for highlighting.
+        const threshold = Math.max(140, parseFloat(getComputedStyle(el).scrollMarginTop) || 0) + 4
+        if (el.getBoundingClientRect().top <= threshold) current = h.id
+      }
     }
     if (current !== activeHeading.value) { activeHeading.value = current; nextTick(expandActive) }
   }, 60)

@@ -885,7 +885,7 @@ onBeforeUnmount(() => {
             <p v-if="!recordDataReady">正在读取题库和已有记录，完成后可开始。</p>
             <p v-if="topicMessage" role="status">{{ topicMessage }}</p>
           </details>
-          <small class="preflight-caveat">参考答案取自固定版原卷，尚未逐题与粉笔核对；有疑问请核对同题版本。</small>
+          <small class="preflight-caveat">参考答案取自固定版本的上游题源，尚未逐题与粉笔核对；有疑问请核对同题版本。</small>
           <a class="button button--quiet library-entry" :href="withBase('/retest/library/')">查看全站题库 →</a>
           <a class="button button--quiet library-entry" :href="withBase('/retest/essay.html')">申论复测 →</a>
           <details class="intro-rules">
@@ -1025,7 +1025,7 @@ onBeforeUnmount(() => {
       <aside class="source-note">
         <b>题库从哪里来</b>
         <p>技能题源覆盖2020—2026年六个模块，共 {{ skillPool.indexedQuestions.toLocaleString('zh-CN') }} 道、{{ skillPool.eligibleSourceFiles.toLocaleString('zh-CN') }} 份原题文件，题目在点击开始后从固定版本按需读取并校验；这样不用把约百兆原始资料一次塞进网页。网站本身另有 {{ questionDataLoaded ? localQuestionCount : '正在载入' }} 道已整理题，包括综合真题、历史错题和知识点例题。<a :href="skillPool.questionCountSources[0]" target="_blank" rel="noopener">查看上游模块索引 ↗</a></p>
-        <p>技能题的参考答案取自对应固定版原卷，尚未逐题与粉笔核对；遇到题面或答案疑问时，需按同题版本到粉笔核对。只有完整四选项且答案明确为A—D的题进入自动判分。浏览器保存每题历次作答；熟题得分不代表陌生题水平。</p>
+        <p>技能题的参考答案取自固定版本的上游题源，尚未逐题与粉笔核对；遇到题面或答案疑问时，需按同题版本到粉笔核对。只有完整四选项且答案明确为A—D的题进入自动判分。浏览器保存每题历次作答；熟题得分不代表陌生题水平。</p>
         <p><a :href="pageHref('/retest/answer-evidence')">查看答案核对记录（含答案）↗</a></p>
       </aside>
       <p v-if="storageWarning" class="storage-warning">当前浏览器没有保存本地记录；关闭页面后，本次记录可能无法保留。</p>
@@ -1134,6 +1134,7 @@ onBeforeUnmount(() => {
             </div>
             <p class="source-line">{{ mistakeResult.source }}</p>
             <div class="answer-evidence" :class="`answer-evidence--${mistakeResult.answerEvidence.key}`"><strong>答案依据：{{ mistakeResult.answerEvidence.label }}</strong><span>{{ mistakeResult.answerEvidence.explanation }}</span></div>
+            <p v-if="mistakeResult.reviewExplanation" class="grading-note"><strong>简要思路：</strong>{{ mistakeResult.reviewExplanation }}</p>
             <p v-if="mistakeResult.gradingNote" class="grading-note">{{ mistakeResult.gradingNote }}</p>
             <a v-if="mistakeResult.reviewUrl" class="review-link" :href="pageHref(mistakeResult.reviewUrl)" target="_blank" rel="noopener">打开原题解析 ↗</a>
             <a v-for="url in (mistakeResult.relatedReviewUrls || [])" :key="url" class="review-link" :href="pageHref(url)" target="_blank" rel="noopener">查看关联复盘 ↗</a>
@@ -1192,6 +1193,7 @@ onBeforeUnmount(() => {
             </div>
             <p class="source-line">{{ item.source }}</p>
             <div class="answer-evidence" :class="`answer-evidence--${item.answerEvidence.key}`"><strong>答案依据：{{ item.answerEvidence.label }}</strong><span>{{ item.answerEvidence.explanation }}</span></div>
+            <p v-if="item.reviewExplanation" class="grading-note"><strong>简要思路：</strong>{{ item.reviewExplanation }}</p>
             <p v-if="item.gradingNote" class="grading-note">{{ item.gradingNote }}</p>
             <a v-if="item.reviewUrl" class="review-link" :href="pageHref(item.reviewUrl)" target="_blank" rel="noopener">打开原复盘与解析 ↗</a>
             <a v-for="url in (item.relatedReviewUrls || [])" :key="url" class="review-link" :href="pageHref(url)" target="_blank" rel="noopener">查看关联复盘 ↗</a>

@@ -15,6 +15,7 @@ for (const { question, reviewUrl } of pool.entries) {
   assert.deepEqual(question.options.map((option) => option.label), ['A', 'B', 'C', 'D'])
   assert.ok(question.options.every((option) => option.html))
   assert.match(question.gradingNote, /未逐题与粉笔核对/)
+  assert.ok(question.reviewExplanation)
 }
 assert.equal(byTopic['average-change'].correct, 'D')
 assert.deepEqual([40.1 - 47.6, 36.8 - 49.6, 24.6 - 39, 97.9 - 89.5].map((n) => n > 0), [false, false, false, true])

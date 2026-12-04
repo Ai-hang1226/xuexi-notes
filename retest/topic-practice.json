@@ -42,7 +42,8 @@
         "sourceSystem": "ERRRC/xingcezhenti",
         "sourceCommit": "278984401124db40da5163a31275b8deb9c282f4",
         "sourcePaper": "06-资料分析/2024年江苏省公务员录用考试《行测》题（A类）（网友回忆版）.md",
-        "sourceQid": "5919129"
+        "sourceQid": "5919129",
+        "reviewExplanation": "人均垫付金额＝减少垫付金额÷结算人次。只有 D 项金额环比增速 97.9% 高于人次增速 89.5%，所以人均金额增加；其余三项的金额增速均低于人次增速。"
       }
     },
     {
@@ -86,7 +87,8 @@
         "sourceSystem": "ERRRC/xingcezhenti",
         "sourceCommit": "278984401124db40da5163a31275b8deb9c282f4",
         "sourcePaper": "06-资料分析/2023年江苏省公务员录用考试《行测》题（A类）（网友回忆版）.md",
-        "sourceQid": "5699148"
+        "sourceQid": "5699148",
+        "reviewExplanation": "比较 2012—2021 年年均增速：制造业增加值增长 6.4%，低于国内生产总值的 6.6%，所占比重下降；其余三项的增速均高于 6.6%。"
       }
     },
     {
@@ -130,7 +132,8 @@
         "sourceSystem": "ERRRC/xingcezhenti",
         "sourceCommit": "278984401124db40da5163a31275b8deb9c282f4",
         "sourcePaper": "05-判断推理/2025年江苏省公务员录用考试《行测》题（A类）（网友回忆版）.md",
-        "sourceQid": "11367773"
+        "sourceQid": "11367773",
+        "reviewExplanation": "题干各图均可一笔画成，且都有两个三角形封闭面；比较选项，C 的两个三角形面及一笔画条件均满足。判断笔画时，连通图有 0 个或 2 个奇点即可一笔画成。"
       }
     }
   ]

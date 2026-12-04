@@ -1,8 +1,9 @@
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 const props = defineProps({ src: { type: String, required: true }, detail: { type: String, default: '' }, alt: { type: String, required: true }, caption: { type: String, default: '' } })
 const zoom = ref(100)
+onMounted(() => { if (matchMedia('(max-width: 640px)').matches) zoom.value = 125 })
 const adjust = amount => { zoom.value = Math.max(100, Math.min(250, zoom.value + amount)) }
 </script>
 

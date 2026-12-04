@@ -102,7 +102,7 @@ const sidebar = [
             collapsed: true,
             items: [
               { text: '图推知识库', link: '/xingce/图推特征与操作速查' },
-              { text: '图推逐点图解', link: '/xingce/panduan-tuxing' },
+              { text: '图形推理总览', link: '/xingce/panduan-tuxing' },
               { text: '空间折叠 · 公共边与顶点', link: '/xingce/空间折叠-公共边与顶点对应' },
               { text: '图例 · 定性分析', link: '/xingce/图推图例/01-定性' },
               { text: '图例 · 定量分析', link: '/xingce/图推图例/02-定量' },

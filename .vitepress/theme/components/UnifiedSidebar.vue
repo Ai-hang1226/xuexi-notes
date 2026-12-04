@@ -35,7 +35,9 @@ const tree = computed(() => {
     if (node.link && !node.link.includes('#')) {
       const path = normalize(node.link)
       const isPage = path === currentPath.value
-      const pageHeadings = isPage ? headings.value : (headingIndex[path] || [])
+      let pageHeadings = isPage ? headings.value : (headingIndex[path] || [])
+      // The page link itself already represents an identical H1; keep its child headings.
+      if (pageHeadings[0]?.level === 1 && pageHeadings[0].text.trim() === (node.text || '').trim()) pageHeadings = pageHeadings.slice(1)
       if (isPage) attached = true
       const additions = outlineTree(pageHeadings, path)
       if (additions.length) node.items = [...(node.items || []), ...additions]

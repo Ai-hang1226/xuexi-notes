@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">四面体展开图：先认公共棱，再比端点</title>
+  <desc id="desc">中央三角形为ABC，相邻三面为ABD、ACD、BCD，三个外侧D折叠后是同一个顶点。ABC与ABD共棱AB，两个标记都靠近A端。</desc>
+  <rect x="2" y="2" width="1196" height="816" rx="24" fill="#f7faff" stroke="#cbd8ea" stroke-width="4"/>
+  <text x="46" y="62" font-family="Microsoft YaHei, sans-serif" font-size="38" font-weight="700" fill="#173455">四面体：认面 → 定棱 → 核对两端</text>
+  <text x="48" y="102" font-family="Microsoft YaHei, sans-serif" font-size="24" fill="#536780">教学示意，字母用于固定对应关系</text>
+  <path d="M340 170 L220 378 L460 378 Z" fill="#dcecff" stroke="#223d59" stroke-width="4"/>
+  <path d="M100 170 L340 170 L220 378 Z M340 170 L580 170 L460 378 Z M220 378 L460 378 L340 586 Z" fill="#fff" stroke="#223d59" stroke-width="4"/>
+  <path d="M340 170 L220 378" fill="none" stroke="#245ccc" stroke-width="9" stroke-linecap="round"/>
+  <g font-family="Times New Roman, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#173455">
+    <text x="328" y="155">A</text><text x="195" y="410">B</text><text x="467" y="410">C</text>
+    <text x="188" y="230">ABD</text><text x="383" y="230">ACD</text><text x="307" y="475">BCD</text><text x="302" y="295">ABC</text>
+  </g>
+  <g font-family="Times New Roman, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#bd4343">
+    <text x="75" y="155">D</text><text x="590" y="155">D</text><text x="330" y="632">D</text>
+  </g>
+  <circle cx="311" cy="190" r="10" fill="#e17023"/><circle cx="333" cy="205" r="10" fill="#245ccc"/>
+  <text x="47" y="690" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#173455">三个 D 折起后是同一个顶点</text>
+  <text x="47" y="730" font-family="Microsoft YaHei, sans-serif" font-size="24" fill="#536780">蓝线：ABC 与 ABD 的公共棱 AB</text>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#173455">
+    <rect x="640" y="145" width="505" height="150" rx="16" fill="#fff" stroke="#d6e2f0" stroke-width="2"/>
+    <text x="665" y="187" font-size="29" font-weight="700">① 选面，固定两端</text>
+    <text x="665" y="230" font-size="25">以 ABC 为参照面，认清 A、B。</text>
+    <text x="665" y="267" font-size="23">不能把 A、B 随意对调。</text>
+    <rect x="640" y="315" width="505" height="150" rx="16" fill="#fff" stroke="#d6e2f0" stroke-width="2"/>
+    <text x="665" y="357" font-size="29" font-weight="700">② 找公共棱 AB</text>
+    <text x="665" y="400" font-size="25">另一面是 ABD，共用 A 和 B。</text>
+    <text x="665" y="437" font-size="23">四面体各面相邻，没有相对面。</text>
+    <rect x="640" y="485" width="505" height="165" rx="16" fill="#fff" stroke="#d6e2f0" stroke-width="2"/>
+    <text x="665" y="527" font-size="29" font-weight="700">③ 对照图案靠近哪一端</text>
+    <text x="665" y="570" font-size="25">蓝点与橙点都靠近 A 端。</text>
+    <text x="665" y="608" font-size="23">选项若把对应标记换到 B 端，</text>
+    <text x="665" y="640" font-size="23">且端点对应已确定，可排除。</text>
+  </g>
+  <text x="48" y="786" font-family="Microsoft YaHei, sans-serif" font-size="23" fill="#536780">比较前先确认是同一面、同一条棱和同一端点；不能只凭纸面远近判断。</text>
+</svg>

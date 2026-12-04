@@ -1,19 +1,50 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 import questions from '../review-catalog.json'
+import searchText from '../../data/review-search.json'
 import { reviewModules, moduleFromSearch } from './review-filters.mjs'
 
 const modules = reviewModules
 const types = ['错题', '不确定', '猜题', '耗时较长', '未作答', '答对复习', '待复盘']
 const module = ref('全部')
-const syncModuleFromUrl = () => { module.value = moduleFromSearch(window.location.search) }
-onMounted(() => { syncModuleFromUrl(); window.addEventListener('popstate', syncModuleFromUrl) })
-onUnmounted(() => window.removeEventListener('popstate', syncModuleFromUrl))
 const type = ref('全部')
 const keyword = ref('')
 const pendingFilter = ref('')
 const sort = ref('date-desc')
+const filterStorageKey = 'xuexi-notes:review-filters:v1'
+let filtersRestored = false
+const restoreFilters = () => {
+  const params = new URLSearchParams(window.location.search)
+  let saved
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(filterStorageKey) || 'null')
+    // Keep each matching entry's filters even when the router replaces browser history state.
+    // A link for a different module starts with that module's default filters.
+    saved = window.history.state?.reviewCatalogFilters || ((!params.has('module') || stored?.search === window.location.search) ? stored : null)
+  } catch { saved = null }
+  // Without saved filters for this entry, start with the requested module.
+  if (!saved && params.has('module')) {
+    module.value = moduleFromSearch(window.location.search)
+    type.value = '全部'; keyword.value = ''; pendingFilter.value = ''; sort.value = 'date-desc'
+    return
+  }
+  if (saved) {
+    module.value = modules.includes(saved.module) ? saved.module : '全部'
+    type.value = types.includes(saved.type) ? saved.type : '全部'
+    keyword.value = typeof saved.keyword === 'string' ? saved.keyword : ''
+    pendingFilter.value = ['transfer', 'review'].includes(saved.pendingFilter) ? saved.pendingFilter : ''
+    sort.value = ['date-desc', 'date-asc', 'time-desc'].includes(saved.sort) ? saved.sort : 'date-desc'
+  }
+}
+onMounted(() => { restoreFilters(); filtersRestored = true; window.addEventListener('popstate', restoreFilters) })
+onUnmounted(() => window.removeEventListener('popstate', restoreFilters))
+watch([module, type, keyword, pendingFilter, sort], () => {
+  if (!filtersRestored) return
+  const saved = { module: module.value, type: type.value, keyword: keyword.value, pendingFilter: pendingFilter.value, sort: sort.value, search: window.location.search }
+  try { sessionStorage.setItem(filterStorageKey, JSON.stringify(saved)) } catch { /* Filters remain usable without storage. */ }
+  try { window.history.replaceState({ ...window.history.state, reviewCatalogFilters: saved }, '') } catch { /* Browsing remains available. */ }
+})
 
 const isTransferPending = q => /待验证|未验证|独立迁移/.test(q.note || '')
 const isReviewPending = q => q.types.includes('待复盘')
@@ -38,7 +69,7 @@ const filtered = computed(() => {
     (module.value === '全部' || q.module === module.value) &&
     (type.value === '全部' || q.types.includes(type.value)) &&
     (!pendingFilter.value || (pendingFilter.value === 'transfer' ? isTransferPending(q) : isReviewPending(q))) &&
-    (!kw || (q.title + ' ' + (q.note || '')).toLowerCase().includes(kw)))
+    (!kw || [q.title, q.note, searchText[q.id]].filter(Boolean).join(' ').toLowerCase().includes(kw)))
   const sorted = [...list]
   if (sort.value === 'date-asc') sorted.sort((a, b) => (a.date || '').localeCompare(b.date || ''))
   else if (sort.value === 'time-desc') sorted.sort((a, b) => (b.seconds || 0) - (a.seconds || 0))

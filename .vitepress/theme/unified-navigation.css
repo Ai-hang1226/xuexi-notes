@@ -41,6 +41,7 @@
 @media (max-width: 640px) {
   .original-figure__stage, .original-figure__original { max-height: 65vh; }
   .original-figure__hint { font-size: 13px; }
+  .original-figure__controls button { width: 42px; height: 42px; }
   .original-figure__original img { min-width: 720px; }
 }
 @media print { .original-figure__controls { display: none; } .original-figure__stage { max-height: none; overflow: visible; } }

@@ -3,6 +3,10 @@ import fs from 'node:fs'
 import { reviewModules, moduleFromSearch } from '../cuotiben/components/review-filters.mjs'
 
 const catalog = JSON.parse(fs.readFileSync(new URL('../cuotiben/review-catalog.json', import.meta.url), 'utf8'))
+const searchable = JSON.parse(fs.readFileSync(new URL('../data/review-search.json', import.meta.url), 'utf8'))
+assert.equal(Object.keys(searchable).length, catalog.length, 'every review has a searchable section')
+assert.ok(searchable['2026-11-23-fenbi-a-q3'].includes('两期平均数'), 'question discussion must be searchable by its actual concept')
+assert.ok(!searchable['2026-11-23-fenbi-a-q1'].includes('两期平均数'), 'search text must not spill into the next question')
 for (const module of reviewModules) {
   const query = '?module=' + encodeURIComponent(module)
   assert.equal(moduleFromSearch(query), module, module)

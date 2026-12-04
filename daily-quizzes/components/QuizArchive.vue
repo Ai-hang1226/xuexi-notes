@@ -39,7 +39,7 @@ const statusClass = (status) => status === '已批改' ? 'is-reviewed' : status 
             </div>
             <p v-if="item.detail" class="quiz-card__detail">{{ item.detail }}</p>
             <nav class="record-links" :aria-label="`${item.date}测验相关记录`">
-              <a v-for="[label, href] in item.links" :key="href" :href="withBase(href)">{{ label }}</a>
+              <a v-for="[label, href] in item.links" :key="href" :href="withBase(href)">{{ item.status === '待作答' && label === '结果与解析' ? '等待交卷' : label }}</a>
             </nav>
           </article>
         </div>

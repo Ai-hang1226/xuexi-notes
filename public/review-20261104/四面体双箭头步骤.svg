@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">四面体双箭头：两支箭头都要固定起点和终点</title>
+  <desc id="desc">四面体展开图中，以蓝色箭头B指向A标记公共棱的方向，以橙色箭头从AB中点M指向相邻面的顶点D。比较选项前需要确认是同一组顶点。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#245ccc"/></marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c45b19"/></marker>
+  </defs>
+  <rect x="2" y="2" width="1196" height="756" rx="24" fill="#f7faff" stroke="#cbd8ea" stroke-width="4"/>
+  <text x="46" y="62" font-family="Microsoft YaHei, sans-serif" font-size="38" font-weight="700" fill="#173455">双箭头：先认同一条棱，再标两个方向</text>
+  <text x="48" y="102" font-family="Microsoft YaHei, sans-serif" font-size="24" fill="#536780">教学示意：图中箭头是辅助标记，不是题目原有图案</text>
+  <path d="M340 170 L220 378 L460 378 Z" fill="#dcecff" stroke="#223d59" stroke-width="4"/>
+  <path d="M100 170 L340 170 L220 378 Z M340 170 L580 170 L460 378 Z M220 378 L460 378 L340 586 Z" fill="#fff" stroke="#223d59" stroke-width="4"/>
+  <path d="M233 355 L327 192" fill="none" stroke="#245ccc" stroke-width="7" marker-end="url(#blue)"/>
+  <path d="M279 273 L126 184" fill="none" stroke="#c45b19" stroke-width="7" marker-end="url(#orange)"/>
+  <circle cx="280" cy="274" r="9" fill="#173455"/>
+  <g font-family="Times New Roman, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#173455">
+    <text x="328" y="155">A</text><text x="195" y="410">B</text><text x="467" y="410">C</text><text x="291" y="286">M</text>
+    <text x="191" y="215">ABD</text><text x="393" y="225">ACD</text><text x="306" y="477">BCD</text><text x="320" y="340">ABC</text>
+  </g>
+  <g font-family="Times New Roman, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#bd4343">
+    <text x="75" y="155">D</text><text x="590" y="155">D</text><text x="330" y="630">D</text>
+  </g>
+  <g font-family="Microsoft YaHei, sans-serif" fill="#173455">
+    <rect x="640" y="150" width="510" height="160" rx="16" fill="#fff" stroke="#d6e2f0" stroke-width="2"/>
+    <text x="665" y="193" font-size="29" font-weight="700">① 第一支：B → A</text>
+    <text x="665" y="237" font-size="25">用共同棱的两个端点固定方向。</text>
+    <text x="665" y="275" font-size="23">同一条箭头不能换起点或终点。</text>
+    <rect x="640" y="330" width="510" height="160" rx="16" fill="#fff" stroke="#d6e2f0" stroke-width="2"/>
+    <text x="665" y="373" font-size="29" font-weight="700">② 第二支：M → D</text>
+    <text x="665" y="417" font-size="25">M 是 AB 中点；D 在相邻面 ABD。</text>
+    <text x="665" y="455" font-size="23">同一个选项里使用相同画法。</text>
+    <rect x="640" y="510" width="510" height="120" rx="16" fill="#fff" stroke="#d6e2f0" stroke-width="2"/>
+    <text x="665" y="553" font-size="29" font-weight="700">③ 再核对选项</text>
+    <text x="665" y="598" font-size="23">先确定同一 A、B、D，再比图案。</text>
+  </g>
+  <text x="48" y="700" font-family="Microsoft YaHei, sans-serif" font-size="23" fill="#536780">不能只比较屏幕上的上下左右；观察方向不同，先以顶点和公共棱对齐。</text>
+</svg>

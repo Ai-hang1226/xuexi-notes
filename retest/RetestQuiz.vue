@@ -15,6 +15,11 @@ const historicalReviewById = new Map()
 const questions = ref([])
 const localQuestionCount = ref(0)
 const questionDataLoaded = ref(false)
+const questionDataError = ref(false)
+const localRecordsRead = ref(false)
+const localRecordsError = ref(false)
+const initialSyncPending = ref(true)
+const recordDataReady = computed(() => localRecordsRead.value && !localRecordsError.value && questionDataLoaded.value && !initialSyncPending.value)
 const unscoredReviewCount = ref(0)
 const pendingOriginalQuestions = computed(() => questions.value.filter((question) =>
   isEligibleRealQuestion(question) && (transferPendingUrls.has(question.reviewUrl)
@@ -41,11 +46,13 @@ const loadingQuiz = ref(false)
 const poolNotice = ref('')
 let timer = null
 let recordSyncTimer = null
+let initialSyncTimer = null
 let skillIndexPromise = null
 let localQuestionPromise = null
 
 async function loadLocalQuestionData() {
   if (!localQuestionPromise) {
+    questionDataError.value = false
     localQuestionPromise = Promise.all([
       import('./questions.json'),
       import('../cuotiben/review-catalog.json'),
@@ -63,6 +70,7 @@ async function loadLocalQuestionData() {
       return questions.value
     }).catch((error) => {
       localQuestionPromise = null
+      questionDataError.value = true
       throw error
     })
   }
@@ -630,6 +638,7 @@ function persistLocalRecords() {
 
 function readLocalRecords() {
   try {
+    localRecordsError.value = false
     const saved = JSON.parse(localStorage.getItem(storageKey) || '{}')
     if (Array.isArray(saved.attempts)) attempts.value = saved.attempts
     if (saved.mistakeCounts && typeof saved.mistakeCounts === 'object') mistakeCounts.value = saved.mistakeCounts
@@ -670,6 +679,7 @@ function readLocalRecords() {
     if (saved.questionArchive && typeof saved.questionArchive === 'object') questionArchive.value = saved.questionArchive
   } catch {
     storageWarning.value = true
+    localRecordsError.value = true
   }
 }
 
@@ -760,7 +770,13 @@ function syncAccountOnFocus() {
 
 onMounted(() => {
   readLocalRecords()
-  void syncCurrentDeviceInBackground().then(readLocalRecords)
+  localRecordsRead.value = true
+  // Do not briefly present an empty history while stored records are still loading.
+  initialSyncTimer = window.setTimeout(() => { initialSyncPending.value = false }, 5000)
+  void syncCurrentDeviceInBackground().then(readLocalRecords).finally(() => {
+    window.clearTimeout(initialSyncTimer)
+    initialSyncPending.value = false
+  })
   void loadLocalQuestionData().catch(() => {
     poolNotice.value = '本地题库暂时未能载入；点击开始时会重试，题库恢复后才能显示完整题目。'
   })
@@ -784,6 +800,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   if (timer) window.clearInterval(timer)
   window.clearTimeout(recordSyncTimer)
+  window.clearTimeout(initialSyncTimer)
   questionClock.pause()
   window.removeEventListener('focus', syncQuestionClock)
   window.removeEventListener('focus', syncAccountOnFocus)
@@ -800,16 +817,20 @@ onBeforeUnmount(() => {
         <div class="intro-copy">
           <span class="eyebrow">行测复测 · 全站错题持续积累</span>
           <h1>错题再练，交卷即看结果</h1>
-          <p>每轮先复测你以前做错、猜测、不确定或超时偏慢的题。旧题连续两次答对、未标不确定且没有超过题型用时线后，才退出优先池；旧题优先池清空后才加入2020年及以后的技能真题。</p>
+          <p>优先复测错题、猜题、不确定和耗时题；交卷后查看答案与结果。</p>
           <button class="button button--primary" type="button" :disabled="loadingQuiz" @click="startQuiz('mixed')">{{ loadingQuiz ? '正在组 20 题…' : '开始20题真题复测' }} <span v-if="!loadingQuiz" aria-hidden="true">→</span></button>
           <button class="button button--outline pending-scope-button" type="button" :disabled="loadingQuiz || (questionDataLoaded && pendingOriginalQuestions.length < questionCount)" @click="startQuiz('pending-originals')">{{ questionDataLoaded ? `复做待验证原题（${pendingOriginalQuestions.length} 道）` : '读取题库后复做待验证原题' }}</button>
           <small class="pending-scope-note">复做原题用于回忆和检查，不会自动清除“独立运用待验证”状态。</small>
-          <small class="pending-scope-note">旧题再次复盘后，连续答对次数从新复盘之后重新计算；仅记录到日期的，同日作答保留但不推定先后。</small>
-          <small class="preflight-caveat">开始前请留意：参考答案取自固定版原卷，尚未逐题与粉笔核对，遇到题面或答案疑问请按同题版本到粉笔核对；本轮优先复测旧题，熟题得分不代表陌生题水平。</small>
+          <small class="preflight-caveat">参考答案取自固定版原卷，尚未逐题与粉笔核对；有疑问请核对同题版本。</small>
           <a class="button button--quiet library-entry" :href="withBase('/retest/library/')">查看全站题库 →</a>
           <a class="button button--quiet library-entry" :href="withBase('/retest/essay.html')">申论复测 →</a>
-          <small class="priority-note">每次仍为20题；旧题不足时先用已做过的本站题补足。记录先保存在本机；登录同一邮箱后可跨设备同步，不改写原有成绩和复测台账。</small>
-          <small v-if="unscoredReviewCount" class="pending-scope-note">另有 {{ unscoredReviewCount }} 条历史记录因自编或题源、答案未达到自动判分要求，仍可从错题本查看，但不会误当成可判分真题。</small>
+          <details class="intro-rules">
+            <summary>查看出题、答案和记录说明</summary>
+            <p>每轮先复测你以前做错、猜测、不确定或超时偏慢的题。旧题连续两次答对、未标不确定且没有超过题型用时线后，才退出优先池；旧题优先池清空后才加入2020年及以后的技能真题。熟题得分不代表陌生题水平。</p>
+            <p>旧题再次复盘后，连续答对次数从新复盘之后重新计算；仅记录到日期的，同日作答保留但不推定先后。</p>
+            <p>每次仍为20题；旧题不足时先用已做过的本站题补足。记录先保存在本机；登录同一邮箱后可跨设备同步，不改写原有成绩和复测台账。</p>
+            <p v-if="unscoredReviewCount">另有 {{ unscoredReviewCount }} 条历史记录因自编或题源、答案未达到自动判分要求，仍可从错题本查看，但不会误当成可判分真题。</p>
+          </details>
         </div>
         <div class="intro-metrics" aria-label="复测题库信息">
           <div><strong>{{ skillPool.indexedQuestions.toLocaleString('zh-CN') }}</strong><span>道技能真题（2020+）</span></div>
@@ -853,14 +874,20 @@ onBeforeUnmount(() => {
       <section class="record-section mistake-bank">
         <div class="section-title">
           <div><span class="eyebrow">逐题历史</span><h2>我的行测错题复测库</h2></div>
-          <span>{{ mistakeRecords.length }} 道曾错 · {{ pendingMistakeCount }} 道最近仍错</span>
+          <span v-if="recordDataReady">{{ mistakeRecords.length }} 道曾错 · {{ pendingMistakeCount }} 道最近仍错</span>
+          <span v-else>正在读取记录</span>
         </div>
         <p class="mistake-intro">按错题发生日期归档。点开日期即可查看当天答错的题、你的答案和参考答案；同一道题反复答错会逐次保留。登录同一邮箱后，其他浏览器和设备的错题也会合并进来。</p>
-        <div v-if="mistakeRecords.length" class="mistake-tools">
+        <div v-if="recordDataReady && mistakeRecords.length" class="mistake-tools">
           <label><span class="sr-only">筛选错题</span><input v-model="mistakeFilter" type="search" placeholder="按模块、题目或来源搜索"></label>
           <span>按北京时间从新到旧 · 点日期展开</span>
         </div>
-        <div v-if="mistakeDateGroups.length" class="mistake-date-list">
+        <div v-if="!recordDataReady" class="empty-state" role="status">
+          <template v-if="localRecordsError">本机记录暂时无法读取，请检查浏览器存储权限；不要清除浏览器数据。</template>
+          <template v-else-if="questionDataError">题库暂未读取成功，已有记录未被清除。<button type="button" @click="loadLocalQuestionData().catch(() => {})">重试</button></template>
+          <template v-else>正在读取本机记录和题库…</template>
+        </div>
+        <div v-else-if="mistakeDateGroups.length" class="mistake-date-list">
           <details v-for="group in mistakeDateGroups" :key="group.date" class="mistake-date-group">
             <summary>
               <span class="mistake-date-summary__copy">
@@ -900,7 +927,7 @@ onBeforeUnmount(() => {
           </details>
         </div>
         <div v-else-if="mistakeRecords.length" class="empty-state">没有找到匹配题目，换个模块名或关键词试试。</div>
-        <div v-else class="empty-state">还没有行测错题记录。完成第一组复测后，错题会自动出现在这里。</div>
+        <div v-else class="empty-state">本机暂无行测错题记录。完成复测后会显示在这里；其他设备的记录请登录同一邮箱并查看同步状态。</div>
       </section>
 
       <section v-if="flaggedReviewRecords.length" class="record-section mistake-bank">
@@ -1126,6 +1153,9 @@ onBeforeUnmount(() => {
 .button--outline { width: 100%; border-color: color-mix(in srgb, var(--quiz-accent) 32%, var(--vp-c-divider)); color: var(--quiz-accent); background: var(--vp-c-bg); }
 .pending-scope-button { margin-top: 10px; }
 .pending-scope-note { display: block; margin-top: 6px; color: var(--vp-c-text-2); font-size: 11px; line-height: 1.55; }
+.intro-rules { margin-top: 14px; color: var(--vp-c-text-2); font-size: 14px; line-height: 1.65; }
+.intro-rules summary { color: var(--vp-c-brand-1); cursor: pointer; font-weight: 700; }
+.intro-copy .intro-rules p { margin: 8px 0; font-size: 14px; }
 .preflight-caveat { display: block; margin-top: 12px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--quiz-accent) 24%, var(--vp-c-divider)); border-left: 3px solid var(--quiz-accent); border-radius: 9px; color: var(--vp-c-text-2); background: color-mix(in srgb, var(--quiz-accent) 6%, var(--vp-c-bg)); font-size: 12px; line-height: 1.65; }
 .privacy-note { display: block; margin-top: 11px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.55; }
 .priority-note { display: block; margin-top: 11px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.6; }

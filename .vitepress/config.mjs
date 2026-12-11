@@ -1,7 +1,12 @@
+import fs from 'node:fs'
 import { defineConfig } from 'vitepress'
 import { readableTables } from './readable-tables.mjs'
 import { completeSidebar } from './navigation.mjs'
-import dailyQuizSidebar from '../daily-quizzes/sidebar.json'
+// 用 fs 读取而非 import：Node 直接加载本文件时要求 JSON 导入带 type 属性，Vite 不需要。
+// 统一走 fs 后，scripts/check-links.mjs 也能直接 import 本文件拿到真实侧栏树，
+// 不必再靠正则从源码文本里猜链接（那样会漏掉 completeSidebar 自动归类的页面）。
+const dailyQuizSidebar = JSON.parse(
+  fs.readFileSync(new URL('../daily-quizzes/sidebar.json', import.meta.url), 'utf8'))
 
 // ─────────────────────────────────────────────────────────────
 // 分享卡（OG / Twitter）按页面生成所需的站点级常量
@@ -384,6 +389,9 @@ const sidebar = [
   },
 ]
 
+// 供 scripts/check-links.mjs 复用：自动归类后的最终侧栏树。
+export const sidebarTree = completeSidebar(sidebar)
+
 export default defineConfig({
   title: '考公知识库',
   description: '行测知识、申论训练、真题测验与错题复盘的清晰入口',
@@ -439,7 +447,7 @@ export default defineConfig({
     returnToTopLabel: '返回顶部',
     darkModeSwitchLabel: '外观',
     nav: [],
-    sidebar: completeSidebar(sidebar),
+    sidebar: sidebarTree,
     aside: false,
 
     socialLinks: [

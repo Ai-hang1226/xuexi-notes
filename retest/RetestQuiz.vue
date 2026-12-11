@@ -2,15 +2,15 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import skillPool from './xingcezhenti-pool.json'
+// 同考点真题的入口已移除，但这份数据仍用于恢复云端历史快照里已作答的题目，
+// 直接删掉会让以前做过的题丢失题面。
 import topicPractice from './topic-practice.json'
 import OriginalFigure from '../.vitepress/theme/components/OriginalFigure.vue'
 import RecordBackup from './components/RecordBackup.vue'
 import { getAnswerEvidence } from './question-evidence.js'
 import { createQuestionClock } from './question-clock.js'
 import { countCleanCorrectStreak } from './review-priority-logic.mjs'
-import { buildKnownQuestions, topicQuestionIsKnown } from './topic-practice.mjs'
 import { saveStudyAttempt, syncCurrentDeviceInBackground } from './sync/study-records.js'
-import { fetchSkillQuestions, normalizeQuestionText } from '../scripts/xingcezhenti-runtime.mjs'
 
 const questionCount = 20
 const storageKey = 'xuexi-notes:retest-prototype:v1'
@@ -47,13 +47,9 @@ const confirmSubmit = ref(false)
 const storageWarning = ref(false)
 const loadingQuiz = ref(false)
 const poolNotice = ref('')
-const topicPanelOpen = ref(false)
-const selectedTopic = ref('')
-const topicMessage = ref('')
 let timer = null
 let recordSyncTimer = null
 let initialSyncTimer = null
-let skillIndexPromise = null
 let localQuestionPromise = null
 
 async function loadLocalQuestionData() {
@@ -137,7 +133,9 @@ function snapshotQuestion(item) {
 }
 
 const currentQuestion = computed(() => selectedQuestions.value[currentIndex.value])
-const activeQuestionCount = computed(() => mode.value === 'mistake-answer' ? 1 : questionCount)
+const activeQuestionCount = computed(() => mode.value === 'mistake-answer'
+  ? 1
+  : (selectedQuestions.value.length || questionCount))
 const answeredCount = computed(() => Object.keys(answers.value).filter((id) => answers.value[id]).length)
 const unansweredCount = computed(() => Math.max(0, activeQuestionCount.value - answeredCount.value))
 const elapsedSeconds = computed(() => startedAt.value
@@ -337,37 +335,13 @@ function questionSeconds(questionId) {
   return Math.floor(questionClock.elapsedMs(questionId, now.value) / 1000)
 }
 
-function allocateModuleTargets(count) {
-  const total = skillPool.modules.reduce((sum, module) => sum + module.questionCount, 0)
-  const rows = skillPool.modules.map((module) => {
-    const exact = count * module.questionCount / total
-    return { key: module.key, value: Math.floor(exact), remainder: exact - Math.floor(exact) }
-  })
-  let unassigned = count - rows.reduce((sum, row) => sum + row.value, 0)
-  for (const row of [...rows].sort((a, b) => b.remainder - a.remainder).slice(0, unassigned)) row.value++
-  return Object.fromEntries(rows.map((row) => [row.key, row.value]))
+// 早期记录按每题 5 分记分；题数现在可变，统一按比例折算成百分制。
+function attemptScore(attempt) {
+  const total = Number(attempt?.total) || questionCount
+  return total ? Math.round((attempt.correct / total) * 100) : 0
 }
 
-function questionFingerprint(question) {
-  return normalizeQuestionText(question.stemHtml + question.options.map((option) => option.html).join(''))
-}
-
-async function loadSkillIndex(signal) {
-  if (!skillIndexPromise) {
-    skillIndexPromise = fetch(withBase('/retest/xingcezhenti-index.json'), { cache: 'force-cache', signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(`技能题库目录暂不可用（HTTP ${response.status}）`)
-        return response.json()
-      })
-      .catch((error) => {
-        skillIndexPromise = null
-        throw error
-      })
-  }
-  return skillIndexPromise
-}
-
-async function drawQuestions(signal, scope = 'mixed') {
+async function drawQuestions(scope = 'mixed') {
   if (scope === 'pending-originals') {
       const priority = pendingOriginalQuestions.value
       .filter(isReviewPriority)
@@ -381,72 +355,21 @@ async function drawQuestions(signal, scope = 'mixed') {
     return shuffle(selected)
   }
 
-  const previousMistakes = availableRealQuestions.value
-    .filter(isReviewPriority)
-    .sort(compareReviewPriority)
-  const priority = previousMistakes.slice(0, questionCount)
-  const chosen = new Set(priority.map((question) => question.id))
+  // 复测范围：复盘过的错题优先，其次是你做过的题（含训练过的套卷和每日测验）。
+  // 不再从 2020—2026 年真题库抽新题；站内没做过也没复盘过的题同样不抽。
   const attemptedIds = new Set(Object.keys(questionHistory.value))
-  const previouslyDone = shuffle(availableRealQuestions.value.filter((question) =>
-    attemptedIds.has(question.id) && !chosen.has(question.id)))
-    .slice(0, Math.min(5, questionCount - priority.length))
-  for (const question of previouslyDone) chosen.add(question.id)
-
-  const remainingLocalSlots = questionCount - priority.length - previouslyDone.length
-  const localPool = shuffle(questions.value.filter((question) => isEligibleRealQuestion(question)
-    && !chosen.has(question.id)
-    && !isReviewPriority(question)
-    && (previousMistakes.length === 0 || attemptedIds.has(question.id))))
-  const localLimit = previousMistakes.length > 0
-    ? remainingLocalSlots
-    : Math.min(5, remainingLocalSlots)
-  const localQuestions = localPool.slice(0, localLimit)
-  for (const question of localQuestions) chosen.add(question.id)
-
-  const skillCount = previousMistakes.length === 0
-    ? Math.max(0, questionCount - priority.length - previouslyDone.length - localQuestions.length)
-    : 0
-  let remote = { questions: [], failures: [] }
-  if (skillCount > 0) {
-    const knownSkillQuestions = questions.value.filter(isSkillQuestion)
-    const excludedIds = new Set([
-      ...Object.keys(questionHistory.value),
-      ...Object.keys(mistakeCounts.value),
-      ...chosen,
-    ])
-    const excludedTexts = new Set(knownSkillQuestions.map(questionFingerprint).filter(Boolean))
-    try {
-      const index = await loadSkillIndex(signal)
-      remote = await fetchSkillQuestions({
-        index,
-        pool: skillPool,
-        targetCounts: allocateModuleTargets(skillCount),
-        excludedIds,
-        excludedTexts,
-        signal,
-      })
-    } catch (error) {
-      remote.failures.push(error.message || '行测真题源连接失败')
-    }
+  const pool = availableRealQuestions.value.filter((question) =>
+    isReviewPriority(question) || attemptedIds.has(question.id))
+  if (!pool.length) {
+    throw new Error('目前没有可复测的题：复盘记录和作答记录里都没有符合条件的题目。')
   }
-
-  const remoteIds = new Set(remote.questions.map((question) => question.id))
-  for (const id of remoteIds) chosen.add(id)
-  const fallback = shuffle(availableRealQuestions.value.filter((question) => !chosen.has(question.id)))
-  const selected = [...priority, ...previouslyDone, ...localQuestions, ...remote.questions]
-  const fallbackQuestions = fallback.slice(0, questionCount - selected.length)
-  const complete = [...selected, ...fallbackQuestions]
-  if (complete.length !== questionCount) {
-    throw new Error('来源记载清楚且题面完整的真题不足20道（当前可用' + complete.length + '道）；本轮不会用来源不明或题面不完整的条目补足。')
-  }
-
-  const sourceFailures = remote.failures.length
-  const localFill = previouslyDone.length + localQuestions.length + fallbackQuestions.length
-  poolNotice.value = sourceFailures && remote.questions.length === 0
-    ? '行测真题源暂不可用；本轮仅从本站来源明确的完整真题中抽取' + (priority.length + localFill) + '道，不用非真题凑数。'
-    : '本轮只使用来源明确、题面完整的真题：历史薄弱题' + priority.length
-      + '道，其他本站真题' + localFill + '道，技能题源' + remote.questions.length + '道。'
-      + (sourceFailures ? '无法读取的题源已跳过。' : '')
+  const priority = pool.filter(isReviewPriority).sort(compareReviewPriority).slice(0, questionCount)
+  const chosen = new Set(priority.map((question) => question.id))
+  const rest = shuffle(pool.filter((question) => !chosen.has(question.id)))
+  const doneFill = rest.slice(0, Math.max(0, questionCount - priority.length))
+  const complete = [...priority, ...doneFill]
+  poolNotice.value = '本轮只使用来源明确、题面完整的题：复盘错题' + priority.length
+    + '道，做过的其他题' + doneFill.length + '道；不再从 2020—2026 年真题库抽新题。'
   return shuffle(complete)
 }
 
@@ -455,11 +378,9 @@ async function startQuiz(scope = 'mixed') {
   loadingQuiz.value = true
   currentRunScope.value = scope
   poolNotice.value = ''
-  const controller = new AbortController()
-  const timeout = window.setTimeout(() => controller.abort(), 9000)
   try {
     await loadLocalQuestionData()
-    selectedQuestions.value = await drawQuestions(controller.signal, scope)
+    selectedQuestions.value = await drawQuestions(scope)
     answers.value = {}
     uncertainAnswers.value = {}
     currentIndex.value = 0
@@ -471,9 +392,8 @@ async function startQuiz(scope = 'mixed') {
     questionClock.select(selectedQuestions.value[0]?.id)
     scrollToTop()
   } catch (error) {
-    poolNotice.value = `${error.message} 本轮未开始；可以重试，网络不可用时请稍后再试。`
+    poolNotice.value = `${error.message} 本轮未开始。`
   } finally {
-    window.clearTimeout(timeout)
     loadingQuiz.value = false
   }
 }
@@ -492,30 +412,6 @@ function startMistakeReview(question, scope = 'mixed') {
   mode.value = 'mistake-answer'
   questionClock.select(question.id)
   scrollToTop()
-}
-
-async function startTopicPractice() {
-  const entry = topicPractice.entries.find((item) => item.topic === selectedTopic.value)
-  topicMessage.value = ''
-  if (!entry || loadingQuiz.value || !recordDataReady.value) return
-  loadingQuiz.value = true
-  try {
-    const catalogue = (await import('./full-catalog.json')).default
-    const pastSnapshots = Object.values(questionHistory.value).flatMap((items) => items.map((item) => item.question).filter(Boolean))
-    const known = buildKnownQuestions(
-      [...questions.value, ...Object.values(questionArchive.value), ...pastSnapshots, ...(catalogue.entries || [])],
-      [...Object.keys(questionHistory.value), ...Object.keys(mistakeCounts.value), ...historicalReviewById.keys()],
-    )
-    if (topicQuestionIsKnown(entry.question, known)) {
-      topicMessage.value = '这道题已在当前读取到的站内题库或作答记录中；本考点暂没有其他已核验题，请换一个考点。'
-      return
-    }
-    startMistakeReview({ ...entry.question, relatedReviewUrls: [entry.reviewUrl] }, 'topic-new')
-  } catch {
-    topicMessage.value = '暂时无法检查已有题目记录，未开始本题；请检查网络后重试。'
-  } finally {
-    loadingQuiz.value = false
-  }
 }
 
 function selectAnswer(label) {
@@ -554,7 +450,7 @@ function submitQuiz() {
     finishedAt: new Date(submittedAt.value).toISOString(),
     durationSeconds: elapsedSeconds.value,
     correct: correctCount.value,
-    total: questionCount,
+    total: results.value.length,
     answers: results.value.map((item) => ({
       id: item.id,
       answer: item.answer,
@@ -569,7 +465,7 @@ function submitQuiz() {
 
   for (const item of results.value) {
     if (!item.isCorrect) nextMistakes[item.id] = (nextMistakes[item.id] || 0) + 1
-    recordQuestionAttempt(item, attempt.id, '20题复测', item.durationSeconds)
+    recordQuestionAttempt(item, attempt.id, '错题复测', item.durationSeconds)
   }
   const nextArchive = { ...questionArchive.value }
   for (const item of results.value) {
@@ -615,7 +511,7 @@ function submitMistakeReview() {
     finishedAt: new Date(submittedAt.value).toISOString(),
   }
   const id = `${submittedAt.value}-${Math.random().toString(36).slice(2, 8)}`
-  recordQuestionAttempt(result, id, currentRunScope.value === 'topic-new' ? '同考点真题' : '单题复测', result.durationSeconds)
+  recordQuestionAttempt(result, id, '单题复测', result.durationSeconds)
   if (!result.isCorrect) mistakeCounts.value = { ...mistakeCounts.value, [question.id]: (mistakeCounts.value[question.id] || 0) + 1 }
   if (isSkillQuestion(question)) questionArchive.value = { ...questionArchive.value, [question.id]: question }
   mistakeResult.value = result
@@ -631,7 +527,7 @@ function submitMistakeReview() {
       questionId: result.id,
       question: snapshotQuestion(result),
       answer: questionHistory.value[result.id]?.at(-1),
-      practiceScope: currentRunScope.value === 'topic-new' ? 'topic-new' : 'retest',
+      practiceScope: 'retest',
     },
   })
   mode.value = 'mistake-result'
@@ -838,10 +734,6 @@ onMounted(() => {
   document.addEventListener('visibilitychange', syncQuestionClock)
   document.addEventListener('visibilitychange', syncAccountOnFocus)
   const params = new URLSearchParams(window.location.search)
-  if (topicPractice.entries.some((item) => item.topic === params.get('topic'))) {
-    selectedTopic.value = params.get('topic')
-    topicPanelOpen.value = true
-  }
   const scope = params.get('scope') === 'pending-originals' ? 'pending-originals' : 'mixed'
   if (params.get('start') === '1') {
     window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.hash}`)
@@ -870,44 +762,31 @@ onBeforeUnmount(() => {
           <span class="eyebrow">行测复测 · 全站错题持续积累</span>
           <h1>错题再练，交卷即看结果</h1>
           <p>优先复测错题、猜题、不确定和耗时题；交卷后查看答案与结果。</p>
-          <button class="button button--primary" type="button" :disabled="loadingQuiz" @click="startQuiz('mixed')">{{ loadingQuiz ? '正在组 20 题…' : '开始20题真题复测' }} <span v-if="!loadingQuiz" aria-hidden="true">→</span></button>
+          <button class="button button--primary" type="button" :disabled="loadingQuiz" @click="startQuiz('mixed')">{{ loadingQuiz ? '正在组题…' : '开始错题复测' }} <span v-if="!loadingQuiz" aria-hidden="true">→</span></button>
           <button class="button button--outline pending-scope-button" type="button" :disabled="loadingQuiz || (questionDataLoaded && pendingOriginalQuestions.length < questionCount)" @click="startQuiz('pending-originals')">{{ questionDataLoaded ? `复做待验证原题（${pendingOriginalQuestions.length} 道）` : '读取题库后复做待验证原题' }}</button>
           <small class="pending-scope-note">复做原题用于回忆和检查，不会自动清除“独立运用待验证”状态。</small>
-          <details id="topic-practice" class="topic-practice" :open="topicPanelOpen" @toggle="topicPanelOpen = $event.target.open">
-            <summary>练同考点的另一道真题</summary>
-            <p>先提供三个考点、各一道江苏 A 类网友回忆版真题。按当前读到的站内记录排重；是否在粉笔或其他设备做过，仍需你判断。答对不会自动改变原题的独立验证状态。</p>
-            <label for="topic-choice">选择考点</label>
-            <select id="topic-choice" v-model="selectedTopic" @change="topicMessage = ''">
-              <option value="" disabled>请选择</option>
-              <option v-for="item in topicPractice.entries" :key="item.topic" :value="item.topic">{{ item.label }}</option>
-            </select>
-            <button class="button button--outline" type="button" :disabled="loadingQuiz || !selectedTopic || !recordDataReady" @click="startTopicPractice">{{ loadingQuiz ? '正在检查已有记录…' : '开始一题' }}</button>
-            <p v-if="!recordDataReady">正在读取题库和已有记录，完成后可开始。</p>
-            <p v-if="topicMessage" role="status">{{ topicMessage }}</p>
-          </details>
           <small class="preflight-caveat">参考答案取自固定版本的上游题源，尚未逐题与粉笔核对；有疑问请核对同题版本。</small>
           <a class="button button--quiet library-entry" :href="withBase('/retest/library/')">查看全站题库 →</a>
           <a class="button button--quiet library-entry" :href="withBase('/retest/essay.html')">申论复测 →</a>
           <details class="intro-rules">
             <summary>查看出题、记录与数量说明</summary>
-            <p>每轮先复测你以前做错、猜测、不确定或超时偏慢的题。旧题连续两次答对、未标不确定且没有超过题型用时线后，才退出优先池；旧题优先池清空后才加入2020年及以后的行测真题。熟题得分不代表陌生题水平。</p>
+            <p>每轮先复测你以前做错、猜测、不确定或超时偏慢的题，其次是你做过的题（含训练过的套卷和每日测验）；不再从 2020—2026 年真题库抽新题。旧题连续两次答对、未标不确定且没有超过题型用时线后，才退出优先池。熟题得分不代表陌生题水平。</p>
             <p>旧题再次复盘后，连续答对次数从新复盘之后重新计算；仅记录到日期的，同日作答保留但不推定先后。</p>
-            <p>每次仍为20题；旧题不足时先用已做过的本站题补足。记录先保存在本机；登录同一邮箱后可跨设备同步，不改写原有成绩和复测台账。</p>
+            <p>每轮最多 20 题；只抽你复盘过或做过的题，不足 20 道时按实际数量组卷。记录先保存在本机；登录同一邮箱后可跨设备同步，不改写原有成绩和复测台账。</p>
             <p>错题本按复盘条目统计；“旧题待熟悉”按符合复测条件的题统计；“待验证原题”是已关联且符合条件的原题；下方错题库则来自已读取的复测作答。统计口径不同，数字不必相等。</p>
             <p v-if="unscoredReviewCount">另有 {{ unscoredReviewCount }} 条历史记录因自编或题源、答案未达到自动判分要求，仍可从错题本查看，但不会误当成可判分真题。</p>
           </details>
         </div>
         <div class="intro-metrics" aria-label="复测题库信息">
-          <div><strong>{{ skillPool.indexedQuestions.toLocaleString('zh-CN') }}</strong><span>道行测真题（2020+）</span></div>
-          <div><strong>20</strong><span>题 / 每次</span></div>
-          <div><strong>{{ questionDataLoaded ? reviewPriorityCount.toLocaleString('zh-CN') : '…' }}</strong><span>道旧题待熟悉</span></div>
+          <div><strong>{{ questionDataLoaded ? reviewPriorityCount.toLocaleString('zh-CN') : '…' }}</strong><span>道错题待复测</span></div>
+          <div><strong>20</strong><span>题 / 每轮上限</span></div>
         </div>
       </header>
       <p class="count-scope-note">复盘条目、待熟悉原题与已保存的作答使用不同统计口径，详见上方说明。</p>
       <p v-if="poolNotice" class="pool-notice" role="status">{{ poolNotice }}</p>
 
       <section class="how-it-works" aria-label="测验流程">
-        <div><span>01</span><b>抽题</b><small>只抽来源记载清楚、题面完整的真题；优先复测历史错题、猜题、不确定题和偏慢题，缺题时不拿来源不明或题面不完整的条目凑数。</small></div>
+        <div><span>01</span><b>抽题</b><small>只抽你复盘过或做过的题（复盘错题、猜题、不确定题和偏慢题优先）；来源记载清楚、题面完整，不拿没做过的题凑数。</small></div>
         <div><span>02</span><b>作答</b><small>可跳题、改答案，也可返回检查；可以标记“猜测 / 不确定”。</small></div>
         <div><span>03</span><b>复习</b><small>旧题连续两次答对、信心稳定且没有超时，才退出优先池；其他作答仍留在历次记录中。</small></div>
       </section>
@@ -920,7 +799,7 @@ onBeforeUnmount(() => {
           <div v-for="attempt in attempts.slice(0, 5)" :key="attempt.id || attempt.finishedAt" class="history-row">
             <span>{{ formatDate(attempt.finishedAt) }}</span>
             <strong>{{ attempt.correct }}/{{ attempt.total }} 题</strong>
-            <span>{{ attempt.correct * 5 }} 分</span>
+            <span>{{ attemptScore(attempt) }} 分</span>
             <span>{{ formatDuration(attempt.durationSeconds) }}</span>
           </div>
         </div>
@@ -930,7 +809,7 @@ onBeforeUnmount(() => {
             <div v-for="attempt in attempts.slice(5)" :key="attempt.id || attempt.finishedAt" class="history-row">
               <span>{{ formatDate(attempt.finishedAt) }}</span>
               <strong>{{ attempt.correct }}/{{ attempt.total }} 题</strong>
-              <span>{{ attempt.correct * 5 }} 分</span>
+              <span>{{ attemptScore(attempt) }} 分</span>
               <span>{{ formatDuration(attempt.durationSeconds) }}</span>
             </div>
           </div>
@@ -1024,8 +903,8 @@ onBeforeUnmount(() => {
 
       <aside class="source-note">
         <b>题库从哪里来</b>
-        <p>技能题源覆盖2020—2026年六个模块，共 {{ skillPool.indexedQuestions.toLocaleString('zh-CN') }} 道、{{ skillPool.eligibleSourceFiles.toLocaleString('zh-CN') }} 份原题文件，题目在点击开始后从固定版本按需读取并校验；这样不用把约百兆原始资料一次塞进网页。网站本身另有 {{ questionDataLoaded ? localQuestionCount : '正在载入' }} 道已整理题，包括综合真题、历史错题和知识点例题。<a :href="skillPool.questionCountSources[0]" target="_blank" rel="noopener">查看上游模块索引 ↗</a></p>
-        <p>技能题的参考答案取自固定版本的上游题源，尚未逐题与粉笔核对；遇到题面或答案疑问时，需按同题版本到粉笔核对。只有完整四选项且答案明确为A—D的题进入自动判分。浏览器保存每题历次作答；熟题得分不代表陌生题水平。</p>
+        <p>题目来自站内已整理的 {{ questionDataLoaded ? localQuestionCount : '正在载入' }} 道题，包括综合真题、历史错题和知识点例题；复测只抽其中你复盘过或做过的题，复盘错题优先。2020—2026 年真题库不再作为新题来源。</p>
+        <p>参考答案取自固定版本的上游题源，尚未逐题与粉笔核对；遇到题面或答案疑问时，需按同题版本到粉笔核对。只有完整四选项且答案明确为A—D的题进入自动判分。浏览器保存每题历次作答；熟题得分不代表陌生题水平。</p>
         <p><a :href="pageHref('/retest/answer-evidence')">查看答案核对记录（含答案）↗</a></p>
       </aside>
       <p v-if="storageWarning" class="storage-warning">当前浏览器没有保存本地记录；关闭页面后，本次记录可能无法保留。</p>
@@ -1033,7 +912,7 @@ onBeforeUnmount(() => {
 
     <template v-else-if="(mode === 'answer' || mode === 'mistake-answer') && currentQuestion">
       <header class="quiz-topbar">
-        <div><span class="eyebrow">{{ currentRunScope === 'topic-new' ? '同考点真题' : (mode === 'mistake-answer' ? '行测单题复测' : '行测20题复测') }} · 第 {{ currentIndex + 1 }} / {{ activeQuestionCount }} 题</span><h1>按自己的节奏完成</h1></div>
+        <div><span class="eyebrow">{{ mode === 'mistake-answer' ? '行测单题复测' : '行测错题复测' }} · 第 {{ currentIndex + 1 }} / {{ activeQuestionCount }} 题</span><h1>按自己的节奏完成</h1></div>
         <div class="timer-pills">
           <div class="timer-pill"><span class="timer-dot"></span><span>整卷</span><strong>{{ formatDuration(elapsedSeconds) }}</strong></div>
           <div class="timer-pill timer-pill--question"><span>本题</span><strong>{{ formatDuration(questionSeconds(currentQuestion.id)) }}</strong></div>
@@ -1111,10 +990,9 @@ onBeforeUnmount(() => {
 
     <template v-else-if="mode === 'mistake-result' && mistakeResult">
       <header class="result-hero">
-        <span class="eyebrow">{{ currentRunScope === 'topic-new' ? '同考点真题已记录' : '单题复测已记录' }} · {{ formatDate(mistakeResult.finishedAt) }}</span>
+        <span class="eyebrow">单题复测已记录 · {{ formatDate(mistakeResult.finishedAt) }}</span>
         <div class="score-line"><strong>{{ mistakeResult.isCorrect ? '答对' : '再看' }}</strong><b>你的答案 {{ answerText(mistakeResult) }} · 参考答案 {{ mistakeResult.correct }}</b></div>
         <p>本题用时 {{ formatDuration(mistakeResult.durationSeconds) }}<template v-if="mistakeResult.isUncertain"> · 你标记了不确定 / 猜题</template><template v-if="mistakeResult.isSlow"> · 超过该题型复盘阈值</template>。这次结果已追加保存；过去记录仍保留。</p>
-        <p v-if="currentRunScope === 'topic-new'">本题仅按当前读到的站内记录排重；结果不自动改变关联错题的独立验证状态。</p>
         <div class="result-actions">
           <button class="button button--primary" type="button" @click="startMistakeReview(mistakeResult)">再复测一次 →</button>
           <button class="button button--quiet" type="button" @click="mode = 'intro'">回到错题复测库</button>
@@ -1157,11 +1035,11 @@ onBeforeUnmount(() => {
     <template v-else>
       <header class="result-hero">
         <span class="eyebrow">本轮复测完成</span>
-        <div class="score-line"><strong>{{ correctCount * 5 }}</strong><span>/ 100 分</span><i></i><b>答对 {{ correctCount }} / {{ questionCount }} 题</b></div>
+        <div class="score-line"><strong>{{ activeQuestionCount ? Math.round((correctCount / activeQuestionCount) * 100) : 0 }}</strong><span>/ 100 分</span><i></i><b>答对 {{ correctCount }} / {{ activeQuestionCount }} 题</b></div>
         <p v-if="currentRunScope === 'pending-originals'">本轮用时 {{ formatDuration(elapsedSeconds) }}。这是对已收录原题的复做；即使答对，也不会自动清除“独立运用待验证”状态。</p>
         <p v-else>本轮用时 {{ formatDuration(elapsedSeconds) }}。错题、不确定题和超过既定题型阈值的题会进入本机优先复习；正确答案仍需看题目依据，得分不自动等于掌握。</p>
         <p v-if="evidenceNeedsAttentionCount" class="score-evidence-note">本轮 {{ evidenceNeedsAttentionCount }} 道题的答案依据不是“粉笔题库核对”状态；请逐题查看答案标识和来源说明。</p>
-        <div class="result-actions"><button class="button button--primary" type="button" @click="startQuiz(currentRunScope)">再抽20题 →</button><button class="button button--quiet" type="button" @click="mode = 'intro'">回到复测首页</button></div>
+        <div class="result-actions"><button class="button button--primary" type="button" @click="startQuiz(currentRunScope)">再抽一轮 →</button><button class="button button--quiet" type="button" @click="mode = 'intro'">回到复测首页</button></div>
       </header>
 
       <section class="module-results">

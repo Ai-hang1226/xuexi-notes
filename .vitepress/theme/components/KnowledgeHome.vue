@@ -1,16 +1,14 @@
 <script setup>
 import { withBase } from 'vitepress'
-import skillPool from '../../../retest/xingcezhenti-pool.json'
 
 const base = (path) => withBase(path)
-const skillYears = `${skillPool.fromYear}—${skillPool.throughYear} 年行测真题`
 
 // tone 对应 brand.css 里的模块色：行测蓝 / 申论青 / 错题珊瑚。
 const practices = [
   {
     name: '行测测验',
-    label: '20 题 · 交卷自动判分',
-    detail: '只抽题源明确、题面完整的真题（含' + skillYears + '）',
+    label: '最多 20 题 · 交卷自动判分',
+    detail: '复测复盘过的错题和你做过的题',
     action: '开始测验',
     path: '/retest/?start=1',
     tone: 'xingce',

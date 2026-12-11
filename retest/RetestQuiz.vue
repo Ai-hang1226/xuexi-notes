@@ -426,7 +426,7 @@ async function drawQuestions(signal, scope = 'mixed') {
         signal,
       })
     } catch (error) {
-      remote.failures.push(error.message || '技能真题源连接失败')
+      remote.failures.push(error.message || '行测真题源连接失败')
     }
   }
 
@@ -443,7 +443,7 @@ async function drawQuestions(signal, scope = 'mixed') {
   const sourceFailures = remote.failures.length
   const localFill = previouslyDone.length + localQuestions.length + fallbackQuestions.length
   poolNotice.value = sourceFailures && remote.questions.length === 0
-    ? '技能真题源暂不可用；本轮仅从本站来源明确的完整真题中抽取' + (priority.length + localFill) + '道，不用非真题凑数。'
+    ? '行测真题源暂不可用；本轮仅从本站来源明确的完整真题中抽取' + (priority.length + localFill) + '道，不用非真题凑数。'
     : '本轮只使用来源明确、题面完整的真题：历史薄弱题' + priority.length
       + '道，其他本站真题' + localFill + '道，技能题源' + remote.questions.length + '道。'
       + (sourceFailures ? '无法读取的题源已跳过。' : '')
@@ -890,7 +890,7 @@ onBeforeUnmount(() => {
           <a class="button button--quiet library-entry" :href="withBase('/retest/essay.html')">申论复测 →</a>
           <details class="intro-rules">
             <summary>查看出题、记录与数量说明</summary>
-            <p>每轮先复测你以前做错、猜测、不确定或超时偏慢的题。旧题连续两次答对、未标不确定且没有超过题型用时线后，才退出优先池；旧题优先池清空后才加入2020年及以后的技能真题。熟题得分不代表陌生题水平。</p>
+            <p>每轮先复测你以前做错、猜测、不确定或超时偏慢的题。旧题连续两次答对、未标不确定且没有超过题型用时线后，才退出优先池；旧题优先池清空后才加入2020年及以后的行测真题。熟题得分不代表陌生题水平。</p>
             <p>旧题再次复盘后，连续答对次数从新复盘之后重新计算；仅记录到日期的，同日作答保留但不推定先后。</p>
             <p>每次仍为20题；旧题不足时先用已做过的本站题补足。记录先保存在本机；登录同一邮箱后可跨设备同步，不改写原有成绩和复测台账。</p>
             <p>错题本按复盘条目统计；“旧题待熟悉”按符合复测条件的题统计；“待验证原题”是已关联且符合条件的原题；下方错题库则来自已读取的复测作答。统计口径不同，数字不必相等。</p>
@@ -898,7 +898,7 @@ onBeforeUnmount(() => {
           </details>
         </div>
         <div class="intro-metrics" aria-label="复测题库信息">
-          <div><strong>{{ skillPool.indexedQuestions.toLocaleString('zh-CN') }}</strong><span>道技能真题（2020+）</span></div>
+          <div><strong>{{ skillPool.indexedQuestions.toLocaleString('zh-CN') }}</strong><span>道行测真题（2020+）</span></div>
           <div><strong>20</strong><span>题 / 每次</span></div>
           <div><strong>{{ questionDataLoaded ? reviewPriorityCount.toLocaleString('zh-CN') : '…' }}</strong><span>道旧题待熟悉</span></div>
         </div>

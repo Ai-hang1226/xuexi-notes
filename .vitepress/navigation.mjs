@@ -19,6 +19,7 @@ const filesBelow = (dir) => !fs.existsSync(dir) ? [] : fs.readdirSync(dir, { wit
 })
 const walk = (items, fn) => items.forEach((item) => { fn(item); if (item.items) walk(item.items, fn) })
 const findGroup = (items, prefix) => { let found; walk(items, (item) => { if (!found && item.items && item.text.includes(prefix)) found = item }); return found }
+const findExactGroup = (items, text) => { let found; walk(items, (item) => { if (!found && item.items && item.text === text) found = item }); return found }
 
 export function completeSidebar(existing) {
   const groups = structuredClone(existing)
@@ -32,7 +33,8 @@ export function completeSidebar(existing) {
   const reviews = findGroup(groups, '错题本')
   const tools = findGroup(groups, '工具与指南')
   xingce.items.unshift({ text: '行测知识入口', link: '/xingce/' })
-  reviews.items.unshift({ text: '题库筛选', link: '/retest/library/' }, { text: '申论复测', link: '/retest/essay' })
+  // 入口文案与页面自身标题保持一致，避免「题库筛选 / 全部题目」这类近义名互相混淆。
+  reviews.items.unshift({ text: '全站题库', link: '/retest/library/' }, { text: '申论复测', link: '/retest/essay' })
   // 地图本身不再另设导航入口；计算器保留在此目录下作为工具。
   tools.items = tools.items.filter(item => item.link !== '/xingce/图解速查')
   const known = new Set(['/'])
@@ -57,9 +59,16 @@ export function completeSidebar(existing) {
         target = findGroup(reviews.items, topic) || reviews
       } else if (section === 'daily-quizzes') {
         const date = path.basename(file).match(/^(\d{4})-(\d{2})-(\d{2})/)
-        let month = date && findGroup(quizzes.items, `${date[1]} 年 ${Number(date[2])} 月`)
-        if (!month && date) { month = { text: `${date[1]} 年 ${Number(date[2])} 月`, collapsed: true, items: [] }; quizzes.items.push(month) }
-        target = month || quizzes
+        // 先归入已有的日期组（如 11-19 的复盘页应挂在 11-19 下），
+        // 找不到日期组再退回月份组；此前只匹配月份组，会把当天页面排到月末。
+        const day = date && findExactGroup(quizzes.items, `${date[2]}-${date[3]}`)
+        const month = date && findGroup(quizzes.items, `${date[1]} 年 ${Number(date[2])} 月`)
+        if (day) target = day
+        else if (month) target = month
+        else if (date) {
+          target = { text: `${date[1]} 年 ${Number(date[2])} 月`, collapsed: true, items: [] }
+          quizzes.items.push(target)
+        } else target = quizzes
       } else if (section === 'shenlun') target = essay
       else if (section === 'retest') target = reviews
       else target = tools

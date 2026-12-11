@@ -4,6 +4,21 @@ import { completeSidebar } from './navigation.mjs'
 import dailyQuizSidebar from '../daily-quizzes/sidebar.json'
 
 // ─────────────────────────────────────────────────────────────
+// 分享卡（OG / Twitter）按页面生成所需的站点级常量
+// ─────────────────────────────────────────────────────────────
+const SITE_ORIGIN = 'https://ai-hang1226.github.io/xuexi-notes'
+const SITE_NAME = '考公知识库'
+const SITE_DESCRIPTION = '行测知识、申论训练、真题测验与错题复盘的清晰入口'
+
+// 页面相对路径 → 带 base 的绝对 URL，供 og:url 使用（平台抓取不到相对路径）
+const absoluteUrl = (relativePath = '') => {
+  const clean = relativePath
+    .replace(/(?:^|\/)index\.md$/, '/')
+    .replace(/\.md$/, '')
+  return `${SITE_ORIGIN}${clean.startsWith('/') ? clean : `/${clean}`}`
+}
+
+// ─────────────────────────────────────────────────────────────
 // 全站分类原则（依据官方考试大纲 + 内容本身逻辑关系）
 //   行测：六大模块（政治理论 / 言语 / 数量 / 判断 / 资料 / 常识），
 //         政治理论自 2025 年起从常识判断单列；判断推理再分图形 / 定义 / 类比 / 逻辑四种题型。
@@ -243,7 +258,7 @@ const sidebar = [
     items: [
       { text: '行测20题复测', link: '/retest/' },
       { text: '按日期查看做题记录', link: '/retest/records' },
-      { text: '📊 全部题目 · 筛选检索', link: '/cuotiben/' },
+      { text: '行测错题本', link: '/cuotiben/' },
       {
         text: '🧭 怎么复盘',
         collapsed: true,
@@ -380,7 +395,26 @@ export default defineConfig({
   router: { prefetchLinks: false },
 
   // 所有正式页面使用同一棵左侧目录，即便旧页面设置过 sidebar: false。
-  transformPageData(pageData) { pageData.frontmatter.sidebar = true; pageData.frontmatter.aside = false },
+  // 分享卡按页面生成：静态 head 里的 og:title / og:description / og:url 已移除，
+  // 否则内页分享出去仍显示首页文案。
+  transformPageData(pageData) {
+    pageData.frontmatter.sidebar = true
+    // 右侧本页目录保持关闭：当前页的章节标题已由 UnifiedSidebar 自动展开到左侧目录树
+    // （unified-navigation.css 也把 .VPDocAside 隐藏了），再开 aside 只会在宽屏留一条空列。
+    pageData.frontmatter.aside = false
+
+    const title = pageData.title || SITE_NAME
+    const description = pageData.description || SITE_DESCRIPTION
+    const url = absoluteUrl(pageData.relativePath)
+    pageData.frontmatter.head = [
+      ...(pageData.frontmatter.head || []),
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: description }],
+    ]
+  },
 
   // 分享卡片必须用绝对 URL，相对路径多数平台抓取不到
   sitemap: { hostname: 'https://ai-hang1226.github.io/xuexi-notes' },
@@ -390,9 +424,6 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#315DCB' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: '考公知识库' }],
-    ['meta', { property: 'og:url', content: 'https://ai-hang1226.github.io/xuexi-notes/' }],
-    ['meta', { property: 'og:title', content: '考公知识库 · 学习目录' }],
-    ['meta', { property: 'og:description', content: '行测知识、申论训练、真题测验与错题复盘的清晰入口' }],
     ['meta', { property: 'og:image', content: 'https://ai-hang1226.github.io/xuexi-notes/og-cover.png' }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],

@@ -3,8 +3,9 @@ import { withBase } from 'vitepress'
 import skillPool from '../../../retest/xingcezhenti-pool.json'
 
 const base = (path) => withBase(path)
-const skillYears = `${skillPool.fromYear}—${skillPool.throughYear} 年技能真题`
+const skillYears = `${skillPool.fromYear}—${skillPool.throughYear} 年行测真题`
 
+// tone 对应 brand.css 里的模块色：行测蓝 / 申论青 / 错题珊瑚。
 const practices = [
   {
     name: '行测测验',
@@ -12,6 +13,7 @@ const practices = [
     detail: '只抽题源明确、题面完整的真题（含' + skillYears + '）',
     action: '开始测验',
     path: '/retest/?start=1',
+    tone: 'xingce',
   },
   {
     name: '申论复测',
@@ -19,6 +21,7 @@ const practices = [
     detail: '保存每次作答，回看自己的变化',
     action: '选择题目',
     path: '/retest/essay.html',
+    tone: 'shenlun',
   },
   {
     name: '错题复盘',
@@ -26,6 +29,7 @@ const practices = [
     detail: '从错因和知识点回到对应原题',
     action: '打开错题本',
     path: '/cuotiben/',
+    tone: 'cuoti',
   },
 ]
 
@@ -61,6 +65,7 @@ const shenlunTopics = [
         v-for="item in practices"
         :key="item.name"
         class="practice-card"
+        :class="`tone-${item.tone}`"
         :href="base(item.path)"
       >
         <span class="practice-card__label">{{ item.label }}</span>
@@ -82,7 +87,7 @@ const shenlunTopics = [
       </div>
 
       <div class="library-grid">
-        <section class="library-section" aria-labelledby="xingce-library-title">
+        <section class="library-section tone-xingce" aria-labelledby="xingce-library-title">
           <div class="library-section__heading">
             <h3 id="xingce-library-title">行测知识</h3>
             <a :href="base('/xingce/图解速查')">跨模块图解 <span aria-hidden="true">↗</span></a>
@@ -95,7 +100,7 @@ const shenlunTopics = [
           </nav>
         </section>
 
-        <section class="library-section" aria-labelledby="shenlun-library-title">
+        <section class="library-section tone-shenlun" aria-labelledby="shenlun-library-title">
           <div class="library-section__heading">
             <h3 id="shenlun-library-title">申论知识</h3>
             <a :href="base('/shenlun/kiwi-framework')">学习总纲 <span aria-hidden="true">↗</span></a>
@@ -133,6 +138,12 @@ const shenlunTopics = [
   font-family: var(--vp-font-family-base);
 }
 .knowledge-home a { color: inherit; text-decoration: none; }
+/* 模块色：行测蓝 / 申论青 / 错题珊瑚。深浅色取值定义在 brand.css。
+   --home-accent-border 必须在这里重新声明：自定义属性在声明处求值，
+   不会因后代改写 --home-accent 而重新计算。 */
+.tone-xingce { --home-accent: var(--tone-xingce); --home-accent-soft: var(--tone-xingce-soft); --home-accent-border: color-mix(in srgb, var(--tone-xingce) 24%, var(--vp-c-divider)); }
+.tone-shenlun { --home-accent: var(--tone-shenlun); --home-accent-soft: var(--tone-shenlun-soft); --home-accent-border: color-mix(in srgb, var(--tone-shenlun) 24%, var(--vp-c-divider)); }
+.tone-cuoti { --home-accent: var(--tone-cuoti); --home-accent-soft: var(--tone-cuoti-soft); --home-accent-border: color-mix(in srgb, var(--tone-cuoti) 24%, var(--vp-c-divider)); }
 .home-intro { margin-bottom: 20px; }
 .home-kicker { color: var(--home-accent); font-size: 12px; font-weight: 750; letter-spacing: .025em; }
 .home-intro h1 { margin: 8px 0 7px; border: 0; padding: 0; font-size: clamp(27px, 3vw, 36px); line-height: 1.25; letter-spacing: -.025em; }
@@ -140,7 +151,7 @@ const shenlunTopics = [
 .home-practices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 30px; }
 .practice-card { display: grid; align-content: start; gap: 7px; min-width: 0; min-height: 166px; padding: 18px 19px 15px; border: 1px solid var(--vp-c-divider); border-radius: 13px; background: var(--vp-c-bg); transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease; }
 .practice-card:hover { transform: translateY(-2px); border-color: var(--home-accent); background: var(--home-accent-soft); box-shadow: 0 8px 20px color-mix(in srgb, var(--home-accent) 10%, transparent); }
-.practice-card__label { color: var(--home-accent); font-size: 11px; font-weight: 700; }
+.practice-card__label { color: var(--home-accent); font-size: 12px; font-weight: 700; }
 .practice-card > strong { font-size: 20px; line-height: 1.3; }
 .practice-card__detail { min-height: 34px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.5; }
 .practice-card__action { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 8px; color: var(--home-accent); font-size: 12px; font-weight: 750; }
@@ -154,14 +165,14 @@ const shenlunTopics = [
 .library-section { min-width: 0; padding: 15px 16px 16px; border: 1px solid var(--vp-c-divider); border-radius: 13px; background: var(--vp-c-bg); }
 .library-section__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .library-section__heading h3 { margin: 0; font-size: 15px; line-height: 1.4; }
-.library-section__heading > a { flex: 0 0 auto; color: var(--home-accent); font-size: 11px; font-weight: 700; text-decoration: none; }
+.library-section__heading > a { flex: 0 0 auto; color: var(--home-accent); font-size: 12px; font-weight: 700; text-decoration: none; }
 .knowledge-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 .knowledge-link { display: flex; align-items: center; justify-content: space-between; gap: 9px; min-width: 0; min-height: 49px; padding: 7px 9px; border: 1px solid var(--vp-c-divider); border-radius: 9px; transition: border-color .16s, background .16s, transform .16s; }
 .knowledge-link:hover { transform: translateY(-1px); border-color: var(--home-accent-border); background: var(--home-accent-soft); }
 .knowledge-link > span:first-child { display: grid; gap: 2px; min-width: 0; }
-.knowledge-link strong { overflow: hidden; font-size: 12px; line-height: 1.35; text-overflow: ellipsis; }
-.knowledge-link small { overflow: hidden; color: var(--vp-c-text-2); font-size: 10px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
-.knowledge-link__arrow { flex: 0 0 auto; color: var(--home-accent); font-size: 11px; }
+.knowledge-link strong { overflow: hidden; font-size: 13px; line-height: 1.35; text-overflow: ellipsis; }
+.knowledge-link small { overflow: hidden; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.knowledge-link__arrow { flex: 0 0 auto; color: var(--home-accent); font-size: 12px; }
 .knowledge-link--progress { grid-column: 1 / -1; }
 .knowledge-home a:focus-visible { outline: 3px solid var(--home-accent); outline-offset: 3px; border-radius: 5px; }
 @media (max-width: 760px) {
@@ -181,8 +192,8 @@ const shenlunTopics = [
   .library-section { padding: 13px 11px; }
   .knowledge-links { gap: 6px; }
   .knowledge-link { min-height: 58px; padding: 8px; }
-  .knowledge-link strong { display: -webkit-box; overflow: hidden; font-size: 13px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  .knowledge-link small { display: -webkit-box; overflow: hidden; font-size: 11px; line-height: 1.4; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .knowledge-link strong { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .knowledge-link small { display: -webkit-box; overflow: hidden; font-size: 12px; line-height: 1.4; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   .knowledge-home *, .knowledge-home *::before, .knowledge-home *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }

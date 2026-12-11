@@ -13,6 +13,25 @@
   --vp-c-brand-soft: rgba(169, 192, 255, .13);
 }
 
+/* 模块色：行测沿用品牌蓝，申论用青绿，错题用珊瑚红（错题在考试语境里天然对应"错"）。
+   浅色背景上三者对比度均 ≥4.5:1，深色模式换成提亮后的同色相。 */
+:root {
+  --tone-xingce: #315DCB;
+  --tone-shenlun: #0F7A6B;
+  --tone-cuoti: #C2410C;
+  --tone-xingce-soft: rgba(49, 93, 203, .10);
+  --tone-shenlun-soft: rgba(15, 122, 107, .10);
+  --tone-cuoti-soft: rgba(194, 65, 12, .10);
+}
+.dark {
+  --tone-xingce: #A9C0FF;
+  --tone-shenlun: #6FD9C7;
+  --tone-cuoti: #FFB48A;
+  --tone-xingce-soft: rgba(169, 192, 255, .13);
+  --tone-shenlun-soft: rgba(111, 217, 199, .13);
+  --tone-cuoti-soft: rgba(255, 180, 138, .13);
+}
+
 /* 品牌标识 */
 .VPNavBarTitle img.logo {
   width: 28px;

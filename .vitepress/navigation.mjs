@@ -34,7 +34,7 @@ export function completeSidebar(existing) {
   const tools = findGroup(groups, '工具与指南')
   xingce.items.unshift({ text: '行测知识入口', link: '/xingce/' })
   // 入口文案与页面自身标题保持一致，避免「题库筛选 / 全部题目」这类近义名互相混淆。
-  reviews.items.unshift({ text: '全站题库', link: '/retest/library/' }, { text: '申论复测', link: '/retest/essay' })
+  reviews.items.unshift({ text: '我的复盘题库', link: '/retest/library/' }, { text: '申论复测', link: '/retest/essay' })
   // 地图本身不再另设导航入口；计算器保留在此目录下作为工具。
   tools.items = tools.items.filter(item => item.link !== '/xingce/图解速查')
   const known = new Set(['/'])

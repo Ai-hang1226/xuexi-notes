@@ -6,9 +6,9 @@ outline: false
 
 # 行测知识 · 学习入口
 
-按六大模块查方法和知识点；做题后回错题本复盘，再用同考点真题检查能否独立运用。
+按六大模块查方法和知识点；做题后回错题本复盘，再回到复盘题库练习原题。
 
-[开始行测错题复测](/retest/) · [查看全站题库](/retest/library/) · [打开错题本](/cuotiben/)
+[开始行测错题复测](/retest/) · [查看我的复盘题库](/retest/library/) · [打开错题本](/cuotiben/)
 
 ## 六大模块
 
@@ -25,5 +25,5 @@ outline: false
 
 - [跨模块图解速查](/xingce/图解速查)
 - [全部错题与不确定题](/cuotiben/)
-- [全站题库筛选](/retest/library/)
+- [我的复盘题库筛选](/retest/library/)
 - [申论学习入口](/shenlun/)

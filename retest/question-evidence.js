@@ -1,9 +1,10 @@
+export const originalRepository = 'ERRRC/xingcezhenti'
 const fenbiExactPattern = /已按粉笔题库核对题干、选项和参考答案/
 const fenbiReferencePattern = /参考答案来自粉笔|粉笔回忆版参考|按粉笔回忆版参考/
 const disputedPattern = /答案有争议|不同回忆版|不同资料.*差异|选项顺序不同|存在分歧|仍有两种解释/
 const userConfirmedPattern = /按用户.*确认.*判为|用户确认的个人复测标准/
 
-export function getAnswerEvidence(question, skillRepository = '') {
+export function getAnswerEvidence(question, skillRepository = originalRepository) {
   const note = question?.gradingNote || question?.reviewNote || question?.referenceNote || ''
   const sourceUrl = question?.sourceUrl || ''
 
@@ -31,7 +32,7 @@ export function getAnswerEvidence(question, skillRepository = '') {
   return { key: 'unknown', label: '答案核验状态未标明', explanation: '本站有参考答案，但当前记录没有标明粉笔核对情况。' }
 }
 
-export function getAnswerEvidenceForCatalog(entry, questionById, skillRepository = '') {
+export function getAnswerEvidenceForCatalog(entry, questionById, skillRepository = originalRepository) {
   const question = entry?.quizId ? questionById.get(entry.quizId) : null
   if (question) return getAnswerEvidence(question, skillRepository)
 

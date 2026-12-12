@@ -1,6 +1,6 @@
 {
-  "sourceRecords": 244,
-  "mappedRecords": 218,
+  "sourceRecords": 243,
+  "mappedRecords": 217,
   "unavailableReviews": [
     {
       "id": "2026-11-04-jiangsu-a-assessment-q7",
@@ -886,16 +886,6 @@
       "date": "2026-10-21",
       "reviewUrls": [
         "/cuotiben/图形推理专项复盘-2026-10-21#q7"
-      ]
-    },
-    {
-      "id": "review-a46a4e371c32049d",
-      "types": [
-        "耗时较长"
-      ],
-      "date": "2026-10-21",
-      "reviewUrls": [
-        "/cuotiben/图形推理专项复盘-2026-10-21#q10"
       ]
     },
     {

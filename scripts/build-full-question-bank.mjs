@@ -2,13 +2,14 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { createMarkdownRenderer } from 'vitepress'
+import { bank } from './build-retest-bank.mjs'
+import { buildEssayReviews } from './build-essay-review-bank.mjs'
 
 // This catalogue records questions already present on the website. It does not
 // infer an answer, change a previous attempt, or promote a fragment to a test.
 const root = process.cwd()
 const md = await createMarkdownRenderer(root, { html: true, math: true }, '/')
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n')
-const bank = JSON.parse(read('retest/questions.json'))
 const reviews = JSON.parse(read('cuotiben/review-catalog.json'))
 const recoveredFragments = JSON.parse(read('retest/recovered-lesson-fragments.json')).questions
 const fenbiVerified = JSON.parse(read('retest/fenbi-verified.json')).questions
@@ -519,12 +520,31 @@ for (const decision of dispositions) {
 }
 if (matchedDispositions !== dispositions.length) throw new Error('题库状态记录未全部应用')
 
-const summary = Object.fromEntries([...new Set(entries.map((entry) => entry.status))]
-  .map((status) => [status, entries.filter((entry) => entry.status === status).length]))
 if (coverage.lessonExamples !== lessonParts.matches.length || coverage.reviewReferences !== reviews.length) {
   throw new Error('题目目录覆盖数量不匹配')
 }
-fs.writeFileSync(path.join(root, 'retest/full-catalog.json'), JSON.stringify({ summary, coverage, entries }, null, 2) + '\n', 'utf8')
+
+// Merge aliases and review links first. A paper, lesson, answer or saved error
+// alone is never review evidence. "独立运用待验证" is a completed review.
+const completedReviews = reviews.filter((row) => row.url
+  && !row.types?.some((type) => ['未作答', '待复盘'].includes(type))
+  && (/已讨论|已逐题讨论|讨论已归档|已归档|已补充参考复盘|已复盘/.test(row.reviewState || '')
+    || (row.reviewState === '历史摘要' && row.url.startsWith('/cuotiben/早期行测补充复盘#')))
+  && !/未(?:单独)?复盘|待复盘|未作答/.test(row.reviewState))
+const reviewUrls = new Set(completedReviews.map((row) => row.url))
+const essayIds = new Set(buildEssayReviews(entries)
+  .filter((item) => item.sourceKind !== '历史自编题').map((item) => item.id))
+const library = entries.filter((entry) => entry.subject === '申论'
+  ? essayIds.has(entry.id)
+  : entry.status !== '历史自编' && entry.sources.some((s) => reviewUrls.has(s.url)))
+const practiceIds = new Set(library.filter((entry) => entry.status === '可自动判分').map((entry) => entry.quizId))
+const questions = bank.questions.filter((q) => practiceIds.has(q.id))
+const summary = Object.fromEntries([...new Set(library.map((entry) => entry.status))]
+  .map((status) => [status, library.filter((entry) => entry.status === status).length]))
+fs.writeFileSync(path.join(root, 'retest/full-catalog.json'), JSON.stringify({ summary, entries: library }, null, 2) + '\n', 'utf8')
+fs.writeFileSync(path.join(root, 'retest/questions.json'), JSON.stringify({ imported: questions.length, questions }, null, 2) + '\n', 'utf8')
+
+// Historical metadata must still resolve old attempts, including retired IDs.
 const studyRecordMetadata = {
   entries: entries.map(({ id, aliases, legacyUnscoredIds, quizId, subject, status, title, source, sourceUrl, excerpt, sources }) => ({
     id, aliases, legacyUnscoredIds, quizId, subject, status, title, source, sourceUrl, excerpt, sources,
@@ -541,15 +561,14 @@ const studyQuestionMetadata = {
 fs.writeFileSync(path.join(root, 'retest/questions-metadata.json'), JSON.stringify(studyQuestionMetadata) + '\n', 'utf8')
 
 const reviewPriorityTypes = new Set(['错题', '猜题', '不确定', '耗时较长'])
-const priorityReviews = reviews.filter((item) => item.types?.some((type) => reviewPriorityTypes.has(type)))
+const priorityReviews = completedReviews.filter((item) => item.types?.some((type) => reviewPriorityTypes.has(type)))
 const reviewByUrl = new Map(priorityReviews.map((item) => [item.url, item]))
-const scoreableIds = new Set(bank.questions.map((question) => question.id))
 const priorityQuestions = new Map()
 const mappedReviewUrls = new Set()
-for (const entry of entries) {
+for (const entry of library) {
   if (entry.status !== '可自动判分') continue
-  const questionId = scoreableIds.has(entry.id) ? entry.id : entry.aliases?.find((id) => scoreableIds.has(id))
-  if (!questionId) continue
+  const questionId = entry.quizId
+  if (!practiceIds.has(questionId)) continue
   for (const source of entry.sources) {
     const review = reviewByUrl.get(source.url)
     if (!review) continue
@@ -579,5 +598,5 @@ const priorityIndex = {
   questions: [...priorityQuestions.values()].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id)),
 }
 fs.writeFileSync(path.join(root, 'retest/review-priority.json'), JSON.stringify(priorityIndex, null, 2) + '\n', 'utf8')
-console.log('全站题库目录：' + entries.length + ' 条；' + JSON.stringify(summary) + '；来源覆盖 ' + JSON.stringify(coverage))
+console.log('我的复盘题库：' + library.length + ' 条，' + JSON.stringify(summary))
 console.log('历史优先复测：' + priorityIndex.mappedRecords + '/' + priorityIndex.sourceRecords + ' 条进入自动判分题库；' + unavailableReviews.length + ' 条仍待完善')

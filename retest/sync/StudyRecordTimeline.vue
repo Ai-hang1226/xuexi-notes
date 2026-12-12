@@ -30,7 +30,7 @@ let refreshTimer
 const kindLabels = {
   xingce_round: '行测 · 20题复测',
   xingce_single: '行测 · 单题复测',
-  library_answer: '全站题库作答',
+  library_answer: '题库作答',
   essay_retest: '申论复测',
 }
 

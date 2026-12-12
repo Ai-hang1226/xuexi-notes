@@ -4,7 +4,9 @@ import pathPosix from 'node:path/posix'
 import crypto from 'node:crypto'
 
 const root = process.cwd()
-const indexFile = path.join(root, 'retest', 'xingcezhenti-index.json')
+// Optional offline source verification only. Never publish an index into the site.
+const skillRoot = process.env.XINGCEZHENTI_SKILL_ROOT || 'C:/Users/Administrator/.codex/skills/xingcezhenti-trainer'
+const indexFile = path.join(skillRoot, 'references', 'papers-index.json')
 const index = JSON.parse(fs.readFileSync(indexFile, 'utf8'))
 const modules = {
   politics: '01-政治理论',

@@ -8,14 +8,14 @@ const practices = [
   {
     name: '行测测验',
     label: '最多 20 题 · 交卷自动判分',
-    detail: '复测复盘过的错题和你做过的题',
+    detail: '只练已复盘原题，错题优先',
     action: '开始测验',
     path: '/retest/?start=1',
     tone: 'xingce',
   },
   {
     name: '申论复测',
-    label: '重写已做过的题',
+    label: '重写已复盘的题',
     detail: '保存每次作答，回看自己的变化',
     action: '选择题目',
     path: '/retest/essay',
@@ -77,7 +77,7 @@ const shenlunTopics = [
       <a class="home-record-link" :href="base('/retest/records')">按日期复盘做题记录 <span aria-hidden="true">↗</span></a>
       <a class="home-record-link" :href="base('/tools/')">🧮 速算工具箱 <span aria-hidden="true">↗</span></a>
       <a class="home-record-link" :href="base('/daily-quizzes/')">📝 每日测验 <span aria-hidden="true">↗</span></a>
-      <a class="home-record-link" :href="base('/retest/library/')">📚 全站题库 <span aria-hidden="true">↗</span></a>
+      <a class="home-record-link" :href="base('/retest/library/')">📚 我的复盘题库 <span aria-hidden="true">↗</span></a>
     </div>
 
     <section class="home-library" aria-labelledby="library-title">

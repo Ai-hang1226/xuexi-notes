@@ -259,7 +259,7 @@ const statusTone = (s) => /待作答|待复测/.test(s) ? 'warn' : /未通过|�
         <div><b>02</b><span>对答案</span><small>试卷 / 解析 / 本人首答分栏</small></div>
         <div><b>03</b><span>归因</span><small>按模块与错因归档到错题本</small></div>
         <div><b>04</b><span>沉淀</span><small>方法库、速查表、图解补缺口</small></div>
-        <div><b>05</b><span>验证</span><small>换同考点真题，约 2 / 7 天复测</small></div>
+        <div><b>05</b><span>验证</span><small>约 2 / 7 天复测已复盘原题</small></div>
       </div>
       <div class="db-flow__foot">📌 <a :href="base('/guide/help')">完整使用指南</a> · <a :href="base('/cuotiben/学习闭环')">错题复盘怎么走</a></div>
     </section>

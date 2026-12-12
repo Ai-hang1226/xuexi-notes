@@ -6,7 +6,7 @@ import RecordBackup from './components/RecordBackup.vue'
 import { saveStudyAttempt, syncCurrentDeviceInBackground } from './sync/study-records.js'
 
 const storageKey = 'xuexi-notes:essay-retest:v1'
-const essays = bank.essays || []
+const essays = bank.essays.filter((essay) => essay.sourceKind !== '历史自编题')
 const mode = ref('intro')
 const selectedEssay = ref(null)
 const answerText = ref('')
@@ -122,11 +122,11 @@ onMounted(async () => {
   <div class="essay-retest">
     <template v-if="mode === 'intro'">
       <header class="essay-hero">
-        <span class="eyebrow">申论复测 · 已做题目</span>
+        <span class="eyebrow">申论复测 · 已复盘题目</span>
         <h1>重写一遍，再对照自己的变化</h1>
-        <p>这里只收录已经有首答记录的申论题。你可以随时选题重写，提交后保存本次答案，并打开此前的首答、评分和解析；申论主观题不做自动判分。</p>
+        <p>这里只收录有本人首答和复盘记录的申论题。你可以随时选题重写，提交后保存本次答案，并打开此前的首答、评分和解析；申论主观题不做自动判分。</p>
         <div class="essay-stats">
-          <div><strong>{{ essays.length }}</strong><span>道已做题</span></div>
+          <div><strong>{{ essays.length }}</strong><span>道已复盘题</span></div>
           <div><strong>{{ Object.values(attemptsByEssay).reduce((sum, rows) => sum + rows.length, 0) }}</strong><span>次复测记录</span></div>
           <div><strong>自动保存</strong><span>草稿留在当前浏览器</span></div>
         </div>
@@ -135,11 +135,11 @@ onMounted(async () => {
       <RecordBackup />
 
       <section class="essay-list-section">
-        <div class="list-heading"><div><span class="eyebrow">题目清单</span><h2>选择一道已做过的题</h2></div><a :href="safeUrl('/retest/')">返回行测复测</a></div>
+        <div class="list-heading"><div><span class="eyebrow">题目清单</span><h2>选择一道已复盘的题</h2></div><a :href="safeUrl('/retest/')">返回行测复测</a></div>
         <div class="essay-list">
           <article v-for="essay in essays" :key="essay.id" class="essay-card">
             <div class="essay-card__copy">
-              <div class="essay-tags"><span>{{ essay.category }}</span><span :class="essay.sourceKind === '历史自编题' ? 'tag-self-made' : ''">{{ essay.sourceKind }}</span></div>
+              <div class="essay-tags"><span>{{ essay.category }}</span><span>{{ essay.sourceKind }}</span></div>
               <h3>{{ essay.title }}</h3>
               <p>{{ essay.excerpt }}</p>
               <small>{{ essay.source }} · 已复测 {{ historyFor(essay).length }} 次<template v-if="historyFor(essay).length"> · 最近一次 {{ formatDate(historyFor(essay).at(-1).submittedAt) }}</template></small>
@@ -151,7 +151,7 @@ onMounted(async () => {
 
       <aside class="essay-note">
         <strong>记录说明</strong>
-        <p>列表按已有首答证据生成；未作答题不会出现。标注“历史自编题”的题目仍可用于回顾已做过的内容，但不作为公考真题。已提交作答会逐次保留，登录同一邮箱后可跨设备查看；未提交草稿仍保存在当前浏览器，不改写原首答、原评分或原成绩。</p>
+        <p>原首答、历次复测和评分分别保留。历史自编题仍可从原测验回看。登录同一邮箱后可跨设备查看已提交的作答，草稿保存在当前浏览器。</p>
       </aside>
     </template>
 
@@ -229,7 +229,6 @@ onMounted(async () => {
 .essay-card__copy { min-width: 0; }
 .essay-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
 .essay-tags span { padding: 3px 8px; border-radius: 99px; color: var(--essay-accent); background: var(--vp-c-brand-soft); font-size: 10px; font-weight: 750; }
-.essay-tags .tag-self-made { color: #955900; background: #fff4d9; }
 .essay-card h3 { margin: 0 0 5px; font-size: 16px; }
 .essay-card p { display: -webkit-box; overflow: hidden; margin: 0 0 7px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.7; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .essay-card small { color: var(--vp-c-text-2); font-size: 11px; }
@@ -263,7 +262,6 @@ onMounted(async () => {
 :global(.dark) .essay-retest { --essay-accent: var(--vp-c-brand-1); --essay-action: #315DCB; }
 :global(.dark) .action-button:hover { background: #274eae; }
 :global(.dark) .essay-hero, :global(.dark) .result-head { border-color: color-mix(in srgb, var(--essay-accent) 35%, var(--vp-c-divider)); }
-:global(.dark) .essay-tags .tag-self-made { color: #ffd98b; background: #493711; }
 @media (max-width: 620px) {
   .essay-retest { padding: 16px 12px 34px; }
   .essay-card { align-items: flex-start; flex-direction: column; padding: 14px; }

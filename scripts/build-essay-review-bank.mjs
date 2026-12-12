@@ -2,7 +2,6 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const root = process.cwd()
-const fullCatalog = JSON.parse(fs.readFileSync(path.join(root, 'retest', 'full-catalog.json'), 'utf8'))
 const output = path.join(root, 'retest', 'essay-review.json')
 
 // Only include questions with an existing first-answer record. This list is
@@ -27,35 +26,38 @@ function pageFile(url) {
   return path.join(root, pathname.endsWith('.md') ? pathname : pathname + '.md')
 }
 
-const byId = new Map(fullCatalog.entries.map((entry) => [entry.id, entry]))
-const essays = completed.map((record) => {
-  const source = byId.get(record.id)
-  if (!source || source.subject !== '申论' || !source.stemHtml?.trim()) {
-    throw new Error(`已完成申论记录缺少完整题目内容：${record.id}`)
-  }
-  for (const url of [record.answerUrl, record.analysisUrl]) {
-    if (!fs.existsSync(pageFile(url))) throw new Error(`申论复测引用页面不存在：${url}`)
-  }
-  if (!fs.existsSync(path.join(root, record.evidence))) throw new Error(`首答依据文件不存在：${record.evidence}`)
-  return {
-    id: source.id,
-    title: source.title,
-    source: source.source,
-    sourceUrl: source.sourceUrl,
-    excerpt: source.excerpt,
-    stemHtml: source.stemHtml,
-    options: [],
-    category: source.id.startsWith('essay-day') ? '课程练习' : '已做测验',
-    sourceKind: /自编/.test(source.source || '') ? '历史自编题' : '原卷/课程题',
-    answerUrl: record.answerUrl,
-    analysisUrl: record.analysisUrl,
-    evidence: record.evidence,
-  }
-})
+export function buildEssayReviews(entries) {
+  const byId = new Map(entries.map((entry) => [entry.id, entry]))
+  const essays = completed.map((record) => {
+    const source = byId.get(record.id)
+    if (!source || source.subject !== '申论' || !source.stemHtml?.trim()) {
+      throw new Error(`已完成申论记录缺少完整题目内容：${record.id}`)
+    }
+    for (const url of [record.answerUrl, record.analysisUrl]) {
+      if (!fs.existsSync(pageFile(url))) throw new Error(`申论复测引用页面不存在：${url}`)
+    }
+    if (!fs.existsSync(path.join(root, record.evidence))) throw new Error(`首答依据文件不存在：${record.evidence}`)
+    return {
+      id: source.id,
+      title: source.title,
+      source: source.source,
+      sourceUrl: source.sourceUrl,
+      excerpt: source.excerpt,
+      stemHtml: source.stemHtml,
+      options: [],
+      category: source.id.startsWith('essay-day') ? '课程练习' : '已做测验',
+      sourceKind: /自编/.test(source.source || '') ? '历史自编题' : '原卷/课程题',
+      answerUrl: record.answerUrl,
+      analysisUrl: record.analysisUrl,
+      evidence: record.evidence,
+    }
+  })
 
-fs.writeFileSync(output, JSON.stringify({
-  completedCount: essays.length,
-  essays,
-}, null, 2) + '\n', 'utf8')
-console.log(`已生成 ${essays.length} 道有首答依据的申论复测题`)
-console.log(path.relative(root, output))
+  fs.writeFileSync(output, JSON.stringify({
+    completedCount: essays.length,
+    essays,
+  }, null, 2) + '\n', 'utf8')
+  console.log(`已生成 ${essays.length} 道有首答依据的申论复测题`)
+  console.log(path.relative(root, output))
+  return essays
+}

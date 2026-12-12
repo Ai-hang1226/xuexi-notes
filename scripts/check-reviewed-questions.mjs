@@ -12,6 +12,25 @@ const bank = read('retest/questions.json').questions
 const catalogue = read('retest/full-catalog.json').entries
 const priority = read('retest/review-priority.json')
 const problems = []
+// Verify the boundary in both directions after merging question aliases.
+const eligibleUrls = new Set(reviews.filter((row) => row.url && row.reviewState
+  && !/未作答|待复盘|未(?:单独)?复盘/.test([row.reviewState, ...row.types].join(' '))).map((row) => row.url))
+const essays = new Set(read('retest/essay-review.json').essays
+  .filter((item) => item.answerUrl && item.analysisUrl && item.sourceKind !== '历史自编题').map((item) => item.id))
+const listed = new Set()
+for (const entry of catalogue) {
+  const reviewed = entry.subject === '申论' ? essays.delete(entry.id)
+    : entry.sources.some((source) => eligibleUrls.has(source.url))
+  if (!reviewed || ['历史自编', '原卷待答'].includes(entry.status)) problems.push(entry.id + ' 缺少有效复盘')
+  if (entry.status !== '可自动判分') continue
+  if (!entry.quizId || listed.has(entry.quizId)) problems.push(entry.id + ' 判分题号缺失或重复')
+  listed.add(entry.quizId)
+}
+if (essays.size || bank.length !== listed.size || bank.some((q) => !listed.has(q.id))
+    || new Set(bank.map((q) => q.id)).size !== bank.length || priority.questions.some((q) => !listed.has(q.id))) {
+  problems.push('复盘目录、判分题目、申论或优先复测范围不一致')
+}
+if (fs.existsSync(path.join(root, 'public/retest/xingcezhenti-index.json'))) problems.push('旧整库索引不应发布')
 const expected = [...records.questions.map((q) => ({ ...q, questionId: q.id })), ...records.existingLinks]
 const deferred = new Map((records.deferred || []).map((item) => [item.reviewUrl, item.reason]))
 const priorityTypes = new Set(['错题', '猜题', '不确定', '耗时较长'])

@@ -42,6 +42,7 @@ const attempts = ref([])
 const mistakeCounts = ref({})
 const questionHistory = ref({})
 const mistakeFilter = ref('')
+const flaggedFilter = ref('')
 const mistakeResult = ref(null)
 const confirmSubmit = ref(false)
 const storageWarning = ref(false)
@@ -224,7 +225,7 @@ const flaggedReviewRecords = computed(() => availableQuestions.value
   .filter(Boolean)
   .sort((a, b) => (b.lastAttempt?.finishedAt || '').localeCompare(a.lastAttempt?.finishedAt || '')))
 const visibleFlaggedRecords = computed(() => {
-  const query = mistakeFilter.value.trim().toLocaleLowerCase()
+  const query = flaggedFilter.value.trim().toLocaleLowerCase()
   if (!query) return flaggedReviewRecords.value
   return flaggedReviewRecords.value.filter(({ question }) => [question.module, question.type, question.source, question.title, question.number]
     .filter(Boolean).join(' ').toLocaleLowerCase().includes(query))
@@ -481,7 +482,7 @@ function submitQuiz() {
     startedAt: attempt.startedAt,
     finishedAt: attempt.finishedAt,
     durationSeconds: attempt.durationSeconds,
-    score: attempt.correct * 5,
+    score: attemptScore.value,
     total: attempt.total,
     payload: { attempt },
   })
@@ -755,7 +756,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="retest-shell">
+  <div class="retest-shell">
     <template v-if="mode === 'intro'">
       <header class="intro-card">
         <div class="intro-copy">
@@ -767,7 +768,7 @@ onBeforeUnmount(() => {
           <small class="pending-scope-note">复做原题用于回忆和检查，不会自动清除“独立运用待验证”状态。</small>
           <small class="preflight-caveat">参考答案取自固定版本的上游题源，尚未逐题与粉笔核对；有疑问请核对同题版本。</small>
           <a class="button button--quiet library-entry" :href="withBase('/retest/library/')">查看全站题库 →</a>
-          <a class="button button--quiet library-entry" :href="withBase('/retest/essay.html')">申论复测 →</a>
+          <a class="button button--quiet library-entry" :href="withBase('/retest/essay')">申论复测 →</a>
           <details class="intro-rules">
             <summary>查看出题、记录与数量说明</summary>
             <p>每轮先复测你以前做错、猜测、不确定或超时偏慢的题，其次是你做过的题（含训练过的套卷和每日测验）；不再从 2020—2026 年真题库抽新题。旧题连续两次答对、未标不确定且没有超过题型用时线后，才退出优先池。熟题得分不代表陌生题水平。</p>
@@ -881,7 +882,7 @@ onBeforeUnmount(() => {
           <span>{{ flaggedReviewRecords.length }} 道带复盘标记</span>
         </div>
         <div class="mistake-tools">
-          <label><span class="sr-only">筛选不确定或耗时题</span><input v-model="mistakeFilter" type="search" placeholder="按模块、题目或来源搜索"></label>
+          <label><span class="sr-only">筛选不确定或耗时题</span><input v-model="flaggedFilter" type="search" placeholder="按模块、题目或来源搜索"></label>
           <span>保留猜测标记与题型阈值耗时记录</span>
         </div>
         <div v-if="visibleFlaggedRecords.length" class="mistake-list">
@@ -962,7 +963,7 @@ onBeforeUnmount(() => {
 
           <div v-if="mode === 'answer'" class="question-actions">
             <button class="button button--quiet" type="button" :disabled="currentIndex === 0" @click="goTo(currentIndex - 1)">← 上一题</button>
-            <button v-if="currentIndex < questionCount - 1" class="button button--primary" type="button" @click="goTo(currentIndex + 1)">下一题 →</button>
+            <button v-if="currentIndex < activeQuestionCount - 1" class="button button--primary" type="button" @click="goTo(currentIndex + 1)">下一题 →</button>
             <button v-else class="button button--primary" type="button" @click="requestSubmit">交卷并看结果</button>
           </div>
           <div v-if="mode === 'mistake-answer'" class="submit-confirm">
@@ -970,7 +971,7 @@ onBeforeUnmount(() => {
             <button class="button button--primary" type="button" :disabled="!answers[currentQuestion.id]" @click="submitMistakeReview">提交本题</button>
           </div>
           <div v-if="mode === 'answer' && confirmSubmit" class="submit-confirm" role="alertdialog" aria-label="确认交卷">
-            <div><strong>{{ unansweredCount ? `还有 ${unansweredCount} 题未作答` : '20题已全部作答' }}</strong><p>交卷后会显示答案、得分并记录本轮错题。</p></div>
+            <div><strong>{{ unansweredCount ? `还有 ${unansweredCount} 题未作答` : `${activeQuestionCount}题已全部作答` }}</strong><p>交卷后会显示答案、得分并记录本轮错题。</p></div>
             <div><button class="button button--quiet" type="button" @click="confirmSubmit = false">返回检查</button><button class="button button--primary" type="button" @click="submitQuiz">确认交卷</button></div>
           </div>
         </section>
@@ -1082,7 +1083,7 @@ onBeforeUnmount(() => {
       </section>
       <p v-if="storageWarning" class="storage-warning">当前浏览器没有保存本地记录；关闭页面后，本次记录可能无法保留。</p>
     </template>
-  </main>
+  </div>
 </template>
 
 <style scoped>
@@ -1118,7 +1119,7 @@ onBeforeUnmount(() => {
 .privacy-note { display: block; margin-top: 11px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.55; }
 .priority-note { display: block; margin-top: 11px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.6; }
 .pool-notice { margin: 12px 0 0; padding: 11px 14px; border: 1px solid var(--vp-c-divider); border-left: 3px solid var(--quiz-accent); border-radius: 10px; color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); font-size: 12px; line-height: 1.6; }
-.intro-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.intro-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
 .intro-metrics > div { display: grid; gap: 5px; align-content: center; min-height: 92px; padding: 14px 9px; border: 1px solid var(--vp-c-divider); border-radius: 13px; background: color-mix(in srgb, var(--vp-c-bg) 88%, transparent); text-align: center; }
 .intro-metrics strong { color: var(--quiz-accent); font-size: clamp(23px, 3vw, 32px); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .intro-metrics span { color: var(--vp-c-text-2); font-size: 11px; line-height: 1.4; }

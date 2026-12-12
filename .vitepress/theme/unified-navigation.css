@@ -1,4 +1,4 @@
-:root { --vp-sidebar-width: 310px; }
+:root { --vp-sidebar-width: 272px; }
 .VPSidebar .nav > .group { display: none; }
 .VPDocAside, .VPLocalNavOutlineDropdown { display: none !important; }
 .VPSidebar .nav { width: 100%; }
@@ -19,7 +19,26 @@
 .unified-node.is-heading > .unified-row .unified-label { font-size: 14px; }
 .unified-navigation :focus-visible { outline: 3px solid var(--vp-c-brand-1); outline-offset: 2px; }
 @media (min-width: 960px) {
-  .VPSidebar { padding-left: 20px !important; padding-right: 18px !important; }
+  .VPSidebar {
+    width: var(--vp-sidebar-width) !important;
+    padding-left: 16px !important;
+    padding-right: 14px !important;
+  }
+  .VPContent.has-sidebar {
+    padding-left: var(--vp-sidebar-width) !important;
+    padding-right: 0 !important;
+  }
+  .VPNavBar.has-sidebar .title {
+    width: var(--vp-sidebar-width) !important;
+    padding-left: 16px !important;
+  }
+  .VPNavBar.has-sidebar .content {
+    padding-left: var(--vp-sidebar-width) !important;
+    padding-right: 32px !important;
+  }
+  .VPNavBar.has-sidebar .divider {
+    padding-left: var(--vp-sidebar-width) !important;
+  }
   .VPDoc.has-sidebar .content-container { max-width: 940px; }
 }
 @media (max-width: 959px) { .VPSidebar { width: min(88vw, 360px) !important; max-width: 360px !important; } }

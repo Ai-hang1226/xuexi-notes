@@ -82,7 +82,7 @@ const groups = computed(() => modules.map(name => ({
 const title = q => q.title.replace(/^\d+ 粉笔专项-(?:数量关系|判断推理|资料分析)-/, '').replace(/（原卷第(\d+)题）/, '（第$1题）')
 const tagClass = t => ({ 错题: 'wrong', 不确定: 'uncertain', 猜题: 'guess', 耗时较长: 'slow' }[t] || 'neutral')
 const togglePendingFilter = value => { pendingFilter.value = pendingFilter.value === value ? '' : value }
-const reset = () => { module.value = '全部'; type.value = '全部'; keyword.value = ''; pendingFilter.value = '' }
+const reset = () => { module.value = '全部'; type.value = '全部'; keyword.value = ''; pendingFilter.value = ''; sort.value = 'date-desc' }
 </script>
 
 <template>

@@ -16,7 +16,9 @@ const b = ref('')
 const current = computed(() => modes.find((m) => m.key === mode.value))
 
 const num = (v) => {
-  const n = Number(String(v).replace(/,/g, '').trim())
+  const raw = String(v ?? '').replace(/,/g, '').trim()
+  if (!raw) return null
+  const n = Number(raw)
   return Number.isFinite(n) ? n : null
 }
 const result = computed(() => {
@@ -24,17 +26,17 @@ const result = computed(() => {
   const y = num(b.value)
   if (x === null || y === null) return null
   if (mode.value === 'growth') {
-    if (x === 0) return null
+    if (x === 0) return { error: '基期量 A 不能为 0' }
     const r = ((y - x) / x) * 100
     return { label: '增长率', value: r.toFixed(2) + '%', formula: `r = (${y} − ${x}) ÷ ${x} × 100%` }
   }
   if (mode.value === 'base') {
     const d = 1 + x / 100
-    if (d === 0) return null
-    const base = y / d
-    return { label: '基期量', value: base.toFixed(2), formula: `基期 = ${y} ÷ (1 + ${x}%)` }
+    if (d === 0) return { error: '增长率 r 为 -100% 时分母为 0，无法求基期' }
+    const baseVal = y / d
+    return { label: '基期量', value: baseVal.toFixed(2), formula: `基期 = ${y} ÷ (1 + ${x}%)` }
   }
-  if (y === 0) return null
+  if (y === 0) return { error: `${mode.value === 'share' ? '整体量 b' : '整体增量 Δb'} 不能为 0` }
   const r = (x / y) * 100
   return {
     label: mode.value === 'share' ? '比重' : '贡献率',
@@ -71,8 +73,9 @@ const pick = (n) => {
           <input v-model="b" type="number" step="any" inputmode="decimal" :placeholder="current.b" />
         </label>
       </div>
-      <div class="qc-result" :class="{ empty: !result }">
-        <template v-if="result">
+      <div class="qc-result" :class="{ empty: !result || result.error }">
+        <template v-if="result && result.error"><span>{{ result.error }}</span></template>
+        <template v-else-if="result">
           <span>{{ result.label }}</span>
           <b>{{ result.value }}</b>
           <code>{{ result.formula }}</code>

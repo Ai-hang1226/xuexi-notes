@@ -102,7 +102,7 @@ function submitAnswer() {
 }
 
 function formatDate(value) {
-  return new Date(value).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+  return new Date(value).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
 }
 
 function formatDuration(seconds) {
@@ -119,7 +119,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <main class="essay-retest">
+  <div class="essay-retest">
     <template v-if="mode === 'intro'">
       <header class="essay-hero">
         <span class="eyebrow">申论复测 · 已做题目</span>
@@ -206,7 +206,7 @@ onMounted(async () => {
     </template>
 
     <p v-if="storageWarning" class="storage-warning">浏览器未能保存本地记录；请先复制你的作答内容，再关闭页面。</p>
-  </main>
+  </div>
 </template>
 
 <style scoped>

@@ -926,7 +926,7 @@ onBeforeUnmount(() => {
 
       <div class="exam-layout">
         <section class="question-card" aria-live="polite">
-          <div class="question-meta"><span>{{ currentQuestion.module }}</span><span>{{ currentQuestion.type }}</span><span>{{ questionLabel(currentQuestion.number) }}</span></div>
+          <div class="question-meta"><span>{{ currentQuestion.module }}</span><span v-if="currentQuestion.type && currentQuestion.type !== currentQuestion.module">{{ currentQuestion.type }}</span><span>{{ questionLabel(currentQuestion.number) }}</span></div>
           <details v-if="currentQuestion.materialHtml" class="shared-material" open>
             <summary>{{ currentQuestion.materialTitle }} <small>本题需要结合材料作答</small></summary>
             <div class="material-content" v-html="formatHtml(currentQuestion.materialHtml)"></div>
@@ -980,7 +980,7 @@ onBeforeUnmount(() => {
           <div class="number-grid">
             <button v-for="(question, index) in selectedQuestions" :key="question.id" type="button" :class="{ 'is-current': index === currentIndex, 'is-answered': answers[question.id], 'is-uncertain': uncertainAnswers[question.id] }" :aria-label="`第${index + 1}题${answers[question.id] ? '已作答' : '未作答'}${uncertainAnswers[question.id] ? '，已标记不确定' : ''}`" @click="goTo(index)">{{ index + 1 }}</button>
           </div>
-          <div class="nav-legend"><span><i class="legend-dot legend-dot--current"></i>当前题</span><span><i class="legend-dot legend-dot--answered"></i>已作答</span></div>
+          <div class="nav-legend"><span><i class="legend-dot legend-dot--current"></i>当前题</span><span><i class="legend-dot legend-dot--answered"></i>已作答</span><span><i class="legend-dot legend-dot--uncertain"></i>不确定</span></div>
           <button v-if="mode === 'answer'" class="button button--outline" type="button" @click="requestSubmit">交卷并看结果</button>
           <button v-else class="button button--outline" type="button" :disabled="!answers[currentQuestion.id]" @click="submitMistakeReview">提交本题</button>
           <p>{{ mode === 'mistake-answer' ? '答后立即判分，并保存到本题的历次复测记录。' : '交卷前可以修改任何答案；只有确认交卷后才显示判分。' }}</p>
@@ -1244,6 +1244,7 @@ onBeforeUnmount(() => {
 .legend-dot { width: 8px; height: 8px; border-radius: 3px; background: var(--vp-c-bg-soft); }
 .legend-dot--current { background: var(--quiz-accent); }
 .legend-dot--answered { background: #9dd9bf; }
+.legend-dot--uncertain { background: #d8a343; }
 .question-nav > p { margin: 10px 0 0; color: var(--vp-c-text-2); font-size: 11px; line-height: 1.6; }
 .result-hero { padding: clamp(22px, 4vw, 38px); border: 1px solid color-mix(in srgb, var(--quiz-accent) 20%, var(--vp-c-divider)); border-radius: 19px; background: radial-gradient(circle at 90% 0, color-mix(in srgb, var(--quiz-accent) 11%, transparent), transparent 32%), var(--vp-c-bg-soft); }
 .score-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 5px 0 8px; }

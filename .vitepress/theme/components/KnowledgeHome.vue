@@ -51,7 +51,7 @@ const shenlunTopics = [
 </script>
 
 <template>
-  <main class="knowledge-home">
+  <div class="knowledge-home">
     <header class="home-intro">
       <span class="home-kicker">公考知识库 · 学习入口</span>
       <h1>今天，想复习哪一块？</h1>
@@ -117,7 +117,7 @@ const shenlunTopics = [
       </div>
     </section>
 
-  </main>
+  </div>
 </template>
 
 <style scoped>
@@ -169,9 +169,8 @@ const shenlunTopics = [
 .knowledge-link:hover { transform: translateY(-1px); border-color: var(--home-accent-border); background: var(--home-accent-soft); }
 .knowledge-link > span:first-child { display: grid; gap: 2px; min-width: 0; }
 .knowledge-link strong { overflow: hidden; font-size: 13px; line-height: 1.35; text-overflow: ellipsis; }
-.knowledge-link small { overflow: hidden; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.knowledge-link small { color: var(--vp-c-text-2); font-size: 12px; line-height: 1.4; }
 .knowledge-link__arrow { flex: 0 0 auto; color: var(--home-accent); font-size: 12px; }
-.knowledge-link--progress { grid-column: 1 / -1; }
 .knowledge-home a:focus-visible { outline: 3px solid var(--home-accent); outline-offset: 3px; border-radius: 5px; }
 @media (max-width: 760px) {
   .knowledge-home { padding: 23px 16px 10px; }

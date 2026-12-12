@@ -18,8 +18,8 @@ body{width:1200px;height:630px;font-family:"Microsoft YaHei","PingFang SC",sans-
 h1{font-size:64px;color:#1f2540;letter-spacing:-.02em;margin-top:26px;line-height:1.2}
 .sub{font-size:25px;color:#555e77;margin-top:14px}
 h2{font-size:34px;color:#4338ca;margin-top:34px;line-height:1.4}
-.chips{display:flex;gap:12px;margin-top:30px}
-.chip{padding:10px 18px;border:1px solid #dfe1f5;border-radius:12px;background:#f7f8ff;color:#3730a3;font-size:19px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{padding:9px 16px;border:1px solid #dfe1f5;border-radius:12px;background:#f7f8ff;color:#3730a3;font-size:18px;font-weight:700}
 .foot{position:absolute;left:58px;bottom:36px;color:#7b8199;font-size:17px}
 .badge{position:absolute;right:58px;bottom:36px;color:#4f46e5;font-size:17px;font-weight:700}
 </style></head><body>
@@ -29,7 +29,7 @@ h2{font-size:34px;color:#4338ca;margin-top:34px;line-height:1.4}
   <h1>考公知识库</h1>
   <div class="sub">行测 · 申论 · 每日测验 · 错题复盘</div>
   <h2>把每一次做题，都变成可复用的知识资产</h2>
-  <div class="chips"><span class="chip">言语理解</span><span class="chip">数量关系</span><span class="chip">判断推理</span><span class="chip">资料分析</span><span class="chip">常识判断</span></div>
+  <div class="chips"><span class="chip">政治理论</span><span class="chip">言语理解</span><span class="chip">数量关系</span><span class="chip">判断推理</span><span class="chip">资料分析</span><span class="chip">常识判断</span></div>
   <div class="foot">个人备考笔记 · 体系化归档 · 逐题复盘</div>
   <div class="badge">ai-hang1226.github.io / xuexi-notes</div>
 </div>

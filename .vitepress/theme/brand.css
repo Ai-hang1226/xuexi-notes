@@ -142,3 +142,17 @@
   .dashboard-page .VPDoc { padding-top: 0; }
   .back-top { right: 14px; bottom: 14px; width: 38px; height: 38px; }
 }
+
+/* 自检清单交互复选框 */
+.vp-doc li.study-task-li {
+  list-style: none;
+  margin-left: -1.1em;
+}
+.vp-doc .study-task-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  vertical-align: -2px;
+  accent-color: var(--vp-c-brand-1);
+  cursor: pointer;
+}

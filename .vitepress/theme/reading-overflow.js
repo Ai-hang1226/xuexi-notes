@@ -20,12 +20,23 @@ export async function observeReadingOverflow() {
       }
     }
   }
-  const observer = new ResizeObserver(update)
+  let rafId = 0
+  const scheduleUpdate = () => {
+    if (rafId) cancelAnimationFrame(rafId)
+    rafId = requestAnimationFrame(() => {
+      rafId = 0
+      update()
+    })
+  }
+  const observer = new ResizeObserver(scheduleUpdate)
   for (const { host, content } of regions) {
     observer.observe(host)
     if (host !== content) observer.observe(content)
     for (const child of content.children) observer.observe(child)
   }
   update()
-  return () => observer.disconnect()
+  return () => {
+    if (rafId) cancelAnimationFrame(rafId)
+    observer.disconnect()
+  }
 }

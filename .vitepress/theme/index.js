@@ -3,6 +3,7 @@ import { useRoute } from 'vitepress'
 import { h, onMounted, onUnmounted, watch } from 'vue'
 import { observeReadingOverflow } from './reading-overflow.js'
 import SiteEnhancements from './components/SiteEnhancements.vue'
+import BreadcrumbNav from './components/BreadcrumbNav.vue'
 import VisualCards from './components/VisualCards.vue'
 import LinkCards from './components/LinkCards.vue'
 import SectionNav from './components/SectionNav.vue'
@@ -55,6 +56,7 @@ export default {
       onUnmounted(() => { revision++; disconnect() })
       return () => h(DefaultTheme.Layout, null, {
         'layout-top': () => h(SiteEnhancements),
+        'doc-before': () => h(BreadcrumbNav),
         'sidebar-nav-before': () => h(UnifiedSidebar),
       })
     }

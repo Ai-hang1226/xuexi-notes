@@ -201,6 +201,10 @@ body {
 /* 中等屏幕收合顶栏，避免首页与长菜单挤压或裁切。 */
 .VPNav .VPNavBar,
 .VPNav .VPNavBar .wrapper { background-color: var(--vp-c-bg); }
+.VPNav .VPNavScreen {
+  background-color: var(--vp-c-bg);
+  z-index: var(--vp-z-index-nav, 30);
+}
 
 /* 顶栏入口全部展开；工具类入口用竖线与学习板块分隔。 */
 @media (min-width: 1280px) and (max-width: 1439px) {

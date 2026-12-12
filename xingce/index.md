@@ -1,29 +1,19 @@
 ---
-title: 行测知识 · 学习入口
-description: 行测六大模块的学习路径、方法体系与复测入口
-outline: false
+title: 行测
+pageClass: study-hub
+studyHub: true
 ---
 
-# 行测知识 · 学习入口
+# 行测 {#行测知识-·-学习入口}
 
-按六大模块查方法和知识点；做题后回错题本复盘，再回到复盘题库练习原题。
+## 常用方法 {#六大模块}
 
-[开始行测错题复测](/retest/) · [查看我的复盘题库](/retest/library/) · [打开错题本](/cuotiben/)
+[数量选法](/xingce/数量考场选法速查-2026-10-27) [图推观察与操作](/xingce/图推特征与操作速查) [平均数与比重](/xingce/平均数与比重-先辨问法再选公式) [文段结构](/xingce/言语结构识别速查卡)
 
-## 六大模块
+## 公式与图解 {#查找入口}
 
-<LinkCards :columns="3" :items="[
-  { icon: '🚩', title: '政治理论', desc: '考查范围、重点表述与章节导航', link: '/guide/zhengzhi' },
-  { icon: '🗣️', title: '言语理解', desc: '体系、方法、词义与结构速查', link: '/guide/yanyu' },
-  { icon: '🔢', title: '数量关系', desc: '题型体系、考场选法与公式图解', link: '/guide/shuliang' },
-  { icon: '🧩', title: '判断推理', desc: '图形、定义、类比、逻辑四类题型', link: '/guide/panduan' },
-  { icon: '📊', title: '资料分析', desc: '读数、公式、速算与真题复盘', link: '/guide/ziliao' },
-  { icon: '🌍', title: '常识判断', desc: '法律、科技、文史与积累笔记', link: '/guide/changshi' }
-]" />
+[读数与百化分](/xingce/资料分析读数与百化分速查) [速算工具箱](/tools/) [图解速查](/xingce/图解速查)
 
-## 查找入口
+## 我的复盘
 
-- [跨模块图解速查](/xingce/图解速查)
-- [全部错题与不确定题](/cuotiben/)
-- [我的复盘题库筛选](/retest/library/)
-- [申论学习入口](/shenlun/)
+[按模块查错题](/cuotiben/) [我的复盘题库](/retest/library/) [开始行测复测](/retest/)

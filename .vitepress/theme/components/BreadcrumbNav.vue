@@ -1,66 +1,51 @@
 <script setup>
 import { useData, withBase } from 'vitepress'
 import { computed } from 'vue'
+import { studyLinks, subjects } from '../../study-nav.mjs'
+import PageOutline from './PageOutline.vue'
 
-const { theme, page, frontmatter } = useData()
-
-const normalize = (value) => {
-  try { value = decodeURIComponent(value || '') } catch { value = value || '' }
-  return value.split('#')[0].split('?')[0].replace(/\.html$/, '').replace(/\/index$/, '/').replace(/\/$/, '') || '/'
-}
-
-const currentPath = computed(() =>
-  normalize('/' + (page.value.relativePath || 'index.md').replace(/(?:^|\/)index\.md$/, '/').replace(/\.md$/, ''))
-)
-
-const isHidden = computed(() =>
-  currentPath.value === '/' ||
-  frontmatter.value?.pageClass === 'dashboard-page' ||
-  frontmatter.value?.breadcrumb === false
-)
-
-function findTrail(nodes, target, trail = []) {
-  for (const node of nodes || []) {
-    const nextTrail = [...trail, { text: node.text, link: node.link }]
-    if (node.link && !node.link.includes('#') && normalize(node.link) === target) {
-      return nextTrail
-    }
-    if (node.items?.length) {
-      const found = findTrail(node.items, target, nextTrail)
-      if (found) return found
-    }
-  }
-  return null
-}
-
+const { page, frontmatter } = useData()
+const path = computed(() => '/' + page.value.relativePath.replace(/index\.md$/, '').replace(/\.md$/, ''))
+const section = computed(() => studyLinks.find(s => s.text === frontmatter.value.studySection))
+const tabs = computed(() => subjects[frontmatter.value.studySection] || [])
+const subject = computed(() => tabs.value.find(([name]) => frontmatter.value.studySubject === name))
+const showTrail = computed(() => path.value !== '/' && frontmatter.value.pageClass !== 'dashboard-page' && frontmatter.value.breadcrumb !== false)
 const crumbs = computed(() => {
-  if (isHidden.value) return []
-  const trail = findTrail(theme.value.sidebar || [], currentPath.value)
   const items = [{ text: '首页', link: '/' }]
-  if (trail?.length) {
-    items.push(...trail)
-  } else if (page.value.title) {
-    items.push({ text: page.value.title, link: null })
+  if (section.value) items.push(section.value)
+  if (subject.value) items.push({ text: subject.value[0], link: subject.value[1] })
+  if (items.at(-1).link !== path.value) {
+    const title = page.value.title
+    items.push({ text: title === items.at(-1).text ? '知识正文' : title })
   }
   return items
 })
 </script>
 
 <template>
-  <nav v-if="crumbs.length > 1" class="doc-breadcrumb" aria-label="面包屑导航">
+  <nav v-if="showTrail" class="doc-breadcrumb" aria-label="面包屑导航">
     <ol>
-      <li v-for="(item, idx) in crumbs" :key="`${idx}-${item.text}`">
+      <li v-for="(item, idx) in crumbs" :key="idx">
         <a v-if="item.link && idx < crumbs.length - 1" :href="withBase(item.link)">{{ item.text }}</a>
-        <span v-else :aria-current="idx === crumbs.length - 1 ? 'page' : undefined">{{ item.text }}</span>
+        <span v-else aria-current="page">{{ item.text }}</span>
       </li>
     </ol>
   </nav>
+  <nav v-if="tabs.length" class="study-tabs" :aria-label="section.text + '分类'">
+    <a v-for="[label,url] in tabs" :key="url" :href="withBase(url)"
+      :aria-current="subject?.[0] === label ? 'location' : undefined">{{ label }}</a>
+  </nav>
+  <nav v-if="frontmatter.studySection === '做题记录'" class="study-tabs" aria-label="做题记录分类">
+    <a :href="withBase('/retest/records')" :aria-current="path === '/retest/records' ? 'page' : undefined">按日期查看</a>
+    <a :href="withBase('/shenlun/scores')" :aria-current="path === '/shenlun/scores' ? 'page' : undefined">申论评分与进步</a>
+  </nav>
+  <PageOutline v-if="showTrail && !frontmatter.studyHub" :key="path" />
 </template>
 
 <style scoped>
 .doc-breadcrumb {
   margin: 0 0 14px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--vp-c-text-2);
 }

@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import { defineConfig } from 'vitepress'
 import { readableTables } from './readable-tables.mjs'
 import { completeSidebar } from './navigation.mjs'
+import { studyLinks, subjects, studySection } from './study-nav.mjs'
 // 用 fs 读取而非 import：Node 直接加载本文件时要求 JSON 导入带 type 属性，Vite 不需要。
 // 统一走 fs 后，scripts/check-links.mjs 也能直接 import 本文件拿到真实侧栏树，
 // 不必再靠正则从源码文本里猜链接（那样会漏掉 completeSidebar 自动归类的页面）。
@@ -389,8 +390,32 @@ const sidebar = [
   },
 ]
 
-// 供 scripts/check-links.mjs 复用：自动归类后的最终侧栏树。
+// 完整分类仅在构建时使用，支持归档、模块定位和链接检查。
 export const sidebarTree = completeSidebar(sidebar)
+const subjectByPath = new Map()
+const reviewGroups = []
+function catalog(nodes, scope = [], reviews = null) {
+  for (const node of nodes) {
+    const path = node.link
+    if (path && !path.includes('#')) {
+      const area = studySection(path)
+      const subject = subjects[area]?.find(([label, url]) =>
+        url === path || scope.some(name => name.includes(label)))
+      if (subject) subjectByPath.set(path, subject[0])
+      if (area === '错题本' && reviews && path !== '/cuotiben/') {
+        reviews.push({ text: node.text, link: path })
+      }
+    }
+    if (node.items) {
+      if (scope.length === 1 && scope[0].includes('错题本')) {
+        const links = []
+        catalog(node.items, [...scope, node.text], links)
+        if (links.length) reviewGroups.push({ label: node.text.replace(/^\S+\s+/, '').replace(' · 复盘', ''), links })
+      } else catalog(node.items, [...scope, node.text], reviews)
+    }
+  }
+}
+catalog(sidebarTree)
 
 export default defineConfig({
   title: '考公知识库',
@@ -407,9 +432,11 @@ export default defineConfig({
   // 否则内页分享出去仍显示首页文案。
   transformPageData(pageData) {
     pageData.frontmatter.sidebar = true
-    // 右侧本页目录保持关闭：当前页的章节标题已由 UnifiedSidebar 自动展开到左侧目录树
-    // （unified-navigation.css 也把 .VPDocAside 隐藏了），再开 aside 只会在宽屏留一条空列。
     pageData.frontmatter.aside = false
+    const route = '/' + pageData.relativePath.replace(/index\.md$/, '').replace(/\.md$/, '')
+    pageData.frontmatter.studySection = studySection(route)
+    pageData.frontmatter.studySubject = subjectByPath.get(route)
+    if (route === '/cuotiben/') pageData.frontmatter.reviewGroups = reviewGroups
 
     const title = pageData.title || SITE_NAME
     const description = pageData.description || SITE_DESCRIPTION
@@ -447,7 +474,7 @@ export default defineConfig({
     returnToTopLabel: '返回顶部',
     darkModeSwitchLabel: '外观',
     nav: [],
-    sidebar: sidebarTree,
+    sidebar: studyLinks,
     aside: false,
 
     socialLinks: [
@@ -473,9 +500,9 @@ export default defineConfig({
       }
     },
 
-    // 目录纳入 h1 章标题，让「第一章」「一、倍数特性」这类章节直接进入右侧本页目录。
+    // 页内目录由正文中的实际一至三级标题生成。
     outline: false,
-    docFooter: { prev: '← 上一篇', next: '下一篇 →' },
+    docFooter: { prev: false, next: false },
   },
 
   markdown: {

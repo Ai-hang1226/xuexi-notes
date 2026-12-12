@@ -2,16 +2,28 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createMarkdownRenderer, resolveConfig } from 'vitepress'
+import { sidebarTree } from '../.vitepress/config.mjs'
+import { studySection, subjects } from '../.vitepress/study-nav.mjs'
 import { legacyNavigationRoutes } from '../.vitepress/navigation.mjs'
 const root = process.cwd()
 const config = await resolveConfig(root, 'build', 'production')
 const theme = config.site.themeConfig
 const navigationHeadings = JSON.parse(fs.readFileSync(path.join(root, 'data/navigation-headings.json'), 'utf8'))
 assert.deepEqual(theme.nav, [], '顶部不应出现第二套分类目录')
-assert.equal(theme.aside, false, '右侧目录应合并到左侧')
+assert.equal(theme.aside, false, '使用本页目录')
+assert.deepEqual(theme.sidebar.map(item => item.text),
+  ['每日测验', '原题复测', '错题本', '做题记录', '行测', '申论', '图解速查', '工具与资料'])
+assert.deepEqual(Object.values(subjects).map(tabs => tabs.length), [6, 5])
+for (const item of theme.sidebar) {
+  assert.ok(!item.items && studySection(item.link) === item.text, item.link)
+}
+for (const [name, tabs] of Object.entries(subjects)) {
+  for (const [, url] of tabs) assert.equal(studySection(url), name)
+}
 const canonical = s => decodeURI(s.split('#')[0].replace(/\.html$/, '').replace(/\/index$/, '/').replace(/\/$/, '')) || '/'
 const links = new Set()
 const visit = items => items.forEach(item => { if (item.link) links.add(canonical(item.link)); if (item.items) visit(item.items) })
+visit(sidebarTree)
 visit(theme.sidebar)
 const recurse = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? recurse(path.join(dir, entry.name)) : entry.name.endsWith('.md') ? [path.join(dir, entry.name)] : [])
 const dirs = ['xingce', 'shenlun', 'cuotiben', 'daily-quizzes', 'retest', 'guide', 'tools', 'share']
@@ -22,6 +34,8 @@ for (const file of dirs.flatMap(dir => recurse(path.join(root, dir)))) {
   const key = canonical('/' + rel.replace(/(?:^|\/)index\.md$/, '/').replace(/\.md$/, ''))
   const body = fs.readFileSync(file, 'utf8')
   if ((/search:\s*false/.test(body.slice(0, 500)) && /(location\.replace|http-equiv:\s*refresh)/.test(body.slice(0, 1200))) || key === '/guide' || legacyNavigationRoutes[key] || /(?:answer-evidence|题库维护说明)$/.test(key)) continue
+  const route = '/' + rel.replace(/index\.md$/, '').replace(/\.md$/, '')
+  assert.ok(theme.sidebar.some(item => item.text === studySection(route)), route)
   checked++
   if (!links.has(key)) missing.push(rel)
 }

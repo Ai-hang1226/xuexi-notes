@@ -9,15 +9,12 @@ updated: 2026-11-15
 
 # 申论总览 · 从原文到答案
 
-::: tip 按三类内容直接进入
-[系统知识与图解](/guide/shenlun#系统知识与图解) · [我的易错与练习](/guide/shenlun#我的易错与练习) · [技巧与特殊题型](/guide/shenlun#技巧与特殊题型)
+::: tip 申论速查
+[Kiwi 讲义总纲](/shenlun/kiwi-framework)　[解题专题](/guide/shenlun#技巧与特殊题型)　[公文格式图解](/shenlun/gongwen-geshi-tu)　[我的练习](/guide/shenlun#我的易错与练习)　[评分与进步](/shenlun/scores)
 :::
 
-先分清题目任务，再学习老师如何提炼、归类和组织，最后对照本人原答改写。
-
-::: tip 分类与覆盖
-[Kiwi 申论知识框架](/shenlun/kiwi-framework)覆盖本讲义整理的五类常见题型，是总纲，不是“归纳概括”的下属页面。DAY5—DAY9练习记录均属于归纳概括。**方法框架覆盖五类；本人练习与评分记录目前集中在归纳概括，其余四类暂无专项练习。**
-:::
+<details>
+<summary>五类题型的讲义、方法与练习</summary>
 
 ## 五类题型与练习入口
 
@@ -28,6 +25,8 @@ updated: 2026-11-15
 - **文章写作**：[题型方法详页](/shenlun/wenzhang-xiezuo) · [Kiwi总纲对应章节](/shenlun/kiwi-framework#六、文章写作-从立意到论证)。暂无专项练习。
 
 [Kiwi 申论知识框架](/shenlun/kiwi-framework) · [完整申论学习路径](/guide/shenlun)
+
+</details>
 
 ## 近期复习重点
 

@@ -6,7 +6,7 @@ const base = (path) => withBase(path)
 // tone 对应 brand.css 里的模块色：行测蓝 / 申论青 / 错题珊瑚。
 const practices = [
   {
-    name: '行测测验',
+    name: '行测复测',
     label: '最多 20 题 · 交卷自动判分',
     detail: '只练已复盘原题，错题优先',
     action: '开始测验',
@@ -32,12 +32,12 @@ const practices = [
 ]
 
 const xingceModules = [
-  { name: '政治理论', hint: '重点表述与章节导航', path: '/xingce/zhengzhi-lilun' },
-  { name: '言语理解', hint: '体系导航与方法库', path: '/xingce/yanyu-lijie' },
-  { name: '数量关系', hint: '题型方法与考场选法', path: '/xingce/shuliang-guanxi' },
-  { name: '判断推理', hint: '图形、定义、类比、逻辑', path: '/xingce/panduan-tuili' },
-  { name: '资料分析', hint: '方法体系与读数速查', path: '/xingce/ziliao-fenxi' },
-  { name: '常识判断', hint: '知识范围与积累笔记', path: '/xingce/changshi-panduan' },
+  { name: '政治理论', hint: '重点表述与章节导航', path: '/guide/zhengzhi' },
+  { name: '言语理解', hint: '体系导航与方法库', path: '/guide/yanyu' },
+  { name: '数量关系', hint: '题型方法与考场选法', path: '/guide/shuliang' },
+  { name: '判断推理', hint: '图形、定义、类比、逻辑', path: '/guide/panduan' },
+  { name: '资料分析', hint: '方法体系与读数速查', path: '/guide/ziliao' },
+  { name: '常识判断', hint: '知识范围与积累笔记', path: '/guide/changshi' },
 ]
 
 const shenlunTopics = [
@@ -74,7 +74,7 @@ const shenlunTopics = [
     </nav>
 
     <div class="home-quick-links">
-      <a class="home-record-link" :href="base('/retest/records')">按日期复盘做题记录 <span aria-hidden="true">↗</span></a>
+      <a class="home-record-link" :href="base('/retest/records')">做题记录 <span aria-hidden="true">↗</span></a>
       <a class="home-record-link" :href="base('/tools/')">🧮 速算工具箱 <span aria-hidden="true">↗</span></a>
       <a class="home-record-link" :href="base('/daily-quizzes/')">📝 每日测验 <span aria-hidden="true">↗</span></a>
       <a class="home-record-link" :href="base('/retest/library/')">📚 我的复盘题库 <span aria-hidden="true">↗</span></a>

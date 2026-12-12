@@ -1,27 +1,23 @@
 <script setup>
-import { inject, computed } from 'vue'
-import { withBase } from 'vitepress'
-const props = defineProps({ node: Object, depth: Number, nodeKey: String })
-const nav = inject('unified-navigation')
-const children = computed(() => props.node.items || [])
-const open = computed(() => nav.expanded.value.has(props.nodeKey))
-const isCurrent = computed(() => nav.isCurrent(props.node))
-const href = computed(() => props.node.link?.startsWith('http') ? props.node.link : withBase(props.node.link || '/'))
-const style = computed(() => ({ '--nav-depth': Math.min(props.depth, 5) }))
+import { useData, withBase } from 'vitepress'
+defineProps({ item: Object })
+const { frontmatter } = useData()
+const icons = {
+  每日测验: 'M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4',
+  原题复测: 'M20 10a8 8 0 0 0-14-3L3 10m0-6v6h6m-5 4a8 8 0 0 0 14 3l3-3m0 6v-6h-6',
+  错题本: 'M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 17h14M9 8l4 4m0-4-4 4',
+  做题记录: 'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2',
+  行测: 'M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15',
+  申论: 'm4 16 13-13 4 4-13 13-5 1 1-5Zm10-10 4 4m-5 11h8',
+  图解速查: 'M3 4h18v16H3ZM3 10h18M10 10v10m4-4 2-2 2 2',
+  工具与资料: 'M3 5h18v5H3Zm2 5v10h14V10m-9 4h4',
+}
 </script>
 
 <template>
-  <li class="unified-node" :class="{ 'is-current': isCurrent, 'is-heading': node.heading }">
-    <div class="unified-row" :style="style">
-      <button v-if="children.length" class="unified-toggle" type="button" :aria-expanded="open" :aria-label="`${open ? '收起' : '展开'}${node.text}`" @click="nav.toggle(nodeKey)">
-        <span aria-hidden="true">{{ open ? '▾' : '▸' }}</span>
-      </button>
-      <span v-else class="unified-spacer" aria-hidden="true"></span>
-      <a v-if="node.link" class="unified-label" :href="href" :aria-current="isCurrent ? (node.heading ? 'location' : 'page') : undefined" :target="node.target" :rel="node.rel" @click="nav.navigate($event, node)">{{ node.text }}</a>
-      <button v-else class="unified-label unified-group" type="button" :aria-expanded="open" @click="nav.toggle(nodeKey)">{{ node.text }}</button>
-    </div>
-    <ul v-if="children.length && open" class="unified-children">
-      <NavBranch v-for="(child, index) in children" :key="`${nodeKey}-${index}`" :node="child" :depth="depth + 1" :node-key="`${nodeKey}-${index}`" />
-    </ul>
-  </li>
+  <a class="study-jump" :href="withBase(item.link)" :aria-current="frontmatter.studySection === item.text ? 'page' : undefined">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path :d="icons[item.text]" /></svg>
+    {{ item.text }}
+  </a>
 </template>

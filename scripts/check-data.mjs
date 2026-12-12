@@ -69,7 +69,7 @@ const chapters = json('data/chapters.json')
 const courseChapters = (course.match(/^# 第.+章/gm) || []).length
 eq('通用导航 · 言语章数 = 正文章节数', nav.sections.yanyu.chapters.length, courseChapters)
 eq('通用导航 · chapters.json 与言语章节一致', chapters.length, nav.sections.yanyu.chapters.length)
-check('统一目录 · 旧言语导航页保留合并提示', chapter.includes('左侧学习目录'), '旧言语导航页缺少合并提示')
+check('统一目录 · 旧言语导航页保留合并提示', chapter.includes('本页目录'), '旧言语导航页缺少合并提示')
 check('通用导航 · 正文已降权出搜索索引', /search: false/.test(course.slice(0, 200)), '正文 frontmatter 缺少 search: false')
 
 for (const [key, sec] of Object.entries(nav.sections)) {
@@ -78,7 +78,7 @@ for (const [key, sec] of Object.entries(nav.sections)) {
   check(`${label} 每章有标题与链接`, sec.chapters.every((c) => c.title && c.link), '存在缺标题或缺链接的章节')
   check(`${label} 锚点格式合法`, sec.chapters.every((c) => !c.anchor || !/[\s{}]/.test(c.anchor)), '存在含空格或花括号的锚点')
   check(`${label} 旧导航页保留合并提示`, fs.existsSync(path.join(root, sec.page)) &&
-    fs.readFileSync(path.join(root, sec.page), 'utf8').includes('左侧学习目录'), '旧导航页缺失或没有合并提示')
+    fs.readFileSync(path.join(root, sec.page), 'utf8').includes('本页目录'), '旧导航页缺失或没有合并提示')
   if (sec.sourceFile) {
     const src = read(sec.sourceFile)
     check(`${label} 章名来自源页面`, sec.chapters.every((c) => src.includes(c.title)), '存在与源页面对不上的章节标题')

@@ -52,11 +52,19 @@ function checkLinks(file, contents) {
 
 for (const file of guides) {
   const text = fs.readFileSync(path.join(root, file), 'utf8')
-  assert.ok(text.includes('## 系统知识与图解'), `${file} 缺少系统知识`)
-  assert.ok(text.includes(file.endsWith('shenlun.md') ? '## 我的易错与练习' : '## 我的易错与错题'), `${file} 缺少个人复盘`)
-  assert.ok(text.includes('## 技巧与特殊题型'), `${file} 缺少技巧专题`)
+  const essay = file.endsWith('shenlun.md')
+  for (const id of ['系统知识与图解', essay ? '我的易错与练习' : '我的易错与错题', '技巧与特殊题型']) {
+    assert.ok(anchorsFor(file).has(id), file + ' 缺少原有分类锚点 ' + id)
+  }
+  if (!essay) {
+    const title = text.match(/^title: (.+)$/m)[1]
+    assert.ok(anchorsFor(file).has(title + '-·-学习入口'), file + ' 原入口失效')
+    const urls = [...text.matchAll(/\]\(([^)]+)\)/g)].map(m => m[1])
+    assert.equal(new Set(urls).size, urls.length, file + ' 有重复入口')
+  }
   checkLinks(file, text)
 }
+checkLinks('xingce/index.md', fs.readFileSync(path.join(root, 'xingce/index.md'), 'utf8'))
 checkLinks('guide/index.md', fs.readFileSync(path.join(root, 'guide/index.md'), 'utf8'))
 for (const file of methods) {
   const text = fs.readFileSync(path.join(root, file), 'utf8')

@@ -4,7 +4,9 @@ outline: false
 ---
 
 <script setup>
+import { useData, withBase } from 'vitepress'
 import ReviewCatalog from './components/ReviewCatalog.vue'
+const { frontmatter } = useData()
 </script>
 
 # 行测错题本
@@ -27,23 +29,18 @@ import ReviewCatalog from './components/ReviewCatalog.vue'
 @media(max-width:560px) { .retest-entry { align-items:flex-start; flex-direction:column; } }
 </style>
 
+<details class="review-archive">
+<summary>按模块浏览专题复盘与归档</summary>
+<section v-for="group in frontmatter.reviewGroups" :key="group.label">
+  <strong>{{ group.label }}</strong>
+  <ul><li v-for="item in group.links" :key="item.link"><a :href="withBase(item.link)">{{ item.text }}</a></li></ul>
+</section>
+</details>
+
 <ReviewCatalog />
 
 ## 专题复习与记录说明
 
-<details>
-<summary>按模块浏览专题复盘与归档</summary>
-
-- **按问题回看：** [对象、分母与问法](/cuotiben/repeated-issues)：连接原题和具体卡点，答错、答对返工及待验证分开记录；[学习闭环](/cuotiben/学习闭环) · [考前一个月复习执行图](/cuotiben/考前一个月复习执行图)
-- **言语：** [体系总览与真题归位](/cuotiben/言语体系总览与真题归位) · [专项复盘 10-17](/cuotiben/言语理解专项复盘-2026-10-17) · [专项复盘 10-30](/cuotiben/言语理解专项复盘-2026-10-30)
-- **数量：** [专项复盘 11-23](/cuotiben/数量关系专项复盘-2026-11-23) · [专项复盘 10-14](/cuotiben/数量关系专项复盘-2026-10-14) · [10-27](/cuotiben/数量关系专项复盘-2026-10-27) · [11-04](/cuotiben/数量关系专项复盘-2026-11-04)
-- **判断：** [总复盘 10-07](/cuotiben/判断推理专项复盘-2026-10-07) · [图形推理](/cuotiben/图形推理专项复盘-2026-11-03) · [定义判断](/cuotiben/定义判断专项复盘-2026-11-02) · [类比推理](/cuotiben/类比推理专项复盘-2026-11-03) · [逻辑判断](/cuotiben/逻辑判断专项复盘-2026-11-04)
-- **资料：** [专项复盘 11-23](/cuotiben/资料分析专项复盘-2026-11-23) · [专项复盘 10-07](/cuotiben/资料分析专项复盘-2026-10-07) · [10-27](/cuotiben/资料分析专项复盘-2026-10-27) · [11-02](/cuotiben/资料分析专项复盘-2026-11-02)
-- **整卷与测评：** [135 题混合卷综合复盘 12-03](/cuotiben/135题混合卷综合复盘-2026-12-03) · [135 题混合真题 42 题批改](/cuotiben/135题混合真题批改-2026-11-07) · [江苏 A 类阶段测评](/cuotiben/江苏A类阶段测评复盘-2026-11-04) · [每日测验 11-06](/cuotiben/每日测验复盘-2026-11-06)
-- **词库与归档：** [135 题逻辑填空全选项词义](/cuotiben/135题混合真题逻辑填空全选项词义-2026-11-09) · [归档历史](/cuotiben/归档历史)
-- **补充资料：** [早期言语体系归位](言语体系总览与真题归位.md) · [言语复盘总结](言语学习复盘-2026-09-13.md) · [言语打印页](言语每日一页.md) · [复盘方法](学习闭环.md)
-
-</details>
 
 <details>
 <summary>看图复习的三个步骤</summary>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13",
+  "generatedAt": "2026-12-14",
   "streak": {
     "since": "2026-06-05",
     "days": 158
@@ -29,15 +29,15 @@
     "awaitingReview": 0
   },
   "quizzes": {
-    "total": 32,
+    "total": 33,
     "latest": {
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "status": "待作答 · 8道行测＋1道申论 · 已复盘真题",
-      "testUrl": "/daily-quizzes/2026-12-13",
-      "reviewUrl": "/daily-quizzes/2026-12-13-review"
+      "testUrl": "/daily-quizzes/2026-12-14",
+      "reviewUrl": "/daily-quizzes/2026-12-14-review"
     },
     "reviewed": 5,
-    "pending": 26,
+    "pending": 27,
     "rest": 1,
     "assessments": 2
   },

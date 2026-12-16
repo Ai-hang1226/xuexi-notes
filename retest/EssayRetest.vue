@@ -119,7 +119,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="essay-retest">
+  <div class="essay-retest" :class="{ writing: mode === 'answer' }">
     <template v-if="mode === 'intro'">
       <header class="essay-hero">
         <span class="eyebrow">申论复测 · 已复盘题目</span>
@@ -162,19 +162,21 @@ onMounted(async () => {
         <h1>{{ selectedEssay.title }}</h1>
         <p>{{ selectedEssay.source }} · 已复测 {{ historyFor(selectedEssay).length }} 次</p>
       </header>
-      <section class="prompt-card">
-        <div class="prompt-heading"><strong>原题材料与作答要求</strong><span>先独立作答，不查看旧解析</span></div>
-        <div class="prompt-content" v-html="selectedEssay.stemHtml"></div>
-      </section>
-      <section class="writing-card">
-        <div class="writing-heading"><div><strong>本次作答</strong><small>边写边保存在当前浏览器</small></div><span>{{ answerLength }} 字符</span></div>
-        <textarea v-model="answerText" rows="15" placeholder="在这里写下本次答案……" @input="saveDraft"></textarea>
-        <p v-if="validationMessage" class="validation-message" role="alert">{{ validationMessage }}</p>
-        <div class="writing-actions">
-          <small>提交后会保存本次作答，并开放原首答与评分入口。</small>
-          <button class="action-button" type="button" @click="submitAnswer">提交复测 →</button>
-        </div>
-      </section>
+      <div class="writing-desk">
+        <section class="prompt-card">
+          <div class="prompt-heading"><strong>原题材料与作答要求</strong><span>先独立作答，不查看旧解析</span></div>
+          <div class="prompt-content" tabindex="0" role="region" aria-label="阅读原题材料" v-html="selectedEssay.stemHtml"></div>
+        </section>
+        <section class="writing-card">
+          <div class="writing-heading"><div><strong>本次作答</strong><small>边写边保存在当前浏览器</small></div><span>{{ answerLength }} 字符</span></div>
+          <textarea aria-label="本次申论答案" v-model="answerText" rows="15" placeholder="在这里写下本次答案……" @input="saveDraft"></textarea>
+          <p v-if="validationMessage" class="validation-message" role="alert">{{ validationMessage }}</p>
+          <div class="writing-actions">
+            <small>提交后会保存本次作答，并开放原首答与评分入口。</small>
+            <button class="action-button" type="button" @click="submitAnswer">提交复测 →</button>
+          </div>
+        </section>
+      </div>
     </template>
 
     <template v-else-if="mode === 'result' && selectedEssay && latestRecord">
@@ -274,5 +276,37 @@ onMounted(async () => {
   .writing-actions { align-items: flex-start; flex-direction: column; }
   .after-submit-links, .result-actions { align-items: stretch; flex-direction: column; }
   .after-submit-links > a, .result-actions > button { width: 100%; }
+}
+
+.essay-retest.writing { width: min(1360px, 100%); padding-top: var(--space-3); }
+.answer-head .text-button { margin-bottom: var(--space-1); font-size: var(--text-sm); }
+.writing-desk .prompt-content, .writing-desk textarea { font-size: var(--text-md); line-height: 1.9; }
+.writing-desk .prompt-heading, .writing-desk .writing-heading { font-size: var(--text-md); }
+.writing-desk .writing-heading > span { color: var(--essay-accent); font-size: var(--text-md); font-weight: 700; }
+.writing-desk .prompt-heading, .writing-desk .writing-heading { flex-wrap: wrap; gap: var(--space-2); }
+.writing-desk .prompt-content :deep(p) { margin: 0 0 var(--space-4); line-height: 1.9; }
+.writing-desk textarea:focus, .prompt-content:focus-visible { outline: 2px solid var(--essay-accent); outline-offset: 2px; }
+@media (min-width: 900px) {
+  .writing-desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    height: max(440px, calc(100dvh - 280px));
+  }
+  .writing-desk > section { margin: 0; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+  .writing-desk .prompt-content, .writing-desk textarea {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-gutter: stable;
+    resize: none;
+    padding-inline-end: var(--space-3);
+  }
+  .prompt-heading { min-height: var(--target-size); border-bottom: 1px solid var(--vp-c-divider); }
+  .answer-head .text-button { float: right; margin-left: var(--space-4); }
+  .answer-head h1 { font-size: var(--text-lg); }
+}
+@media (max-width: 899px) {
+  .writing-desk .prompt-content { max-height: 52dvh; overflow: auto; }
 }
 </style>

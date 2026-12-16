@@ -908,11 +908,7 @@ onBeforeUnmount(() => {
 
     <template v-else-if="(mode === 'answer' || mode === 'mistake-answer') && currentQuestion">
       <header class="quiz-topbar">
-        <div><span class="eyebrow">{{ mode === 'mistake-answer' ? '行测单题复测' : '行测错题复测' }} · 第 {{ currentIndex + 1 }} / {{ activeQuestionCount }} 题</span><h1>按自己的节奏完成</h1></div>
-        <div class="timer-pills">
-          <div class="timer-pill"><span class="timer-dot"></span><span>整卷</span><strong>{{ formatDuration(elapsedSeconds) }}</strong></div>
-          <div class="timer-pill timer-pill--question"><span>本题</span><strong>{{ formatDuration(questionSeconds(currentQuestion.id)) }}</strong></div>
-        </div>
+        <div><span class="eyebrow">{{ mode === 'mistake-answer' ? '行测单题复测' : '行测错题复测' }} · 共 {{ activeQuestionCount }} 题</span><h1>{{ currentQuestion.module }} · 第 {{ currentIndex + 1 }} 题</h1></div>
       </header>
       <p v-if="poolNotice" class="pool-notice" role="status">{{ poolNotice }}</p>
       <div class="progress-track" role="progressbar" :aria-valuenow="answeredCount" :aria-valuemin="0" :aria-valuemax="activeQuestionCount">
@@ -921,6 +917,10 @@ onBeforeUnmount(() => {
       <div class="progress-caption"><span>已答 {{ answeredCount }} 题</span><span>未答 {{ unansweredCount }} 题</span></div>
 
       <div class="exam-layout">
+        <div class="timer-pills">
+          <div class="timer-pill"><span class="timer-dot"></span><span>整卷</span><strong>{{ formatDuration(elapsedSeconds) }}</strong></div>
+          <div class="timer-pill timer-pill--question"><span>本题</span><strong>{{ formatDuration(questionSeconds(currentQuestion.id)) }}</strong></div>
+        </div>
         <section class="question-card" aria-live="polite">
           <div class="question-meta"><span>{{ currentQuestion.module }}</span><span v-if="currentQuestion.type && currentQuestion.type !== currentQuestion.module">{{ currentQuestion.type }}</span><span>{{ questionLabel(currentQuestion.number) }}</span></div>
           <details v-if="currentQuestion.materialHtml" class="shared-material" open>
@@ -1179,7 +1179,7 @@ onBeforeUnmount(() => {
 .storage-warning { margin: var(--space-4) 0 0; color: var(--ink-warn); font-size: var(--text-xs); }
 .quiz-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
 .quiz-topbar h1 { margin: var(--space-1) 0 0; border: 0; font-size: var(--text-xl); }
-.timer-pills { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+.timer-pills { display: flex; grid-area: 1 / 2; position: sticky; top: calc(var(--vp-nav-height) + 12px); z-index: 1; justify-content: space-between; gap: var(--space-2); }
 .timer-pill { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-sm); color: var(--vp-c-text-2); background: var(--vp-c-bg); font-size: var(--text-xs); }
 .timer-pill strong { color: var(--vp-c-text-1); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .timer-pill--question { border-color: color-mix(in srgb, var(--quiz-accent) 25%, var(--vp-c-divider)); }
@@ -1188,9 +1188,9 @@ onBeforeUnmount(() => {
 .progress-track, .module-track { overflow: hidden; height: 8px; border-radius: 99px; background: var(--vp-c-bg-soft); }
 .progress-track > span, .module-track > span { display: block; height: 100%; border-radius: inherit; background: var(--quiz-accent); transition: width .2s; }
 .progress-caption { display: flex; justify-content: space-between; margin-top: var(--space-2); color: var(--vp-c-text-2); font-size: var(--text-xs); }
-.exam-layout { display: grid; grid-template-columns: minmax(0, 1fr) 238px; align-items: start; gap: var(--space-4); margin-top: var(--space-4); }
+.exam-layout { display: grid; grid-template-columns: minmax(0, 1fr) 304px; grid-template-rows: auto 1fr; align-items: start; gap: var(--space-4); margin-top: var(--space-4); }
 .question-card, .question-nav, .module-results { border: 1px solid var(--vp-c-divider); border-radius: var(--radius-md); background: var(--vp-c-bg); }
-.question-card { min-width: 0; padding: var(--space-4); }
+.question-card { grid-area: 1 / 1 / 3 / 2; min-width: 0; padding: var(--space-6); }
 .question-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
 .question-meta span { padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); color: var(--quiz-accent); background: var(--quiz-accent-soft); font-size: var(--text-xs); font-weight: 650; }
 .shared-material { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-md); background: var(--vp-c-bg-soft); }
@@ -1227,7 +1227,13 @@ onBeforeUnmount(() => {
 .submit-confirm p { margin: var(--space-1) 0 0; color: var(--vp-c-text-2); font-size: var(--text-xs); line-height: 1.5; }
 .submit-confirm > div:last-child { display: flex; flex-shrink: 0; gap: var(--space-2); }
 .submit-confirm .button { min-height: var(--target-size); padding: 0 var(--space-3); font-size: var(--text-xs); }
-.question-nav { position: sticky; top: calc(var(--vp-nav-height) + 18px); padding: var(--space-4); }
+.question-nav { grid-area: 2 / 2; position: sticky; top: calc(var(--vp-nav-height) + 72px); padding: var(--space-4); max-height: calc(100dvh - var(--vp-nav-height) - 88px); overflow: auto; }
+.timer-pills .timer-pill { flex: 1; justify-content: center; color: var(--vp-c-text-1); min-height: var(--target-size); }
+.question-card .question-content { font-size: var(--text-lg); }
+.question-card .answer-option__content { font-size: var(--text-md); }
+@media (max-width: 1000px) {
+  .question-card .question-content { font-size: var(--text-md); }
+}
 .question-nav__heading { display: flex; justify-content: space-between; color: var(--vp-c-text-1); font-size: var(--text-xs); }
 .question-nav__heading span { color: var(--vp-c-text-2); font-variant-numeric: tabular-nums; }
 .number-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--target-size), 1fr)); gap: var(--space-2); margin: var(--space-4) 0; }
@@ -1307,7 +1313,9 @@ onBeforeUnmount(() => {
   .intro-card { grid-template-columns: 1fr; }
   .intro-metrics { max-width: 430px; }
   .exam-layout { grid-template-columns: minmax(0, 1fr); }
-  .question-nav { position: static; }
+  .question-nav, .question-card, .timer-pills { position: static; grid-area: auto; max-height: none; }
+  .timer-pills { justify-content: flex-start; }
+  .timer-pills .timer-pill { flex: 0 1 auto; }
 }
 @media (max-width: 600px) {
   .retest-shell { padding: var(--space-4) var(--space-3) var(--space-8); }
@@ -1342,7 +1350,7 @@ onBeforeUnmount(() => {
   .history-row > :nth-child(3), .history-row > :nth-child(4) { justify-self: end; }
   .answer-option { grid-template-columns: 1px 27px minmax(0, 1fr); gap: var(--space-2); padding: var(--space-3) var(--space-2); }
   .answer-letter { width: 26px; height: 26px; }
-  .answer-option__content { font-size: var(--text-xs); }
+  .question-card .answer-option__content { font-size: var(--text-md); }
   .question-actions .button { min-height: var(--target-size); padding: 0 var(--space-3); }
   .submit-confirm { align-items: flex-start; flex-direction: column; }
   .submit-confirm > div:last-child { width: 100%; }

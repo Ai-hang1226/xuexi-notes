@@ -1,4 +1,5 @@
 <script setup>
+import { practiceSummary } from './practice-summary.mjs'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import {
@@ -84,8 +85,10 @@ const dayGroups = computed(() => {
     const date = record.finishedAt ? shanghaiDayKey(record.finishedAt) : 'unknown'
     groups.set(date, [...(groups.get(date) || []), record])
   }
-  return [...groups.entries()].map(([date, items]) => ({ date, items }))
+  return [...groups.entries()].map(([date, items]) => ({ date, items, summary: practiceSummary(items, questionAnswers) }))
 })
+
+const summary = computed(() => practiceSummary(visibleRecords.value, questionAnswers))
 
 function shanghaiDayKey(value) {
   const parts = new Intl.DateTimeFormat('en', {
@@ -310,6 +313,13 @@ onBeforeUnmount(() => {
       <label class="search-records"><span class="sr-only">搜索做题记录</span><input v-model="search" type="search" placeholder="搜索题目、模块或来源"></label>
     </div>
 
+    <section v-if="!initializing && summary.count" class="practice-summary" aria-label="筛选范围内的客观题记录">
+      <div><span>作答正确率</span><strong>{{ summary.rate }}%</strong><small>答对 {{ summary.correct }} 次，共判分 {{ summary.count }} 次</small></div>
+      <div><span>平均每题用时</span><strong>{{ formatDuration(summary.mean) }}</strong><small>{{ summary.timed }} 次有单题计时</small></div>
+      <div><span>反复出错的题</span><strong>{{ summary.repeated }} 道</strong><small>同一题答错两次及以上</small></div>
+      <p>仅统计当前筛选中已作答并判分的客观题。重复作答按次计，未记录的用时不参与平均。</p>
+    </section>
+
     <p v-if="initializing || (busy && !records.length)" class="empty-records" role="status">正在读取做题记录…</p>
     <section v-else-if="status === 'error' && !visibleRecords.length" class="empty-records">
       <strong>暂时无法确认全部记录</strong>
@@ -322,6 +332,10 @@ onBeforeUnmount(() => {
 
     <section v-for="group in dayGroups" :key="group.date" class="day-group">
       <div class="day-heading"><h2>{{ prettyDay(group.date) }}</h2><span>{{ group.items.length }} 次作答</span></div>
+      <div v-if="group.summary.count" class="daily-results">
+        <span>正确率 {{ group.summary.rate }}%（{{ group.summary.correct }}/{{ group.summary.count }}）</span>
+        <span v-if="group.summary.timed">平均每题 {{ formatDuration(group.summary.mean) }}（{{ group.summary.timed }} 次计时）</span>
+      </div>
       <article v-for="record in group.items" :key="record.id" class="attempt-row">
         <time class="attempt-time">{{ formatTime(record.finishedAt) }}</time>
         <span class="timeline-mark" aria-hidden="true"></span>
@@ -362,7 +376,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.study-records { --record-ink: #24324a; --record-blue: var(--vp-c-brand-1); --record-soft: #f5f6fa; --record-line: var(--vp-c-divider); --record-warn: #ad5a12; width: min(1060px, 100%); margin: 0 auto; padding: var(--space-8) var(--space-4) 64px; color: var(--vp-c-text-1); }
+.study-records { --record-ink: var(--vp-c-text-1); --record-blue: var(--vp-c-brand-1); --record-soft: var(--vp-c-bg-soft); --record-line: var(--vp-c-divider); --record-warn: #ad5a12; width: min(1060px, 100%); margin: 0 auto; padding: var(--space-8) var(--space-4) 64px; color: var(--vp-c-text-1); }
 .records-heading { display: flex; justify-content: space-between; align-items: end; gap: var(--space-6); padding: var(--space-1) 0 var(--space-6); border-bottom: 1px solid var(--record-line); }
 .back-link { color: var(--record-blue); font-size: var(--text-xs); font-weight: 700; text-decoration: none; }
 .records-heading h1 { margin: var(--space-3) 0 var(--space-2); border: 0; padding: 0; color: var(--record-ink); font-size: var(--text-xl); line-height: 1.2; }
@@ -426,7 +440,6 @@ onBeforeUnmount(() => {
 .empty-records p { margin: var(--space-2) 0 0; font-size: var(--text-xs); line-height: 1.6; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .study-records button:focus-visible, .study-records a:focus-visible, .study-records input:focus-visible, .attempt-details summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--record-blue) 55%, transparent); outline-offset: 2px; }
-.dark .study-records { --record-ink: #e3e8f1; --record-soft: #1a1c22; --record-line: var(--vp-c-divider); }
 @media (max-width: 700px) {
   .records-heading { align-items: flex-start; }
   .record-count { min-width: 70px; }
@@ -440,5 +453,17 @@ onBeforeUnmount(() => {
 }
 @media (prefers-reduced-motion: reduce) {
   .study-records *, .study-records *::before, .study-records *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+.practice-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-3); margin-top: var(--space-4); }
+.practice-summary > div { display: grid; gap: var(--space-1); padding: var(--space-4); background: var(--vp-c-bg-soft); border-radius: var(--radius-md); font-size: var(--text-sm); }
+.practice-summary strong { font-size: var(--text-lg); color: var(--vp-c-brand-1); }
+.practice-summary small, .practice-summary p, .daily-results { font-size: var(--text-xs); color: var(--vp-c-text-2); }
+.practice-summary p { grid-column: 1/-1; margin: 0; }
+.daily-results { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+@media (max-width: 620px) {
+  .practice-summary { grid-template-columns: 1fr; gap: var(--space-2); }
+  .practice-summary > div { grid-template-columns: 1fr auto; align-items: center; padding: var(--space-2) var(--space-3); }
+  .practice-summary small { grid-column: 1/-1; }
 }
 </style>

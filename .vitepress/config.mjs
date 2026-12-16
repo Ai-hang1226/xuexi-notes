@@ -433,13 +433,13 @@ export default defineConfig({
   // 改为用户实际点击时再加载对应页面。
   router: { prefetchLinks: false },
 
-  // 所有正式页面使用同一棵左侧目录，即便旧页面设置过 sidebar: false。
+  // 首页和复测工作区使用顶部导航，知识正文保留学习目录。
   // 分享卡按页面生成：静态 head 里的 og:title / og:description / og:url 已移除，
   // 否则内页分享出去仍显示首页文案。
   transformPageData(pageData) {
-    pageData.frontmatter.sidebar = true
     pageData.frontmatter.aside = false
     const route = '/' + pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    pageData.frontmatter.sidebar = !['/', '/retest/', '/retest/essay', '/retest/library/', '/retest/records'].includes(route)
     pageData.frontmatter.studySection = studySection(route)
     pageData.frontmatter.studySubject = subjectByPath.get(route)
     if (route === '/cuotiben/') pageData.frontmatter.reviewGroups = reviewGroups
@@ -527,6 +527,17 @@ export default defineConfig({
     config(md) {
       readableTables(md)
       readingIcons(md)
+      // 仅标注错题正文中已经写明的段落，不改动原题、解答和标题锚点。
+      md.core.ruler.after('inline', 'review-paragraphs', ({ env, tokens }) => {
+        if (!env.relativePath?.startsWith('cuotiben/')) return
+        tokens.forEach((token, index) => {
+          if (token.type !== 'paragraph_open') return
+          const text = tokens[index + 1]?.content || ''
+          if (/^\*\*(本人思路|我的思路|首答思路)/.test(text)) token.attrJoin('class', 'review-thinking')
+          if (/^\*\*(最终正确解析|最终解析|考场解法|考场步骤)/.test(text)) token.attrJoin('class', 'review-method')
+          if (/^\*\*(易错提醒|易错点|易错警示)/.test(text)) token.attrJoin('class', 'review-caution')
+        })
+      })
     },
     math: true,
     lineNumbers: true,

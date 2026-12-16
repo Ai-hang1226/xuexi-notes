@@ -1,0 +1,101 @@
+/* 练习区不占用左侧栏，继续使用 VitePress 的搜索、外观和手机菜单。 */
+.dashboard-page:has(.knowledge-home), .dashboard-page:has(.retest-shell, .essay-retest) {
+  background: var(--vp-c-bg-alt);
+  min-height: 100vh;
+}
+.dashboard-page .VPDoc:not(.has-sidebar) { padding: 0 0 var(--space-8); }
+.dashboard-page .VPDoc:not(.has-sidebar) .container,
+.dashboard-page .VPDoc:not(.has-sidebar) .container > .content {
+  width: 100%;
+  padding: 0;
+  max-width: none;
+  min-width: 0;
+}
+.dashboard-page .VPDoc:not(.has-sidebar) .study-tabs {
+  max-width: 1000px;
+  margin: var(--space-4) auto 0;
+  padding: 0 var(--space-4);
+}
+.dashboard-page .VPDoc:not(.has-sidebar) .vp-doc,
+.study-nav, .VPNavBarTitle .title {
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+.study-nav { display: flex; gap: var(--space-8); }
+.study-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--target-size);
+  font-size: var(--text-md);
+  white-space: nowrap;
+}
+.study-nav a[aria-current], .study-nav a:hover { color: var(--vp-c-brand-1); }
+.study-nav a[aria-current] { font-weight: 600; }
+.VPNavBar .study-nav { height: var(--vp-nav-height); margin-left: 48px; }
+.VPNavBar .study-nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: currentColor;
+}
+.VPNavScreen .study-nav { flex-direction: column; gap: 0; }
+.VPNavScreen .study-nav a { border-bottom: 1px solid var(--vp-c-divider); min-height: 52px; }
+.Layout .VPNavBar:not(.has-sidebar) .wrapper { padding: 0; }
+.Layout .VPNavBar:not(.has-sidebar) .wrapper > .container {
+  width: min(1160px, calc(100% - 80px));
+  max-width: none;
+}
+.Layout .VPNavBar:not(.has-sidebar) .VPNavBarTitle .title { font-size: var(--text-lg); }
+.Layout .VPNavBar:not(.has-sidebar) .logo { width: 36px; height: 36px; }
+.Layout .VPNavBar:not(.has-sidebar) .search { justify-content: flex-end; }
+.Layout .VPNavBar:not(.has-sidebar) .DocSearch-Button { min-width: 200px; background: var(--vp-c-bg-soft); }
+.Layout .VPNavBar:not(.has-sidebar) .DocSearch-Button-Keys { margin-left: auto; }
+@media (max-width: 1140px) {
+  .Layout .VPNavBar:not(.has-sidebar) .wrapper > .container { width: calc(100% - 48px); }
+  .VPNavBar .study-nav { gap: var(--space-6); margin-left: var(--space-8); }
+}
+@media (max-width: 1050px) {
+  .Layout .VPNavBar:not(.has-sidebar) .DocSearch-Button { min-width: var(--target-size); }
+  .Layout .VPNavBar:not(.has-sidebar) :is(.DocSearch-Button-Keys,.DocSearch-Button-Placeholder) { display: none; }
+}
+@media (max-width: 1010px) {
+  .Layout .VPNavBar:not(.has-sidebar) .wrapper > .container { width: calc(100% - 32px); }
+}
+@media (min-width: 881px) {
+  .Layout .VPNavBar:not(.has-sidebar) .VPNavBarAppearance { display: flex; }
+}
+@media (max-width: 880px) {
+  .VPNavBar .study-nav { display: none; }
+  .Layout .VPNavBar:not(.has-sidebar) .VPNavBarTitle .title { font-size: var(--text-md); }
+  .Layout .VPNavBar:not(.has-sidebar) .logo { width: 32px; height: 32px; margin-right: var(--space-2); }
+}
+@media (min-width: 1280px) {
+  .dashboard-page:has(.knowledge-home) { --vp-nav-height: 72px; }
+}
+/* 保留知识正文的目录、原题与图解，区分首答思路和讨论后的步骤。 */
+.vp-doc :is(h2,h3,h4):is(:target,[data-review-target]) {
+  background: var(--vp-c-brand-soft);
+  border-radius: var(--radius-sm);
+  outline: 4px solid var(--vp-c-brand-soft);
+}
+.vp-doc :is(.review-thinking,.review-method,.review-caution) {
+  --cue: var(--vp-c-text-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--cue) 6%, var(--vp-c-bg));
+}
+.vp-doc .review-method { --cue: var(--vp-c-brand-1); }
+.vp-doc .review-caution { --cue: var(--ink-warn); }
+.vp-doc :is(.review-thinking,.review-method,.review-caution) > strong:first-child { color: var(--cue); }
+.Layout .VPNavBarSocialLinks .VPSocialLink { gap: var(--space-1); min-width: var(--target-size); }
+.Layout .VPNavBarSocialLinks .VPSocialLink > span { flex: 0 0 20px; }
+@media (max-width: 1050px) {
+  .Layout .VPNavBar:not(.has-sidebar) .DocSearch-Button { justify-content: center; padding: 0; background: transparent; }
+}
+@media (min-width: 881px) and (max-width: 1279px) {
+  .Layout .VPNavBar:not(.has-sidebar) .VPNavBarHamburger { display: none; }
+  .Layout .VPNavBar:not(.has-sidebar) .VPNavBarSocialLinks { display: flex; }
+}
+@media print { .study-nav { display: none; } }

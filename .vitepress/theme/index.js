@@ -10,6 +10,7 @@ import SectionNav from './components/SectionNav.vue'
 import ChapterNav from './components/ChapterNav.vue'
 import BreakPointCard from './components/BreakPointCard.vue'
 import ReadingLegend from './components/ReadingLegend.vue'
+import StudyNav from './components/StudyNav.vue'
 import UnifiedSidebar from './components/UnifiedSidebar.vue'
 import OriginalFigure from './components/OriginalFigure.vue'
 import './custom.css'
@@ -17,6 +18,7 @@ import './brand.css'
 import './links.css'
 import './unified-navigation.css'
 import './interface.css'
+import './workspace.css'
 
 export default {
   extends: DefaultTheme,
@@ -58,6 +60,8 @@ export default {
       return () => h(DefaultTheme.Layout, null, {
         'layout-top': () => h(SiteEnhancements),
         'doc-before': () => h(BreadcrumbNav),
+        'nav-bar-content-before': () => h(StudyNav),
+        'nav-screen-content-before': () => h(StudyNav),
         'sidebar-nav-before': () => h(UnifiedSidebar),
       })
     }

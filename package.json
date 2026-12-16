@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "个人公务员备考知识库 - 学习 × 记录 × 成长 × 分享",
   "scripts": {
+    "build": "npm run docs:build",
+    "dev": "npm run docs:dev --",
     "data:sync": "node scripts/build-dashboard.mjs",
     "chapter:sync": "node scripts/gen-chapter-index.mjs",
     "search:optimize": "node scripts/optimize-search.mjs",

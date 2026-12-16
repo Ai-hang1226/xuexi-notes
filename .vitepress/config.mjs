@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import { defineConfig } from 'vitepress'
+import { pageMeta, notFoundDescription } from './page-meta.mjs'
 import { readableTables } from './readable-tables.mjs'
 import { completeSidebar } from './navigation.mjs'
 import { studyLinks, subjects, studySection } from './study-nav.mjs'
@@ -12,16 +13,19 @@ const dailyQuizSidebar = JSON.parse(
 // ─────────────────────────────────────────────────────────────
 // 分享卡（OG / Twitter）按页面生成所需的站点级常量
 // ─────────────────────────────────────────────────────────────
-const SITE_ORIGIN = 'https://ai-hang1226.github.io/xuexi-notes'
+const SITE_ROOT = 'https://ai-hang1226.github.io/xuexi-notes/'
 const SITE_NAME = '考公知识库'
-const SITE_DESCRIPTION = '行测知识、申论训练、真题测验与错题复盘的清晰入口'
+const TITLE_TEMPLATE = ':title | ' + SITE_NAME
 
-// 页面相对路径 → 带 base 的绝对 URL，供 og:url 使用（平台抓取不到相对路径）
-const absoluteUrl = (relativePath = '') => {
-  const clean = relativePath
-    .replace(/(?:^|\/)index\.md$/, '/')
-    .replace(/\.md$/, '')
-  return `${SITE_ORIGIN}${clean.startsWith('/') ? clean : `/${clean}`}`
+function pageHead(title, description, url) {
+  return [
+    ['link', { rel: 'canonical', href: url }],
+    ['meta', { property: 'og:url', content: url }],
+    ['meta', { property: 'og:title', content: title }],
+    ['meta', { property: 'og:description', content: description }],
+    ['meta', { name: 'twitter:title', content: title }],
+    ['meta', { name: 'twitter:description', content: description }],
+  ]
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -418,7 +422,8 @@ function catalog(nodes, scope = [], reviews = null) {
 catalog(sidebarTree)
 
 export default defineConfig({
-  title: '考公知识库',
+  title: SITE_NAME,
+  titleTemplate: TITLE_TEMPLATE,
   description: '行测知识、申论训练、真题测验与错题复盘的清晰入口',
   lang: 'zh-CN',
   base: '/xuexi-notes/',
@@ -433,26 +438,36 @@ export default defineConfig({
   transformPageData(pageData) {
     pageData.frontmatter.sidebar = true
     pageData.frontmatter.aside = false
-    const route = '/' + pageData.relativePath.replace(/index\.md$/, '').replace(/\.md$/, '')
+    const route = '/' + pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
     pageData.frontmatter.studySection = studySection(route)
     pageData.frontmatter.studySubject = subjectByPath.get(route)
     if (route === '/cuotiben/') pageData.frontmatter.reviewGroups = reviewGroups
 
-    const title = pageData.title || SITE_NAME
-    const description = pageData.description || SITE_DESCRIPTION
-    const url = absoluteUrl(pageData.relativePath)
+    const { title, description } = pageMeta(pageData)
+    pageData.title = title
+    pageData.description = description
+
+    // 旧题号跳转页沿用原有目标，保留 refresh 和 noindex。
+    const head = pageData.frontmatter.head || []
+    const isCanonical = ([tag, attrs]) => tag === 'link' && attrs.rel === 'canonical'
+    const url = head.find(isCanonical)?.[1].href || new URL(route.slice(1), SITE_ROOT).href
     pageData.frontmatter.head = [
-      ...(pageData.frontmatter.head || []),
-      ['meta', { property: 'og:url', content: url }],
-      ['meta', { property: 'og:title', content: title }],
-      ['meta', { property: 'og:description', content: description }],
-      ['meta', { name: 'twitter:title', content: title }],
-      ['meta', { name: 'twitter:description', content: description }],
+      ...head.filter(item => !isCanonical(item)),
+      ...pageHead(TITLE_TEMPLATE.replace(':title', title), description, url),
     ]
   },
 
-  // 分享卡片必须用绝对 URL，相对路径多数平台抓取不到
-  sitemap: { hostname: 'https://ai-hang1226.github.io/xuexi-notes' },
+  // 内置 404 没有 Markdown 源文件，不经过 transformPageData。
+  transformHead({ page, title }) {
+    if (page !== '404.md') return
+    return [
+      ['meta', { name: 'description', content: notFoundDescription }],
+      ...pageHead(title, notFoundDescription, new URL('404', SITE_ROOT).href),
+    ]
+  },
+
+  // Sitemap 按相对地址解析，站点根地址必须以斜杠结尾。
+  sitemap: { hostname: SITE_ROOT },
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/xuexi-notes/favicon.svg' }],
@@ -514,6 +529,17 @@ export default defineConfig({
 
   vite: {
     server: { host: true, port: 5174 },
+    // 开发环境先返回空白 HTML，浏览器可能在主题写入图标前就请求默认图标。
+    plugins: [{
+      name: 'dev-favicon',
+      apply: 'serve',
+      configureServer(server) {
+        server.middlewares.use('/favicon.ico', (_req, res) => {
+          res.writeHead(302, { Location: '/xuexi-notes/favicon.svg' })
+          res.end()
+        })
+      },
+    }],
     // 正式构建（CI / 部署）清空 dist，避免旧 hash 产物累积；
     // 本地沙箱用 DEBUG=1 跳过清空（safe-delete 守卫会拦截批量删除）。
     build: { emptyOutDir: !process.env.DEBUG }

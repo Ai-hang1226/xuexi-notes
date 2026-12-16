@@ -189,8 +189,8 @@ onMounted(async () => {
         <div class="answer-copy">{{ latestRecord.answer }}</div>
       </section>
       <section class="after-submit-links">
-        <a class="action-button" :href="safeUrl(selectedEssay.answerUrl)">查看此前首答 ↗</a>
-        <a class="secondary-button" :href="safeUrl(selectedEssay.analysisUrl)">打开评分与解析 ↗</a>
+        <a class="action-button" :href="safeUrl(selectedEssay.answerUrl)">查看此前首答</a>
+        <a class="secondary-button" :href="safeUrl(selectedEssay.analysisUrl)">打开评分与解析</a>
       </section>
       <section v-if="historyFor(selectedEssay).length > 1" class="essay-history">
         <div class="list-heading"><div><span class="eyebrow">本机复测档案</span><h2>历次提交</h2></div><span>{{ historyFor(selectedEssay).length }} 次</span></div>
@@ -210,67 +210,67 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.essay-retest { --essay-accent: var(--vp-c-brand-1); --essay-action: var(--vp-c-brand-1); width: min(1080px, 100%); margin: 0 auto; padding: 26px clamp(12px, 2.5vw, 28px) 52px; color: var(--vp-c-text-1); font-family: var(--vp-font-family-base); }
+.essay-retest { --essay-accent: var(--vp-c-brand-1); --essay-action: var(--action-fill); width: min(1080px, 100%); margin: 0 auto; padding: var(--space-6) var(--space-4) 52px; color: var(--vp-c-text-1); font-family: var(--vp-font-family-base); }
 .essay-retest h1, .essay-retest h2, .essay-retest h3, .essay-retest p { margin-top: 0; }
-.eyebrow { color: var(--essay-accent); font-size: 12px; font-weight: 750; letter-spacing: .07em; }
-.essay-hero, .result-head { padding: clamp(24px, 4vw, 40px); border: 1px solid color-mix(in srgb, var(--essay-accent) 20%, var(--vp-c-divider)); border-radius: 21px; background: radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--essay-accent) 12%, transparent), transparent 32%), var(--vp-c-bg-soft); }
-.essay-hero h1, .answer-head h1, .result-head h1 { margin: 9px 0; border: 0; padding: 0; font-size: clamp(27px, 4vw, 40px); line-height: 1.23; letter-spacing: -.025em; }
-.essay-hero > p, .answer-head > p, .result-head > p { max-width: 820px; color: var(--vp-c-text-2); font-size: 14px; line-height: 1.8; }
-.essay-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 620px; margin-top: 22px; }
-.essay-stats > div { display: grid; gap: 5px; min-height: 73px; align-content: center; padding: 10px 14px; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg); }
-.essay-stats strong { color: var(--essay-accent); font-size: 20px; }
-.essay-stats span { color: var(--vp-c-text-2); font-size: 11px; }
-.essay-list-section, .essay-history { margin-top: 25px; }
-.list-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
-.list-heading h2 { margin: 4px 0 0; border: 0; padding: 0; font-size: 22px; }
-.list-heading > a { color: var(--essay-accent); font-size: 13px; font-weight: 700; text-decoration: none; }
-.essay-list { display: grid; gap: 10px; }
-.essay-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 19px; border: 1px solid var(--vp-c-divider); border-radius: 14px; background: var(--vp-c-bg); }
+.eyebrow { color: var(--essay-accent); font-size: var(--text-xs); font-weight: 750; letter-spacing: .07em; }
+.essay-hero, .result-head { padding: var(--space-4); border: 1px solid color-mix(in srgb, var(--essay-accent) 20%, var(--vp-c-divider)); border-radius: var(--radius-md); background: radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--essay-accent) 12%, transparent), transparent 32%), var(--vp-c-bg-soft); }
+.essay-hero h1, .answer-head h1, .result-head h1 { margin: var(--space-2) 0; border: 0; padding: 0; font-size: var(--text-xl); line-height: 1.23; letter-spacing: -.025em; }
+.essay-hero > p, .answer-head > p, .result-head > p { max-width: 820px; color: var(--vp-c-text-2); font-size: var(--text-sm); line-height: 1.8; }
+.essay-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); max-width: 620px; margin-top: var(--space-6); }
+.essay-stats > div { display: grid; gap: var(--space-1); min-height: 73px; align-content: center; padding: var(--space-3) var(--space-4); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-md); background: var(--vp-c-bg); }
+.essay-stats strong { color: var(--essay-accent); font-size: var(--text-lg); }
+.essay-stats span { color: var(--vp-c-text-2); font-size: var(--text-xs); }
+.essay-list-section, .essay-history { margin-top: var(--space-6); }
+.list-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
+.list-heading h2 { margin: var(--space-1) 0 0; border: 0; padding: 0; font-size: var(--text-lg); }
+.list-heading > a { color: var(--essay-accent); font-size: var(--text-xs); font-weight: 700; text-decoration: none; }
+.essay-list { display: grid; gap: var(--space-3); }
+.essay-card { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-4); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-md); background: var(--vp-c-bg); }
 .essay-card__copy { min-width: 0; }
-.essay-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
-.essay-tags span { padding: 3px 8px; border-radius: 99px; color: var(--essay-accent); background: var(--vp-c-brand-soft); font-size: 10px; font-weight: 750; }
-.essay-card h3 { margin: 0 0 5px; font-size: 16px; }
-.essay-card p { display: -webkit-box; overflow: hidden; margin: 0 0 7px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.7; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.essay-card small { color: var(--vp-c-text-2); font-size: 11px; }
-.action-button, .secondary-button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 9px; min-height: 43px; padding: 0 15px; border: 1px solid transparent; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 750; text-decoration: none; cursor: pointer; }
+.essay-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); }
+.essay-tags span { padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); color: var(--essay-accent); background: var(--vp-c-brand-soft); font-size: var(--text-xs); font-weight: 750; }
+.essay-card h3 { margin: 0 0 var(--space-1); font-size: var(--text-md); }
+.essay-card p { display: -webkit-box; overflow: hidden; margin: 0 0 var(--space-2); color: var(--vp-c-text-2); font-size: var(--text-xs); line-height: 1.7; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.essay-card small { color: var(--vp-c-text-2); font-size: var(--text-xs); }
+.action-button, .secondary-button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--target-size); padding: 0 var(--space-4); border: 1px solid var(--ui-clear); border-radius: var(--radius-md); font: inherit; font-size: var(--text-xs); font-weight: 750; text-decoration: none; cursor: pointer; }
 .action-button { color: #fff; background: var(--essay-action); box-shadow: 0 6px 16px color-mix(in srgb, var(--essay-action) 20%, transparent); }
 .action-button:hover { background: #274eae; }
 .secondary-button { border-color: var(--vp-c-divider); color: var(--vp-c-text-1); background: var(--vp-c-bg); }
 .action-button:hover, .secondary-button:hover { transform: translateY(-1px); }
-.essay-note { margin-top: 19px; padding: 15px 17px; border: 1px solid var(--vp-c-divider); border-left: 4px solid var(--essay-accent); border-radius: 12px; background: var(--vp-c-bg-soft); }
-.essay-note strong { font-size: 13px; }
-.essay-note p { margin: 6px 0 0; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.75; }
-.answer-head { margin-bottom: 17px; }
-.text-button { display: block; margin: 0 0 22px; padding: 0; border: 0; color: var(--essay-accent); background: none; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-.prompt-card, .writing-card, .submitted-answer { margin-top: 15px; padding: clamp(17px, 3vw, 25px); border: 1px solid var(--vp-c-divider); border-radius: 15px; background: var(--vp-c-bg); }
-.prompt-heading, .writing-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--vp-c-text-1); font-size: 13px; }
-.prompt-heading span, .writing-heading > span { color: var(--vp-c-text-2); font-size: 11px; }
-.prompt-content { margin-top: 13px; color: var(--vp-c-text-1); font-size: 14px; line-height: 1.85; }
-.prompt-content :deep(img) { display: block; max-width: 100%; height: auto; margin: 12px auto; }
-.writing-heading small { display: block; margin-top: 4px; color: var(--vp-c-text-2); font-size: 11px; }
-.writing-card textarea { display: block; width: 100%; min-height: 340px; margin-top: 13px; padding: 14px; resize: vertical; border: 1px solid var(--vp-c-divider); border-radius: 11px; color: var(--vp-c-text-1); background: var(--vp-c-bg); font: inherit; font-size: 15px; line-height: 1.9; }
+.essay-note { margin-top: var(--space-4); padding: var(--space-4) var(--space-4); border: 1px solid var(--vp-c-divider); border-left: 1px solid var(--essay-accent); border-radius: var(--radius-md); background: var(--vp-c-bg-soft); }
+.essay-note strong { font-size: var(--text-xs); }
+.essay-note p { margin: var(--space-2) 0 0; color: var(--vp-c-text-2); font-size: var(--text-xs); line-height: 1.75; }
+.answer-head { margin-bottom: var(--space-4); }
+.text-button { display: block; margin: 0 0 var(--space-6); padding: 0; border: 0; color: var(--essay-accent); background: none; font: inherit; font-size: var(--text-xs); font-weight: 700; cursor: pointer; }
+.prompt-card, .writing-card, .submitted-answer { margin-top: var(--space-4); padding: var(--space-4); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-md); background: var(--vp-c-bg); }
+.prompt-heading, .writing-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); color: var(--vp-c-text-1); font-size: var(--text-xs); }
+.prompt-heading span, .writing-heading > span { color: var(--vp-c-text-2); font-size: var(--text-xs); }
+.prompt-content { margin-top: var(--space-3); color: var(--vp-c-text-1); font-size: var(--text-sm); line-height: 1.85; }
+.prompt-content :deep(img) { display: block; max-width: 100%; height: auto; margin: var(--space-3) auto; }
+.writing-heading small { display: block; margin-top: var(--space-1); color: var(--vp-c-text-2); font-size: var(--text-xs); }
+.writing-card textarea { display: block; width: 100%; min-height: 340px; margin-top: var(--space-3); padding: var(--space-4); resize: vertical; border: 1px solid var(--vp-c-divider); border-radius: var(--radius-md); color: var(--vp-c-text-1); background: var(--vp-c-bg); font: inherit; font-size: var(--text-md); line-height: 1.9; }
 .writing-card textarea:focus-visible { outline: 3px solid color-mix(in srgb, var(--essay-accent) 30%, transparent); border-color: var(--essay-accent); }
-.writing-actions, .after-submit-links, .result-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 15px; }
-.writing-actions > small { color: var(--vp-c-text-2); font-size: 11px; line-height: 1.6; }
-.validation-message, .storage-warning { color: #b45309; font-size: 12px; }
-.no-auto-score { padding: 10px 12px; border-radius: 9px; background: var(--vp-c-brand-soft); }
-.answer-copy { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 12px; color: var(--vp-c-text-1); font-size: 14px; line-height: 1.9; }
-.essay-attempt { margin-top: 8px; padding: 12px 14px; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg); }
-.essay-attempt summary { color: var(--vp-c-text-1); font-size: 12px; font-weight: 700; cursor: pointer; }
-.essay-attempt .answer-copy { padding-top: 10px; border-top: 1px solid var(--vp-c-divider); }
-.storage-warning { margin: 15px 0 0; }
-:global(.dark) .essay-retest { --essay-accent: var(--vp-c-brand-1); --essay-action: #315DCB; }
-:global(.dark) .action-button:hover { background: #274eae; }
-:global(.dark) .essay-hero, :global(.dark) .result-head { border-color: color-mix(in srgb, var(--essay-accent) 35%, var(--vp-c-divider)); }
+.writing-actions, .after-submit-links, .result-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-4); }
+.writing-actions > small { color: var(--vp-c-text-2); font-size: var(--text-xs); line-height: 1.6; }
+.validation-message, .storage-warning { color: var(--ink-warn); font-size: var(--text-xs); }
+.no-auto-score { padding: var(--space-3) var(--space-3); border-radius: var(--radius-sm); background: var(--vp-c-brand-soft); }
+.answer-copy { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: var(--space-3); color: var(--vp-c-text-1); font-size: var(--text-sm); line-height: 1.9; }
+.essay-attempt { margin-top: var(--space-2); padding: var(--space-3) var(--space-4); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-md); background: var(--vp-c-bg); }
+.essay-attempt summary { color: var(--vp-c-text-1); font-size: var(--text-xs); font-weight: 700; cursor: pointer; }
+.essay-attempt .answer-copy { padding-top: var(--space-3); border-top: 1px solid var(--vp-c-divider); }
+.storage-warning { margin: var(--space-4) 0 0; }
+.dark .essay-retest { --essay-accent: var(--vp-c-brand-1); --essay-action: var(--action-fill); }
+.dark .action-button:hover { background: #274eae; }
+.dark .essay-hero, .dark .result-head { border-color: color-mix(in srgb, var(--essay-accent) 35%, var(--vp-c-divider)); }
 @media (max-width: 620px) {
-  .essay-retest { padding: 16px 12px 34px; }
-  .essay-card { align-items: flex-start; flex-direction: column; padding: 14px; }
+  .essay-retest { padding: var(--space-4) var(--space-3) var(--space-8); }
+  .essay-card { align-items: flex-start; flex-direction: column; padding: var(--space-4); }
   .essay-card .action-button { width: 100%; }
-  .essay-stats { gap: 7px; }
-  .essay-stats > div { padding: 8px; }
-  .essay-stats span { font-size: 10px; }
+  .essay-stats { gap: var(--space-2); }
+  .essay-stats > div { padding: var(--space-2); }
+  .essay-stats span { font-size: var(--text-xs); }
   .list-heading { align-items: flex-start; }
-  .writing-card textarea { min-height: 280px; font-size: 14px; }
+  .writing-card textarea { min-height: 280px; font-size: var(--text-sm); }
   .writing-actions { align-items: flex-start; flex-direction: column; }
   .after-submit-links, .result-actions { align-items: stretch; flex-direction: column; }
   .after-submit-links > a, .result-actions > button { width: 100%; }

@@ -177,23 +177,24 @@ async function importRecords(event) {
 </template>
 
 <style scoped>
-.record-backup { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; padding: 13px 15px; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg-soft); }
+.record-backup { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-4); padding: var(--space-3) var(--space-4); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-md); background: var(--vp-c-bg-soft); }
 .record-backup__copy { min-width: 0; }
-.record-backup__copy strong { font-size: 13px; }
-.record-backup__copy p { margin: 3px 0 0; color: var(--vp-c-text-2); font-size: 11px; line-height: 1.55; }
-.record-backup__actions { display: flex; flex: 0 0 auto; gap: 8px; }
-.record-backup__actions a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 11px; border: 1px solid var(--vp-c-brand-1); border-radius: 9px; color: var(--vp-c-brand-1); background: var(--vp-c-bg); font-size: 11px; font-weight: 750; text-decoration: none; }
-.record-backup__actions button { min-height: 38px; padding: 0 11px; border: 1px solid var(--vp-c-divider); border-radius: 9px; color: var(--vp-c-text-1); background: var(--vp-c-bg); font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.record-backup__copy strong { font-size: var(--text-xs); }
+.record-backup__copy p { margin: var(--space-1) 0 0; color: var(--vp-c-text-2); font-size: var(--text-xs); line-height: 1.55; }
+.record-backup__actions { display: flex; flex: 0 0 auto; gap: var(--space-2); }
+.record-backup__actions a { display: inline-flex; align-items: center; min-height: var(--target-size); padding: 0 var(--space-3); border: 1px solid var(--vp-c-brand-1); border-radius: var(--radius-sm); color: var(--vp-c-brand-1); background: var(--vp-c-bg); font-size: var(--text-xs); font-weight: 750; text-decoration: none; }
+.record-backup__actions button { min-height: var(--target-size); padding: 0 var(--space-3); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-sm); color: var(--vp-c-text-1); background: var(--vp-c-bg); font: inherit; font-size: var(--text-xs); font-weight: 700; cursor: pointer; }
 .record-backup__actions button:hover:not(:disabled) { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); }
 .record-backup__actions a:focus-visible { outline: 3px solid var(--vp-c-brand-1); outline-offset: 2px; }
 .record-backup__actions button:focus-visible { outline: 3px solid var(--vp-c-brand-1); outline-offset: 2px; }
 .record-backup__actions button:disabled { opacity: .55; cursor: wait; }
 .record-backup__actions input { display: none; }
-.record-backup__message { flex-basis: 100%; margin: 0; color: var(--vp-c-text-2); font-size: 11px; line-height: 1.5; }
+.record-backup__message { flex-basis: 100%; margin: 0; color: var(--vp-c-text-2); font-size: var(--text-xs); line-height: 1.5; }
 .record-backup { flex-wrap: wrap; }
 @media (max-width: 600px) {
   .record-backup { align-items: flex-start; flex-direction: column; }
-  .record-backup__actions { width: 100%; }
-  .record-backup__actions button { flex: 1; min-height: 42px; }
+  .record-backup__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); width: 100%; }
+  .record-backup__actions a { justify-content: center; }
+  .record-backup__actions button { flex: 1; min-height: var(--target-size); }
 }
 </style>

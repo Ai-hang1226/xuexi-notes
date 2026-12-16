@@ -83,56 +83,56 @@ const hints = {
   --tint: var(--tone-xingce-soft);
   max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 24px;
+  padding: var(--space-8) var(--space-6);
   color: var(--vp-c-text-1);
-  font-size: 16px;
+  font-size: var(--text-md);
   line-height: 1.65;
 }
 .essay { --accent: var(--tone-shenlun); --tint: var(--tone-shenlun-soft); }
 .knowledge-home :is(h1, h2, h3, p) { margin: 0; padding: 0; border: 0; letter-spacing: 0; }
-.home-intro .home-position { color: var(--accent); font-size: 14px; font-weight: 600; }
-.home-intro h1 { margin: 8px 0 12px; font-size: 28px; line-height: 1.35; }
-.home-intro p:last-child { max-width: 58em; color: var(--vp-c-text-2); font-size: 16px; line-height: 1.8; }
+.home-intro .home-position { color: var(--accent); font-size: var(--text-sm); font-weight: 600; }
+.home-intro h1 { margin: var(--space-2) 0 var(--space-3); font-size: var(--text-xl); line-height: 1.35; }
+.home-intro p:last-child { max-width: 58em; color: var(--vp-c-text-2); font-size: var(--text-md); line-height: 1.8; }
 .knowledge-home a { text-decoration: none; font-weight: 400; color: inherit; }
 .knowledge-home svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.home-practices, .library-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-.home-practices { margin-top: 24px; }
+.home-practices, .library-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-6); }
+.home-practices { margin-top: var(--space-6); }
 .practice-card {
   display: flex;
   flex-direction: column;
   position: relative;
-  gap: 8px;
-  padding: 24px;
+  gap: var(--space-2);
+  padding: var(--space-6);
   border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--tint) 52%, var(--vp-c-bg));
 }
-.practice-card strong, .home-library h2 { font-size: 20px; line-height: 1.4; }
-.practice-card span { font-size: 14px; color: var(--vp-c-text-2); max-width: calc(100% - 80px); }
+.practice-card strong, .home-library h2 { font-size: var(--text-lg); line-height: 1.4; }
+.practice-card span { font-size: var(--text-sm); color: var(--vp-c-text-2); max-width: calc(100% - 80px); }
 .practice-figure { position: absolute; top: 16px; right: 16px; width: 80px; color: var(--accent); }
-.practice-card b { margin-top: auto; padding-top: 8px; font-size: 16px; color: var(--accent); }
+.practice-card b { margin-top: auto; padding-top: var(--space-2); font-size: var(--text-md); color: var(--accent); }
 .practice-card:hover { border-color: var(--accent); background: var(--tint); }
-.home-tools { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 8px 0 24px; }
-.home-tools a { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--vp-c-text-2); }
+.home-tools { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin: var(--space-2) 0 var(--space-6); }
+.home-tools a { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; font-size: var(--text-sm); font-weight: 600; color: var(--vp-c-text-2); }
 .home-tools svg { width: 20px; height: 20px; color: var(--accent); }
 .home-tools a:hover { color: var(--accent); text-decoration: underline; }
-.home-library h3 { margin: 16px 0 4px; color: var(--accent); font-size: 16px; }
-.knowledge-link { display: grid; grid-template-columns: 4.5em minmax(0,1fr); align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--vp-c-divider); min-height: 44px; }
-.knowledge-link span { color: var(--vp-c-text-2); font-size: 14px; }
+.home-library h3 { margin: var(--space-4) 0 var(--space-1); color: var(--accent); font-size: var(--text-md); }
+.knowledge-link { display: grid; grid-template-columns: 4.5em minmax(0,1fr); align-items: baseline; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--vp-c-divider); min-height: 44px; }
+.knowledge-link span { color: var(--vp-c-text-2); font-size: var(--text-sm); }
 .knowledge-link:hover strong { color: var(--accent); text-decoration: underline; }
 .knowledge-home a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (max-width: 820px), (min-width: 960px) and (max-width: 1080px) {
-  .knowledge-home { padding: 24px 0; }
-  .home-practices, .library-grid { grid-template-columns: 1fr; gap: 12px; }
-  .practice-card { padding: 16px; }
+  .knowledge-home { padding: var(--space-6) 0; }
+  .home-practices, .library-grid { grid-template-columns: 1fr; gap: var(--space-3); }
+  .practice-card { padding: var(--space-4); }
   .practice-figure { width: 56px; right: 12px; top: 12px; }
   .practice-card span { max-width: calc(100% - 56px); }
-  .home-tools { margin-bottom: 16px; }
+  .home-tools { margin-bottom: var(--space-4); }
 }
 @media (max-width: 480px) {
-  .home-intro h1 { font-size: 20px; }
+  .home-intro h1 { font-size: var(--text-lg); }
   .practice-card span { max-width: none; }
   .practice-figure { width: 40px; top: 8px; }
-  .knowledge-link { grid-template-columns: 1fr; gap: 4px; }
+  .knowledge-link { grid-template-columns: 1fr; gap: var(--space-1); }
 }
 </style>

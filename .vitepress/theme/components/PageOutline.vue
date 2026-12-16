@@ -53,13 +53,13 @@ function jump(id) {
 </template>
 
 <style scoped>
-.page-jump { position:relative; z-index:12; margin:0 0 14px; width:fit-content; }
-summary { cursor:pointer; padding:7px 13px; font-size:15px; line-height:24px; color:var(--vp-c-text-2); border-radius:8px; background:var(--vp-c-bg-soft); }
-nav { position:absolute; left:0; top:calc(100% + 5px); max-height:50vh; width:min(450px, 86vw); overflow:auto; overscroll-behavior:contain; background:var(--vp-c-bg); padding:8px; box-shadow:var(--vp-shadow-3); border:1px solid var(--vp-c-divider); border-radius:10px; }
-nav a { display:block; padding:9px 12px; line-height:1.5; font-size:16px; overflow-wrap:anywhere; border-radius:6px; }
+.page-jump { position:relative; z-index:12; margin:0 0 var(--space-4); width:fit-content; }
+summary { cursor:pointer; padding:var(--space-2) var(--space-3); font-size:var(--text-md); line-height:24px; color:var(--vp-c-text-2); border-radius:var(--radius-sm); background:var(--vp-c-bg-soft); }
+nav { position:absolute; left:0; top:calc(100% + 5px); max-height:50vh; width:min(450px, 86vw); overflow:auto; overscroll-behavior:contain; background:var(--vp-c-bg); padding:var(--space-2); box-shadow:var(--vp-shadow-3); border:1px solid var(--vp-c-divider); border-radius:var(--radius-md); }
+nav a { display:block; padding:var(--space-2) var(--space-3); line-height:1.5; font-size:var(--text-md); overflow-wrap:anywhere; border-radius:var(--radius-sm); }
 nav a:hover, nav a:focus-visible { background:var(--vp-c-brand-soft); color:var(--vp-c-brand-1); }
 .level-1 { font-weight:700 }
-.level-2 { margin-left:8px }
-.level-3 { margin-left:21px; color:var(--vp-c-text-2); }
+.level-2 { margin-left:var(--space-2) }
+.level-3 { margin-left:var(--space-6); color:var(--vp-c-text-2); }
 @media print{.page-jump{display:none}}
 </style>

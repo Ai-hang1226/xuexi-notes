@@ -24,6 +24,14 @@ table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:le
 @media print{:root{font-size:16px}html{scroll-behavior:auto}body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar{display:none}.sheet,.single .sheet{display:flex;width:210mm;height:297mm;margin:0;padding:2.72rem;box-shadow:none;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.sheet::before{width:7px}.shenlun{font-size:14.55px}.shenlun table{font-size:13.1px}.map-table tr{height:112px}.step{min-height:98px}.step.final{min-height:80px}.time-band{min-height:65px}a{color:inherit;text-decoration:none}.foot{font-size:.75rem}}
 @page{size:A4;margin:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media screen {
+  :root { --target-size: 44px; --radius-sm: 8px; --space-2: 8px; --space-3: 12px; --text-sm: 14px; --line-control: #8d9cad; }
+  .toolbar :is(button, a, select) { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; min-width: var(--target-size); min-height: var(--target-size); padding: var(--space-2) var(--space-3); border: 1px solid var(--line-control); border-radius: var(--radius-sm); font-size: var(--text-sm); }
+  .source-list a { display: inline-block; vertical-align: middle; min-height: var(--target-size); max-width: 100%; padding-block: var(--space-2); overflow-wrap: anywhere; }
+  .sheet { height: auto; }
+  .source-list a[href^="https://"]:not([href^="https://ai-hang1226.github.io/"])::after { content: " ↗"; }
+}
 </style></head><body>
 <nav class="toolbar" aria-label="报告导航"><strong>7页图解报告</strong><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p4">4</a><a href="#p5">5</a><a href="#p6">6</a><a href="#p7">7</a><a href="assets/一页执行总图.png">一页总图</a><a href="output/pdf/AI辅助备考图解报告.pdf" download>下载PDF</a><button type="button" id="print">打印</button></nav>
 <main><section class="sheet " id="p1" aria-labelledby="title1">

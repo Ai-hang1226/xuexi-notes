@@ -19,12 +19,12 @@ const { frontmatter } = useData()
 </div>
 
 <style>
-.retest-entry { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:20px 0; padding:16px 18px; border:1px solid #d8daf7; border-radius:13px; background:linear-gradient(120deg,var(--vp-c-bg-soft),var(--vp-c-bg)); }
-.retest-entry div { display:grid; gap:4px; }
-.retest-entry strong { font-size:15px; }
-.retest-entry span { color:var(--vp-c-text-2); font-size:13px; line-height:1.5; }
+.retest-entry { display:flex; align-items:center; justify-content:space-between; gap:var(--space-4); margin:var(--space-6) 0; padding:var(--space-4) var(--space-4); border:1px solid var(--vp-c-divider); border-radius:var(--radius-md); background:linear-gradient(120deg,var(--vp-c-bg-soft),var(--vp-c-bg)); }
+.retest-entry div { display:grid; gap:var(--space-1); }
+.retest-entry strong { font-size:var(--text-md); }
+.retest-entry span { color:var(--vp-c-text-2); font-size:var(--text-xs); line-height:1.5; }
 .vp-doc .retest-entry a,
-.vp-doc .retest-entry a:visited { flex:0 0 auto; padding:10px 14px; border-radius:9px; color:#fff; background:#4f46e5; font-size:14px; font-weight:700; text-decoration:none; }
+.vp-doc .retest-entry a:visited { flex:0 0 auto; padding:var(--space-3) var(--space-4); border-radius:var(--radius-sm); color:#fff; background:var(--action-fill); font-size:var(--text-sm); font-weight:700; text-decoration:none; }
 .vp-doc .retest-entry a:hover { color:#fff; background:#4338ca; }
 @media(max-width:560px) { .retest-entry { align-items:flex-start; flex-direction:column; } }
 </style>

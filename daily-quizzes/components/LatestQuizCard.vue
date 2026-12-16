@@ -21,7 +21,7 @@ const base = (path) => withBase(path)
       </template>
     </div>
     <div class="latest-card__actions">
-      <a v-if="latest?.testUrl" class="latest-card__primary" :href="base(latest.testUrl)">回看最近试卷 <span>↗</span></a>
+      <a v-if="latest?.testUrl" class="latest-card__primary" :href="base(latest.testUrl)">回看最近试卷</a>
       <a class="latest-card__secondary" :href="base('/daily-quizzes/')">查看全部测验记录</a>
     </div>
   </section>
@@ -32,26 +32,26 @@ const base = (path) => withBase(path)
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  margin: 20px 0 24px;
-  padding: 20px 22px;
-  border: 1px solid #d9dcf7;
-  border-radius: 14px;
+  gap: var(--space-6);
+  margin: var(--space-6) 0 var(--space-6);
+  padding: var(--space-6) var(--space-6);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--radius-md);
   background: linear-gradient(115deg, var(--vp-c-bg-soft), var(--vp-c-bg));
 }
-.latest-card__eyebrow { color: var(--vp-c-text-2); font-size: 13px; }
-.latest-card__date { display: block; margin: 4px 0 2px; font-size: 22px; line-height: 1.35; font-variant-numeric: tabular-nums; }
-.latest-card p { margin: 0; font-size: 14px; }
-.latest-card__note { display: block; margin-top: 5px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.5; }
-.latest-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-.latest-card__actions a { text-decoration: none; font-size: 14px; font-weight: 700; }
-.latest-card__primary { padding: 10px 14px; border-radius: 9px; color: #fff !important; background: #4f46e5; }
+.latest-card__eyebrow { color: var(--vp-c-text-2); font-size: var(--text-xs); }
+.latest-card__date { display: block; margin: var(--space-1) 0 var(--space-1); font-size: var(--text-lg); line-height: 1.35; font-variant-numeric: tabular-nums; }
+.latest-card p { margin: 0; font-size: var(--text-sm); }
+.latest-card__note { display: block; margin-top: var(--space-1); color: var(--vp-c-text-2); font-size: var(--text-xs); line-height: 1.5; }
+.latest-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.latest-card__actions a { text-decoration: none; font-size: var(--text-sm); font-weight: 700; }
+.latest-card__primary { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); color: #fff !important; background: var(--action-fill); }
 .latest-card__primary:hover { background: #4338ca; }
-.latest-card__secondary { color: #4f46e5; }
-:global(.dark .latest-card){ border-color: #454b78; }
+.latest-card__secondary { color: var(--vp-c-brand-1); }
+:global(.dark .latest-card){ border-color: var(--vp-c-divider); }
 :global(.dark .latest-card__secondary){ color: #b8b5ff; }
 @media (max-width: 640px) {
-  .latest-card { align-items: stretch; flex-direction: column; gap: 14px; margin: 16px 0 20px; padding: 17px; }
+  .latest-card { align-items: stretch; flex-direction: column; gap: var(--space-4); margin: var(--space-4) 0 var(--space-6); padding: var(--space-4); }
   .latest-card__actions { align-items: flex-start; }
 }
 </style>

@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import { defineConfig } from 'vitepress'
 import { pageMeta, notFoundDescription } from './page-meta.mjs'
+import { readingIcons, readingText } from './reading-icons.mjs'
 import { readableTables } from './readable-tables.mjs'
 import { completeSidebar } from './navigation.mjs'
 import { studyLinks, subjects, studySection } from './study-nav.mjs'
@@ -407,7 +408,7 @@ function catalog(nodes, scope = [], reviews = null) {
         url === path || scope.some(name => name.includes(label)))
       if (subject) subjectByPath.set(path, subject[0])
       if (area === '错题本' && reviews && path !== '/cuotiben/') {
-        reviews.push({ text: node.text, link: path })
+        reviews.push({ text: readingText(node.text).trim(), link: path })
       }
     }
     if (node.items) {
@@ -521,7 +522,12 @@ export default defineConfig({
   },
 
   markdown: {
-    config: readableTables,
+    // 选项里的 :D 是原答案，不能当作表情快捷键。
+    emoji: { shortcuts: {} },
+    config(md) {
+      readableTables(md)
+      readingIcons(md)
+    },
     math: true,
     lineNumbers: true,
     theme: { light: 'github-light', dark: 'github-dark' }

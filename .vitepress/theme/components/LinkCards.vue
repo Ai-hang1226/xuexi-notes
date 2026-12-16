@@ -2,7 +2,7 @@
 import { withBase } from 'vitepress'
 
 // 把「一片蓝色下划线的链接列表」换成可扫读的入口卡片。
-// 用法：<LinkCards :items="[{ icon:'📝', title:'…', desc:'…', link:'/…' }]" />
+// 用法：<LinkCards :items="[{ title:'…', desc:'…', link:'/…' }]" />
 const props = defineProps({
   items: { type: Array, default: () => [] },
   title: { type: String, default: '' },
@@ -18,7 +18,6 @@ const base = (p) => withBase(p)
     <div v-if="title" class="lc__title">{{ title }}</div>
     <div class="lc__grid" :style="{ '--lc-cols': columns }">
       <a v-for="(it, i) in items" :key="it.link + i" class="lc-card" :href="base(it.link)">
-        <span class="lc-card__icon">{{ it.icon || '↗' }}</span>
         <span class="lc-card__body">
           <b>{{ it.title }}</b>
           <small v-if="it.desc">{{ it.desc }}</small>
@@ -31,17 +30,17 @@ const base = (p) => withBase(p)
 </template>
 
 <style scoped>
-.lc { margin: 22px 0 8px; font-size: 15px; }
-.lc__title { margin-bottom: 14px; color: var(--vp-c-text-2); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
-.lc__grid { display: grid; grid-template-columns: repeat(var(--lc-cols, 2), minmax(0, 1fr)); gap: 12px; }
+.lc { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-md); }
+.lc__title { margin-bottom: var(--space-4); color: var(--vp-c-text-2); font-size: var(--text-xs); font-weight: 700; letter-spacing: .08em; }
+.lc__grid { display: grid; grid-template-columns: repeat(var(--lc-cols, 2), minmax(0, 1fr)); gap: var(--space-3); }
 .lc-card {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: var(--space-3);
   min-width: 0;
-  padding: 14px 16px;
+  padding: var(--space-4) var(--space-4);
   border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
   text-decoration: none;
@@ -54,32 +53,21 @@ const base = (p) => withBase(p)
   box-shadow: 0 8px 20px rgba(79, 70, 229, .1);
 }
 .lc-card:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
-.lc-card__icon {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: rgba(79, 70, 229, .1);
-  font-size: 19px;
-  line-height: 1;
-}
-.lc-card__body { display: grid; gap: 4px; min-width: 0; }
-.lc-card__body b { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--vp-c-text-1); }
-.lc-card__body small { font-size: 12px; line-height: 1.5; color: var(--vp-c-text-2); }
-.lc-card__arrow { flex: 0 0 auto; margin-left: auto; color: var(--vp-c-brand-1); font-size: 18px; }
+.lc-card__body { display: grid; gap: var(--space-1); min-width: 0; }
+.lc-card__body b { font-size: var(--text-md); font-weight: 700; line-height: 1.45; color: var(--vp-c-text-1); }
+.lc-card__body small { font-size: var(--text-xs); line-height: 1.5; color: var(--vp-c-text-2); }
+.lc-card__arrow { flex: 0 0 auto; margin-left: auto; color: var(--vp-c-brand-1); font-size: var(--text-md); }
 .lc-back {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 18px;
-  padding: 9px 16px;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--vp-c-divider);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   color: var(--vp-c-text-2);
   background: var(--vp-c-bg-soft);
-  font-size: 13px;
+  font-size: var(--text-xs);
   font-weight: 600;
   text-decoration: none;
   transition: color .18s, border-color .18s, background .18s;
@@ -87,10 +75,9 @@ const base = (p) => withBase(p)
 .lc-back:hover { color: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
 .lc-back:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 
-:global(.dark .lc-card__icon){ background: rgba(165, 180, 252, .14); }
 
 @media (max-width: 720px) {
   .lc__grid { grid-template-columns: 1fr; }
-  .lc-card { padding: 12px 13px; }
+  .lc-card { padding: var(--space-3) var(--space-3); }
 }
 </style>

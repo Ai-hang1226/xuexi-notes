@@ -47,7 +47,10 @@ const enhanceChecklists = async () => {
       saved[itemIndex] = checkbox.checked
       try { localStorage.setItem(storageKey, JSON.stringify(saved)) } catch {}
     })
-    li.insertBefore(checkbox, first)
+    const target = document.createElement('label')
+    target.className = 'study-task-target'
+    target.append(checkbox)
+    li.insertBefore(target, first)
   }
 }
 

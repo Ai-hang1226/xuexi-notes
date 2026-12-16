@@ -82,7 +82,7 @@ const pick = (n) => {
         </template>
         <template v-else><span>填入两个数字后立即出结果</span></template>
       </div>
-      <p class="qc-tip">💡 先认量的含义再代数：增长率看「比谁多」，比重看「占谁的比」，贡献率用「增量比增量」。</p>
+      <p class="qc-tip">先认量的含义再代数：增长率看「比谁多」，比重看「占谁的比」，贡献率用「增量比增量」。</p>
     </div>
 
     <div class="qc-card">
@@ -94,7 +94,7 @@ const pick = (n) => {
       </div>
       <p class="qc-tip">考场不必算到小数位：看到 1/7 直接换 14.3%，先定方向再精算。</p>
       <div class="qc-links">
-        <a :href="base('/xingce/资料分析读数与百化分速查')">📊 读数与百化分 1—20</a>
+        <a :href="base('/xingce/资料分析读数与百化分速查')">读数与百化分 1—20</a>
         <a :href="base('/xingce/ziliao-fenxi')">资料分析方法库 →</a>
       </div>
     </div>
@@ -102,36 +102,36 @@ const pick = (n) => {
 </template>
 
 <style scoped>
-.qc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 18px; font-family: var(--vp-font-family-base); color: var(--vp-c-text-1); }
-.qc-card { padding: 22px; border: 1px solid var(--vp-c-divider); border-radius: 16px; background: var(--vp-c-bg-soft); }
-.qc-card__title { margin: 0 0 16px; font-size: 17px; }
-.qc-card__title small { margin-left: 8px; color: var(--vp-c-text-2); font-size: 12px; font-weight: 400; }
-.qc-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.qc-modes button { padding: 8px 14px; border: 1px solid var(--vp-c-divider); border-radius: 999px; background: var(--vp-c-bg); color: var(--vp-c-text-2); font: inherit; font-size: 14px; cursor: pointer; }
-.qc-modes button:hover { border-color: #a5a0ea; color: #4f46e5; }
-.qc-modes button.active { border-color: #4f46e5; background: #4f46e5; color: #fff; font-weight: 700; }
-.qc-inputs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: end; }
-.qc-inputs label { display: grid; gap: 7px; font-size: 14px; font-weight: 700; }
+.qc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-4); font-family: var(--vp-font-family-base); color: var(--vp-c-text-1); }
+.qc-card { padding: var(--space-6); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-md); background: var(--vp-c-bg-soft); }
+.qc-card__title { margin: 0 0 var(--space-4); font-size: var(--text-md); }
+.qc-card__title small { margin-left: var(--space-2); color: var(--vp-c-text-2); font-size: var(--text-xs); font-weight: 400; }
+.qc-modes { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); }
+.qc-modes button { padding: var(--space-2) var(--space-4); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-sm); background: var(--vp-c-bg); color: var(--vp-c-text-2); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.qc-modes button:hover { border-color: var(--vp-c-divider); color: var(--vp-c-brand-1); }
+.qc-modes button.active { border-color: var(--vp-c-divider); background: var(--action-fill); color: #fff; font-weight: 700; }
+.qc-inputs { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-3); align-items: end; }
+.qc-inputs label { display: grid; gap: var(--space-2); font-size: var(--text-sm); font-weight: 700; }
 .qc-inputs label small { color: var(--vp-c-text-2); font-weight: 400; }
-.qc-inputs input { width: 100%; padding: 11px 12px; border: 1px solid var(--vp-c-divider); border-radius: 8px; background: var(--vp-c-bg); color: var(--vp-c-text-1); font: inherit; font-size: 17px; }
-.qc-inputs input:focus { outline: 3px solid var(--vp-c-brand-soft); border-color: #4f46e5; }
-.qc-op { padding-bottom: 10px; color: var(--vp-c-text-2); font-size: 20px; }
-.qc-result { display: grid; gap: 6px; margin-top: 20px; padding: 18px; border: 1px solid #d8d5f8; border-left: 4px solid #4f46e5; border-radius: 12px; background: rgba(79, 70, 229, .06); }
-.qc-result span { color: var(--vp-c-text-2); font-size: 12px; }
-.qc-result b { color: #3730a3; font-size: 32px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.qc-result code { color: var(--vp-c-text-2); font-size: 12px; }
+.qc-inputs input { width: 100%; padding: var(--space-3) var(--space-3); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-sm); background: var(--vp-c-bg); color: var(--vp-c-text-1); font: inherit; font-size: var(--text-md); }
+.qc-inputs input:focus { outline: 3px solid var(--vp-c-brand-soft); border-color: var(--vp-c-divider); }
+.qc-op { padding-bottom: var(--space-3); color: var(--vp-c-text-2); font-size: var(--text-lg); }
+.qc-result { display: grid; gap: var(--space-2); margin-top: var(--space-6); padding: var(--space-4); border: 1px solid var(--vp-c-divider); border-left: 1px solid var(--vp-c-divider); border-radius: var(--radius-md); background: rgba(79, 70, 229, .06); }
+.qc-result span { color: var(--vp-c-text-2); font-size: var(--text-xs); }
+.qc-result b { color: var(--vp-c-brand-1); font-size: var(--text-xl); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.qc-result code { color: var(--vp-c-text-2); font-size: var(--text-xs); }
 .qc-result.empty { border-color: var(--vp-c-divider); background: var(--vp-c-bg); }
-.qc-result.empty span { padding: 8px 0; }
-.qc-tip { margin: 16px 0 0; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.7; }
-.qc-fractions { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
-.qc-fractions button { display: grid; gap: 2px; padding: 8px 2px; border: 1px solid var(--vp-c-divider); border-radius: 8px; background: var(--vp-c-bg); color: var(--vp-c-text-1); cursor: pointer; font-family: var(--vp-font-family-base); }
-.qc-fractions button:hover { border-color: #4f46e5; background: rgba(79, 70, 229, .06); }
-.qc-fractions b { font-size: 13px; }
-.qc-fractions span { color: var(--vp-c-text-2); font-size: 11px; }
-.qc-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; }
-.qc-links a { color: #4f46e5; font-size: 13px; font-weight: 700; }
-:global(.dark) .qc-result b { color: #a5b4fc; }
-:global(.dark) .qc-modes button.active { background: #6366f1; }
+.qc-result.empty span { padding: var(--space-2) 0; }
+.qc-tip { margin: var(--space-4) 0 0; color: var(--vp-c-text-2); font-size: var(--text-xs); line-height: 1.7; }
+.qc-fractions { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2); }
+.qc-fractions button { display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-1); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-sm); background: var(--vp-c-bg); color: var(--vp-c-text-1); cursor: pointer; font-family: var(--vp-font-family-base); }
+.qc-fractions button:hover { border-color: var(--vp-c-divider); background: rgba(79, 70, 229, .06); }
+.qc-fractions b { font-size: var(--text-xs); }
+.qc-fractions span { color: var(--vp-c-text-2); font-size: var(--text-xs); }
+.qc-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); }
+.qc-links a { color: var(--vp-c-brand-1); font-size: var(--text-xs); font-weight: 700; }
+.dark .qc-result b { color: #a5b4fc; }
+.dark .qc-modes button.active { background: var(--action-fill); }
 @media (max-width: 900px) { .qc { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .qc-fractions { grid-template-columns: repeat(5, minmax(0, 1fr)); } .qc-inputs { grid-template-columns: 1fr; } .qc-op { display: none; } }
 </style>

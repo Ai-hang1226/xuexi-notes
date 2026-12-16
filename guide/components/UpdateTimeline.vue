@@ -26,8 +26,8 @@ const months = computed(() => {
     <div class="cl-head">
       <div>
         <span class="cl-kicker">CHANGELOG</span>
-        <h1>🕘 更新日志</h1>
-        <p>与首页「最近更新」共用同一份数据，按月份分组。共 <b>{{ updates.length }}</b> 条，不再手数。</p>
+        <h1>更新日志</h1>
+        <p>按月份查看知识笔记、测验与复盘的更新，共 <b>{{ updates.length }}</b> 条。</p>
       </div>
       <div class="cl-note">数据源 · <code>data/updates.json</code><br />由 <code>node scripts/build-dashboard.mjs</code> 生成</div>
     </div>
@@ -49,7 +49,7 @@ const months = computed(() => {
             <a :href="base(u.links[0]?.url || '/guide/')">{{ u.title }}</a>
             <p>{{ u.summary }}</p>
             <div v-if="u.links.length > 1" class="cl-links">
-              <a v-for="(l, j) in u.links.slice(1)" :key="l.url + j" :href="base(l.url)">{{ l.text }} ↗</a>
+              <a v-for="(l, j) in u.links.slice(1)" :key="l.url + j" :href="base(l.url)">{{ l.text }}</a>
             </div>
           </div>
         </li>
@@ -60,41 +60,41 @@ const months = computed(() => {
 
 <style scoped>
 .changelog { font-family: var(--vp-font-family-base); color: var(--vp-c-text-1); }
-.cl-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; padding: 0 0 22px; border-bottom: 2px solid var(--vp-c-divider); }
-.cl-kicker { color: #6d63d6; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
-.cl-head h1 { margin: 6px 0 10px; font-size: 30px; }
-.cl-head p { margin: 0; color: var(--vp-c-text-2); font-size: 14px; }
-.cl-head p b { color: #4f46e5; }
-.cl-note { color: var(--vp-c-text-2); font-size: 11px; line-height: 1.8; text-align: right; }
-.cl-note code { font-size: 11px; }
-.cl-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 28px; }
-.cl-tags button { padding: 6px 12px; border: 1px solid var(--vp-c-divider); border-radius: 999px; background: var(--vp-c-bg-soft); color: var(--vp-c-text-2); font: inherit; font-size: 13px; cursor: pointer; }
-.cl-tags button:hover { border-color: #a5a0ea; color: #4f46e5; }
-.cl-tags button.active { border-color: #4f46e5; background: #4f46e5; color: #fff; }
-.cl-tags span { margin-left: auto; color: var(--vp-c-text-2); font-size: 12px; }
-.cl-month { margin-bottom: 30px; }
-.cl-month h2 { margin: 0 0 12px; font-size: 19px; }
-.cl-month h2 small { margin-left: 8px; color: var(--vp-c-text-2); font-size: 12px; font-weight: 400; }
+.cl-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-6); margin-bottom: var(--space-6); padding: 0 0 var(--space-6); border-bottom: 1px solid var(--vp-c-divider); }
+.cl-kicker { color: var(--vp-c-brand-1); font-size: var(--text-xs); font-weight: 700; letter-spacing: .14em; }
+.cl-head h1 { margin: var(--space-2) 0 var(--space-3); font-size: var(--text-xl); }
+.cl-head p { margin: 0; color: var(--vp-c-text-2); font-size: var(--text-sm); }
+.cl-head p b { color: var(--vp-c-brand-1); }
+.cl-note { color: var(--vp-c-text-2); font-size: var(--text-xs); line-height: 1.8; text-align: right; }
+.cl-note code { font-size: var(--text-xs); }
+.cl-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-8); }
+.cl-tags button { padding: var(--space-2) var(--space-3); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-sm); background: var(--vp-c-bg-soft); color: var(--vp-c-text-2); font: inherit; font-size: var(--text-xs); cursor: pointer; }
+.cl-tags button:hover { border-color: var(--vp-c-divider); color: var(--vp-c-brand-1); }
+.cl-tags button.active { border-color: var(--vp-c-divider); background: var(--action-fill); color: #fff; }
+.cl-tags span { margin-left: auto; color: var(--vp-c-text-2); font-size: var(--text-xs); }
+.cl-month { margin-bottom: var(--space-8); }
+.cl-month h2 { margin: 0 0 var(--space-3); font-size: var(--text-lg); }
+.cl-month h2 small { margin-left: var(--space-2); color: var(--vp-c-text-2); font-size: var(--text-xs); font-weight: 400; }
 .cl-month ul { margin: 0; padding: 0; list-style: none; }
-.cl-month li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px dashed var(--vp-c-divider); }
-.cl-meta { display: grid; justify-items: start; gap: 7px; }
-.cl-meta time { color: var(--vp-c-text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
-.cl-tag { padding: 3px 9px; border-radius: 999px; background: rgba(79, 70, 229, .1); color: #4f46e5; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.cl-month li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px dashed var(--vp-c-divider); }
+.cl-meta { display: grid; justify-items: start; gap: var(--space-2); }
+.cl-meta time { color: var(--vp-c-text-2); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.cl-tag { padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: rgba(79, 70, 229, .1); color: var(--vp-c-brand-1); font-size: var(--text-xs); font-weight: 700; white-space: nowrap; }
 .cl-tag.t-shenlun { background: #e0f2fe; color: #0369a1; }
 .cl-tag.t-quiz { background: #fef3c7; color: #92400e; }
 .cl-tag.t-tool { background: #dcfce7; color: #166534; }
 .cl-tag.t-judge { background: #f3e8ff; color: #7e22ce; }
 .cl-tag.t-math, .cl-tag.t-data { background: #ffedd5; color: #9a3412; }
-.cl-body a { color: var(--vp-c-text-1); font-size: 15px; font-weight: 700; }
-.cl-body a:hover { color: #4f46e5; }
-.cl-body p { margin: 6px 0 0; color: var(--vp-c-text-2); font-size: 13px; line-height: 1.75; }
-.cl-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
-.cl-links a { color: #4f46e5; font-size: 12px; font-weight: 600; }
-:global(.dark) .cl-tags button.active { background: #6366f1; }
+.cl-body a { color: var(--vp-c-text-1); font-size: var(--text-md); font-weight: 700; }
+.cl-body a:hover { color: var(--vp-c-brand-1); }
+.cl-body p { margin: var(--space-2) 0 0; color: var(--vp-c-text-2); font-size: var(--text-xs); line-height: 1.75; }
+.cl-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); }
+.cl-links a { color: var(--vp-c-brand-1); font-size: var(--text-xs); font-weight: 600; }
+.dark .cl-tags button.active { background: var(--action-fill); }
 @media (max-width: 720px) {
   .cl-head { flex-direction: column; align-items: flex-start; }
   .cl-note { text-align: left; }
-  .cl-month li { grid-template-columns: 1fr; gap: 8px; }
-  .cl-meta { display: flex; align-items: center; gap: 10px; }
+  .cl-month li { grid-template-columns: 1fr; gap: var(--space-2); }
+  .cl-meta { display: flex; align-items: center; gap: var(--space-3); }
 }
 </style>

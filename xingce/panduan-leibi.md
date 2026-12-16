@@ -35,9 +35,9 @@
 | <span class="table-key">四 · 造句法</span><span class="table-note">兜底方法</span> | 没套路就造句；少加字、加一样的字 |
 
 <div class="memory-hook" role="note" aria-label="类比推理记忆钩子">
-<p><span aria-hidden="true">🔑</span> <strong>先横后纵</strong>：先看横向关系，选不出再比选项。</p>
+<p><strong>先横后纵</strong>：先看横向关系，选不出再比选项。</p>
 <div class="memory-hook__title">
-<span><span aria-hidden="true">🧠</span> <strong>记忆钩子</strong></span>
+<span><strong>记忆钩子</strong></span>
 <span class="memory-hook__count">共 8+8+7+1 = 24 种</span>
 </div>
 <div class="memory-hook__groups">

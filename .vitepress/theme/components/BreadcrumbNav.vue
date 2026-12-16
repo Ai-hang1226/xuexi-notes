@@ -44,8 +44,8 @@ const crumbs = computed(() => {
 
 <style scoped>
 .doc-breadcrumb {
-  margin: 0 0 14px;
-  font-size: 14px;
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--vp-c-text-2);
 }
@@ -53,7 +53,7 @@ const crumbs = computed(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 6px;
+  gap: var(--space-1) var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -61,7 +61,7 @@ const crumbs = computed(() => {
 .doc-breadcrumb li {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
   margin: 0;
 }
 .doc-breadcrumb li + li::before {

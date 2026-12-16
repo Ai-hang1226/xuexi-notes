@@ -1,42 +1,16 @@
-/* 新增设计层：只覆盖品牌与首页容器，不改动原 custom.css 的阅读字号规则。 */
-
-:root {
-  --vp-c-brand-1: #315DCB;
-  --vp-c-brand-2: #426FDE;
-  --vp-c-brand-3: #6089EA;
-  --vp-c-brand-soft: rgba(49, 93, 203, .10);
-}
-.dark {
-  --vp-c-brand-1: #A9C0FF;
-  --vp-c-brand-2: #BED0FF;
-  --vp-c-brand-3: #D4DFFF;
-  --vp-c-brand-soft: rgba(169, 192, 255, .13);
-}
-
-/* 模块色：行测沿用品牌蓝，申论用青绿，错题用珊瑚红（错题在考试语境里天然对应"错"）。
-   浅色背景上三者对比度均 ≥4.5:1，深色模式换成提亮后的同色相。 */
-:root {
-  --tone-xingce: #315DCB;
-  --tone-shenlun: #0F7A6B;
-  --tone-cuoti: #C2410C;
-  --tone-xingce-soft: rgba(49, 93, 203, .10);
-  --tone-shenlun-soft: rgba(15, 122, 107, .10);
-  --tone-cuoti-soft: rgba(194, 65, 12, .10);
-}
-.dark {
-  --tone-xingce: #A9C0FF;
-  --tone-shenlun: #6FD9C7;
-  --tone-cuoti: #FFB48A;
-  --tone-xingce-soft: rgba(169, 192, 255, .13);
-  --tone-shenlun-soft: rgba(111, 217, 199, .13);
-  --tone-cuoti-soft: rgba(255, 180, 138, .13);
+/* 首页和组件的模块底色。 */
+:root, .dark {
+  --vp-c-brand-soft: color-mix(in srgb, var(--vp-c-brand-1) 10%, transparent);
+  --tone-xingce-soft: var(--vp-c-brand-soft);
+  --tone-shenlun-soft: color-mix(in srgb, var(--tone-shenlun) 10%, transparent);
+  --tone-cuoti-soft: color-mix(in srgb, var(--tone-cuoti) 10%, transparent);
 }
 
 /* 品牌标识 */
 .VPNavBarTitle img.logo {
   width: 28px;
   height: 28px;
-  margin-right: 10px;
+  margin-right: var(--space-3);
   vertical-align: middle;
 }
 .VPNavBarTitle .title { font-weight: 700; letter-spacing: -.01em; }
@@ -46,7 +20,7 @@
 /* 首页 outline 已关闭，右侧目录占位仍是空的；隐藏后封面才能铺满可用宽度。 */
 .dashboard-page .VPDoc .aside { display: none; }
 .dashboard-page .VPDoc .content .content-container { max-width: none; width: 100%; }
-.dashboard-page .vp-doc { font-size: 16px; max-width: none; }
+.dashboard-page .vp-doc { font-size: var(--text-md); max-width: none; }
 .dashboard-page .VPDocFooter { display: none; }
 .dashboard-page .vp-doc > .db { max-width: none; }
 .dashboard-page .vp-doc p { line-height: inherit; }
@@ -74,29 +48,29 @@
 .review-135-page .review-135-summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 18px 0 6px;
+  margin: var(--space-4) 0 var(--space-2);
   border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--vp-c-bg-soft);
 }
 .review-135-page .review-135-summary > div {
   display: grid;
   align-content: center;
-  gap: 3px;
+  gap: var(--space-1);
   min-width: 0;
-  padding: 13px 14px;
+  padding: var(--space-3) var(--space-4);
 }
 .review-135-page .review-135-summary > div + div { border-left: 1px solid var(--vp-c-divider); }
-.review-135-page .review-135-summary strong { color: var(--vp-c-brand-1); font-size: 21px; line-height: 1.35; font-variant-numeric: tabular-nums; }
-.review-135-page .review-135-summary span { color: var(--vp-c-text-2); font-size: 13px; line-height: 1.4; }
-.review-135-page .review-135-summary-note { margin: 0 0 18px; color: var(--vp-c-text-2); font-size: .82em; line-height: 1.6; }
+.review-135-page .review-135-summary strong { color: var(--vp-c-brand-1); font-size: var(--text-lg); line-height: 1.35; font-variant-numeric: tabular-nums; }
+.review-135-page .review-135-summary span { color: var(--vp-c-text-2); font-size: var(--text-xs); line-height: 1.4; }
+.review-135-page .review-135-summary-note { margin: 0 0 var(--space-4); color: var(--vp-c-text-2); font-size: var(--text-sm); line-height: 1.6; }
 @media (max-width: 640px) {
   .review-135-page .review-135-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .review-135-page .review-135-summary > div { padding: 11px 12px; }
+  .review-135-page .review-135-summary > div { padding: var(--space-3) var(--space-3); }
   .review-135-page .review-135-summary > div + div { border-left: 0; }
   .review-135-page .review-135-summary > div:nth-child(even) { border-left: 1px solid var(--vp-c-divider); }
   .review-135-page .review-135-summary > div:nth-child(n + 3) { border-top: 1px solid var(--vp-c-divider); }
-  .review-135-page .review-135-summary strong { font-size: 19px; }
+  .review-135-page .review-135-summary strong { font-size: var(--text-lg); }
 }
 
 /* 阅读进度与返回顶部 */
@@ -120,13 +94,13 @@
   display: grid;
   place-items: center;
   width: 42px;
-  height: 42px;
+  height: var(--target-size);
   border: 1px solid var(--vp-c-divider);
   border-radius: 50%;
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-1);
   box-shadow: 0 6px 18px rgba(30, 30, 70, .14);
-  font-size: 20px;
+  font-size: var(--text-lg);
   line-height: 1;
   cursor: pointer;
   opacity: 0;
@@ -140,7 +114,7 @@
 
 @media (max-width: 640px) {
   .dashboard-page .VPDoc { padding-top: 0; }
-  .back-top { right: 14px; bottom: 14px; width: 38px; height: 38px; }
+  .back-top { right: 14px; bottom: 14px; width: 38px; height: var(--target-size); }
 }
 
 /* 自检清单交互复选框 */
@@ -149,10 +123,17 @@
   margin-left: -1.1em;
 }
 .vp-doc .study-task-checkbox {
-  width: 16px;
-  height: 16px;
-  margin: 0 8px 0 0;
-  vertical-align: -2px;
-  accent-color: var(--vp-c-brand-1);
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  accent-color: var(--action-fill);
+  cursor: pointer;
+}
+.vp-doc .study-task-target {
+  display: inline-grid;
+  width: var(--target-size);
+  height: var(--target-size);
+  place-items: center;
+  vertical-align: middle;
   cursor: pointer;
 }

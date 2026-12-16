@@ -57,54 +57,54 @@ const single = computed(() => props.points.length === 1)
 
 <style scoped>
 .bp {
-  --bp-tone: #4f46e5;
-  margin: 16px 0 22px;
-  padding: 13px 15px 14px;
+  --bp-tone: var(--vp-c-brand-1);
+  margin: var(--space-4) 0 var(--space-6);
+  padding: var(--space-3) var(--space-4) var(--space-4);
   border: 1px solid var(--vp-c-divider);
-  border-left: 4px solid var(--bp-tone);
-  border-radius: 12px;
+  border-left: 1px solid var(--bp-tone);
+  border-radius: var(--radius-md);
   background: var(--vp-c-bg-soft);
   font-family: var(--vp-font-family-base);
   color: var(--vp-c-text-1);
 }
-.bp--good { --bp-tone: #0d9488; }
-.bp--warn { --bp-tone: #c2770a; }
-.bp--bad  { --bp-tone: #dc2626; }
-.bp--single { --bp-tone: #0d9488; }       /* 最终解题思路：结论绿 */
+.bp--good { --bp-tone: var(--tone-shenlun); }
+.bp--warn { --bp-tone: var(--ink-warn); }
+.bp--bad  { --bp-tone: var(--ink-danger); }
+.bp--single { --bp-tone: var(--tone-shenlun); }       /* 最终解题思路：结论绿 */
 .bp--single .bp__row { grid-template-columns: minmax(0, 1fr); }  /* 无标签列，整段铺开 */
-.bp--single .bp__val { font-size: 13.5px; line-height: 1.85; white-space: pre-line; }
+.bp--single .bp__val { font-size: var(--text-sm); line-height: 1.85; white-space: pre-line; }
 
 /* 图推等题型：卡片内嵌题干原图缩略，点开放大 */
 .bp__body { min-width: 0; }
-.bp--with-img .bp__body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; align-items: start; }
-.bp__thumb { display: block; margin: 0; padding: 0; border: 1px solid var(--vp-c-divider); border-radius: 8px; overflow: hidden; background: #fff; line-height: 0; }
+.bp--with-img .bp__body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.bp__thumb { display: block; margin: 0; padding: 0; border: 1px solid var(--vp-c-divider); border-radius: var(--radius-sm); overflow: hidden; background: #fff; line-height: 0; }
 .bp__thumb img { display: block; width: 100%; height: auto; max-height: 260px; object-fit: contain; object-position: top; }
 .bp__thumb:hover { border-color: var(--bp-tone); }
 
-.bp__head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 10px; }
+.bp__head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
 .bp__badge {
   flex: 0 0 auto;
-  padding: 3px 9px;
-  border-radius: 999px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
   background: var(--bp-tone);
-  color: #fff;
-  font-size: 11px;
+  color: var(--on-accent);
+  font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: .04em;
   line-height: 1.4;
 }
-.bp__title { font-size: 14px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.bp__title { font-size: var(--text-sm); font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
 
-.bp__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.bp__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 .bp__row {
   --k-color: var(--vp-c-text-2);
   --k-bg: var(--vp-c-divider);
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr);
-  gap: 10px;
+  gap: var(--space-3);
   align-items: start;
   min-width: 0;
-  font-size: 13px;
+  font-size: var(--text-xs);
   line-height: 1.65;
 }
 .bp--target { --k-color: #155e4c; --k-bg: #d9f3e7; }   /* 绿 = 问法/要求 */
@@ -113,11 +113,11 @@ const single = computed(() => props.points.length === 1)
 .bp__key {
   justify-self: start;
   min-width: 42px;
-  padding: 1px 7px;
-  border-radius: 6px;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
   background: var(--k-bg);
   color: var(--k-color);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 800;
   text-align: center;
   white-space: nowrap;
@@ -128,13 +128,12 @@ const single = computed(() => props.points.length === 1)
 :global(.dark .bp--target){ --k-color: #bcefd9; --k-bg: #214c3d; }
 :global(.dark .bp--object){ --k-color: #c8ddff; --k-bg: #243e63; }
 :global(.dark .bp--period){ --k-color: #ffe4ad; --k-bg: #5d4522; }
-:global(.dark .bp__badge){ filter: brightness(1.2); }
 
 @media (max-width: 680px) {
-  .bp { padding: 12px; }
-  .bp__row { grid-template-columns: 38px minmax(0, 1fr); gap: 8px; font-size: 12.5px; }
-  .bp__key { min-width: 38px; padding: 1px 5px; }
-  .bp--with-img .bp__body { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .bp { padding: var(--space-3); }
+  .bp__row { grid-template-columns: 38px minmax(0, 1fr); gap: var(--space-2); font-size: var(--text-xs); }
+  .bp__key { min-width: 38px; padding: var(--space-1) var(--space-1); }
+  .bp--with-img .bp__body { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .bp__thumb img { max-height: 200px; }
 }
 </style>

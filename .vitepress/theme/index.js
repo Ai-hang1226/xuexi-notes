@@ -16,6 +16,7 @@ import './custom.css'
 import './brand.css'
 import './links.css'
 import './unified-navigation.css'
+import './interface.css'
 
 export default {
   extends: DefaultTheme,

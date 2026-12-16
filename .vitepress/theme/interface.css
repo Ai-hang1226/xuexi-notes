@@ -1,0 +1,116 @@
+/* 站点界面与正文共用的阅读刻度。侧栏、标题和答题控件共用一套颜色。 */
+:root {
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --target-size: 44px;
+  --ui-current: currentColor;
+  --ui-clear: transparent;
+  --vp-c-text-1: #202b41;
+  --vp-c-text-2: #45536b;
+  --vp-c-text-3: #53627b;
+  --vp-c-divider: #c3ccda;
+  --vp-c-border: var(--vp-c-divider);
+  --vp-c-brand-1: #244fb3;
+  --vp-c-brand-2: #153e9c;
+  --vp-c-brand-3: #264fb8;
+  --tone-xingce: var(--vp-c-brand-1);
+  --tone-shenlun: #096557;
+  --tone-cuoti: #9b390e;
+  --ink-danger: #aa2c32;
+  --ink-warn: #864405;
+  --action-fill: #244fb3;
+  --action-hover: #153e9c;
+  --on-action: #fff;
+  --on-accent: #fff;
+}
+.dark {
+  --vp-c-text-1: #edf1f9;
+  --vp-c-text-2: #c1ccdc;
+  --vp-c-text-3: #abb8ce;
+  --vp-c-divider: #56647a;
+  --vp-c-border: var(--vp-c-divider);
+  --vp-c-brand-1: #aec8ff;
+  --vp-c-brand-2: #d0e0ff;
+  --vp-c-brand-3: #a0bfff;
+  --tone-xingce: var(--vp-c-brand-1);
+  --tone-shenlun: #7ae2ce;
+  --tone-cuoti: #ffba90;
+  --ink-danger: #ffadb0;
+  --ink-warn: #ffd08f;
+  --on-accent: #142333;
+}
+.VPNavBarTitle .title { font-size: var(--text-md); }
+.VPLocalNav .menu-text, .VPNavBarSearch .DocSearch-Button-Placeholder { font-size: var(--text-sm); }
+.vp-doc :is(table, th, td) { font-size: var(--text-md); }
+.vp-doc :is(code, pre, .line-number, .lang) { font-size: var(--text-sm); }
+.vp-doc :is(.lang, .line-number, .exam-provenance) { color: var(--vp-c-text-2); }
+.vp-doc .custom-block { border-radius: var(--radius-sm); font-size: var(--text-md); }
+.vp-doc .custom-block-title { font-size: var(--text-md); }
+.vp-doc div[class*="language-"] > span.lang { color: var(--vp-c-text-2); font-size: var(--text-xs); }
+.vp-doc :not(pre) > code { font-size: var(--text-sm); }
+.vp-doc :is(.study-visual, .table-scroll, pre, figcaption, details) { max-width: 100%; }
+.vp-doc .shiki span[style*="--shiki-light:#E36209"],
+.vp-doc .shiki span[style*="--shiki-light:#D73A49"] { --shiki-light: var(--ink-warn) !important; }
+
+.vp-doc div[class*="language-"] pre code { font-size: var(--text-sm); }
+.vp-doc div[class*="language-"] pre code span { font-size: inherit; }
+.Layout .VPSwitchAppearance { width: var(--target-size); height: var(--target-size); background: none; border: 0; }
+.Layout .VPSwitchAppearance::before { content: ""; position: absolute; inset: 11px 2px; background: var(--vp-input-switch-bg-color); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-md); }
+.Layout .VPSwitchAppearance .check { top: 13px; left: 4px; }
+
+/* 行内文字链接保留自然换行，独立入口和控件留出完整触控区域。 */
+.vp-doc :where(a:not(.header-anchor), button, summary, input:not([type=radio],[type=checkbox]), select, textarea),
+.Layout :is(.back-top, .page-jump a, .page-jump summary, .DocSearch-Button, .review-135-module-nav a, .doc-breadcrumb a, .VPNavBarSearchButton, .VPNavBarHamburger, .VPLocalNav .menu, .VPSocialLink) {
+  min-height: var(--target-size);
+  min-width: var(--target-size);
+}
+.vp-doc :is(h1, h2, h3, h4, h5, h6, p, li, td, th, strong, em, blockquote, summary) > a:not(.header-anchor),
+.vp-doc a:is(.back-link, .review-link, .question-link, .latest-card__secondary, .original-link),
+.vp-doc :is(.cl-links, .cl-body, .qc-links, .source-links) a, .doc-breadcrumb a {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+  padding-block: var(--space-2);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.vp-doc summary { padding-block: var(--space-2); overflow-wrap: anywhere; }
+.vp-doc :is(.study-visual, .study-visual-wide) > a { display: block; }
+.vp-doc :is(.search-label, .search-records, .answer-row, .answer-option) { min-height: var(--target-size); }
+.vp-doc button:not(.copy) { white-space: normal; overflow-wrap: anywhere; }
+:where(.vp-doc,.study-tabs,.doc-breadcrumb) :focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+/* 仅跨域网址显示外链标记。同域的完整网址及下载链接保持普通样式。 */
+.Layout a.vp-external-link-icon::after { display: none; }
+.Layout :is(.vp-doc, .VPSocialLinks) a:is([href^="https://"], [href^="http://"], [href^="//"]):not([href^="https://ai-hang1226.github.io/" i], [href^="http://ai-hang1226.github.io/" i], [href^="//ai-hang1226.github.io/" i])::after {
+  content: "↗";
+  display: inline-block;
+  mask: none;
+  background: none;
+  width: auto;
+  height: auto;
+  margin-inline-start: var(--space-1);
+  font: inherit;
+  font-size: var(--text-xs);
+  color: inherit;
+  vertical-align: baseline;
+}
+@media (max-width: 600px) {
+  .vp-doc :is(table, td, th) { font-size: var(--text-sm); }
+  .vp-doc :is(p, li, summary, h1, h2, h3, h4, .custom-block) { overflow-wrap: anywhere; }
+  .vp-doc :is(input, select, textarea) { max-width: 100%; font-size: var(--text-md); }
+  .vp-doc .knowledge-home .home-intro h1 { font-size: var(--text-xl); }
+}

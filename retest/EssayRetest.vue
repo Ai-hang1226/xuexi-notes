@@ -123,7 +123,7 @@ onMounted(async () => {
     <template v-if="mode === 'intro'">
       <header class="essay-hero">
         <span class="eyebrow">申论复测 · 已复盘题目</span>
-        <h1>重写一遍，再对照自己的变化</h1>
+        <h1>申论原题重写</h1>
         <p>这里只收录有本人首答和复盘记录的申论题。你可以随时选题重写，提交后保存本次答案，并打开此前的首答、评分和解析；申论主观题不做自动判分。</p>
         <div class="essay-stats">
           <div><strong>{{ essays.length }}</strong><span>道已复盘题</span></div>

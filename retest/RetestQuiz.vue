@@ -756,7 +756,7 @@ onBeforeUnmount(() => {
       <header class="intro-card">
         <div class="intro-copy">
           <span class="eyebrow">行测复测 · 我的复盘题库</span>
-          <h1>错题再练，交卷即看结果</h1>
+          <h1>行测原题复测</h1>
           <p>只抽你复盘过的原题，优先练错题、猜题、没把握和耗时较长的题。</p>
           <button class="button button--primary" type="button" :disabled="loadingQuiz" @click="startQuiz('mixed')">{{ loadingQuiz ? '正在组题…' : '开始错题复测' }} <span v-if="!loadingQuiz" aria-hidden="true">→</span></button>
           <button class="button button--outline pending-scope-button" type="button" :disabled="loadingQuiz || (questionDataLoaded && pendingOriginalQuestions.length < questionCount)" @click="startQuiz('pending-originals')">{{ questionDataLoaded ? `复做待验证原题（${pendingOriginalQuestions.length} 道）` : '读取题库后复做待验证原题' }}</button>

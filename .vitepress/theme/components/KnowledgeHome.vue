@@ -1,204 +1,138 @@
 <script setup>
 import { withBase } from 'vitepress'
+import { subjects } from '../../study-nav.mjs'
 
-const base = (path) => withBase(path)
-
-// tone 对应 brand.css 里的模块色：行测蓝 / 申论青 / 错题珊瑚。
-const practices = [
-  {
-    name: '行测复测',
-    label: '最多 20 题 · 交卷自动判分',
-    detail: '只练已复盘原题，错题优先',
-    action: '开始测验',
-    path: '/retest/?start=1',
-    tone: 'xingce',
-  },
-  {
-    name: '申论复测',
-    label: '重写已复盘的题',
-    detail: '保存每次作答，回看自己的变化',
-    action: '选择题目',
-    path: '/retest/essay',
-    tone: 'shenlun',
-  },
-  {
-    name: '错题复盘',
-    label: '按模块查看错题',
-    detail: '从错因和知识点回到对应原题',
-    action: '打开错题本',
-    path: '/cuotiben/',
-    tone: 'cuoti',
-  },
-]
-
-const xingceModules = [
-  { name: '政治理论', hint: '重点表述与章节导航', path: '/guide/zhengzhi' },
-  { name: '言语理解', hint: '体系导航与方法库', path: '/guide/yanyu' },
-  { name: '数量关系', hint: '题型方法与考场选法', path: '/guide/shuliang' },
-  { name: '判断推理', hint: '图形、定义、类比、逻辑', path: '/guide/panduan' },
-  { name: '资料分析', hint: '方法体系与读数速查', path: '/guide/ziliao' },
-  { name: '常识判断', hint: '知识范围与积累笔记', path: '/guide/changshi' },
-]
-
-const shenlunTopics = [
-  { name: '归纳概括', path: '/shenlun/guina-gaikuo' },
-  { name: '综合分析', path: '/shenlun/zonghe-fenxi' },
-  { name: '问题对策', path: '/shenlun/wenti-duice' },
-  { name: '公文写作', path: '/shenlun/gongwen-geshi' },
-  { name: '文章写作', path: '/shenlun/wenzhang-xiezuo' },
-]
-
+const hints = {
+  政治理论: '按考查范围梳理重点概念，核对政策原文的用词。',
+  言语理解: '从上下文辨析近义词，找到文段真正要表达的观点。',
+  数量关系: '筛选有用条件，判断何时设未知数、何时用比例。',
+  判断推理: '看图形规律，拆定义要件，辨词项关系与论证条件。',
+  资料分析: '先认清时间和统计对象，再选增长、比重或平均数公式。',
+  常识判断: '对照法律、科技、文史、经济与地理中的易混概念。',
+  归纳概括: '从案例提炼特点，分清做法、成效和问题。',
+  综合分析: '解释题干中的观点，从材料中找出支持它的事实。',
+  问题对策: '把措施逐条对应到问题，写清谁来做、怎样做。',
+  公文写作: '根据身份和行文对象，核对文种、格式和语气。',
+  文章写作: '从题干确定总论点，用材料中的事例支撑分论点。',
+}
 </script>
 
 <template>
   <div class="knowledge-home">
     <header class="home-intro">
-      <span class="home-kicker">公考知识库 · 学习入口</span>
-      <h1>今天，想复习哪一块？</h1>
-      <p>上方开始测验或复盘，下方按行测模块、申论题型查阅知识。</p>
+      <p class="home-position">面向公务员考试备考者的真题与复盘笔记</p>
+      <h1>行测与申论学习目录</h1>
+      <p>这里按题型整理做过的真题、第一次作答和复盘时用到的方法，适合刷完题后回查，也适合隔几天再做一次。想检验自己还会不会，先合上解析独立作答。只想弄清某一步，直接从下方目录查公式、图解或材料原文。</p>
     </header>
 
-    <nav class="home-practices" aria-label="测验与复习入口">
-      <a
-        v-for="item in practices"
-        :key="item.name"
-        class="practice-card"
-        :class="`tone-${item.tone}`"
-        :href="base(item.path)"
-      >
-        <span class="practice-card__label">{{ item.label }}</span>
-        <strong>{{ item.name }}</strong>
-        <span class="practice-card__detail">{{ item.detail }}</span>
-        <span class="practice-card__action">{{ item.action }} <span aria-hidden="true">→</span></span>
+    <nav class="home-practices" aria-label="做题与复盘">
+      <a class="practice-card" :href="withBase('/retest/?start=1')">
+        <strong>行测原题复测</strong>
+        <svg class="practice-figure" viewBox="0 0 96 88" aria-hidden="true">
+          <g transform="rotate(8 49 43)">
+            <rect x="24" y="10" width="54" height="68" rx="6" />
+            <path d="M34 22h25M34 29h14M35 40l3 3 6-7m-9 16 3 3 6-7m-9 16 3 3 6-7M51 41h15M51 53h15M51 65h9"/>
+          </g>
+        </svg>
+        <span>每次最多 20 题，交卷后自动判分。把猜对和做得慢的题也标出来，重做时检查自己能否说清选项依据。</span>
+        <b>开始答题</b>
+      </a>
+      <a class="practice-card essay" :href="withBase('/retest/essay')">
+        <strong>申论原题重写</strong>
+        <svg class="practice-figure" viewBox="0 0 96 88" aria-hidden="true">
+          <g transform="rotate(8 49 43)">
+            <path d="M67 24v-8a6 6 0 0 0-6-6H19a6 6 0 0 0-6 6v56a6 6 0 0 0 6 6h42a6 6 0 0 0 6-6v-9M25 23h29M25 33h22M25 43h15M25 65h9"/>
+            <path d="m41 66 3-13 32-39q3-3 6 0l3 3q3 2 0 6L53 61Zm3-13 9 8m18-40 9 8"/>
+          </g>
+        </svg>
+        <span>选一道复盘过的小题，按字数要求重新组织答案。写完再对照首答和评分，看看哪些要点仍然漏掉了。</span>
+        <b>选择题目</b>
       </a>
     </nav>
 
-    <div class="home-quick-links">
-      <a class="home-record-link" :href="base('/retest/records')">做题记录 <span aria-hidden="true">↗</span></a>
-      <a class="home-record-link" :href="base('/tools/')">🧮 速算工具箱 <span aria-hidden="true">↗</span></a>
-      <a class="home-record-link" :href="base('/daily-quizzes/')">📝 每日测验 <span aria-hidden="true">↗</span></a>
-      <a class="home-record-link" :href="base('/retest/library/')">📚 我的复盘题库 <span aria-hidden="true">↗</span></a>
-    </div>
+    <nav class="home-tools" aria-label="复习工具">
+      <a :href="withBase('/retest/library/')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v16H3zM10 4h4v16h-4zM16 5l3-1 3 15-3 1zM4 8h2m5 0h2"/></svg>
+        复盘题库
+      </a>
+      <a :href="withBase('/tools/')">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h1m3 0h1m3 0h.1M8 17h1m3 0h1m3 0h.1"/></svg>
+        速算工具箱
+      </a>
+    </nav>
 
     <section class="home-library" aria-labelledby="library-title">
-      <div class="library-heading">
-        <div>
-          <span class="home-kicker">知识库查阅</span>
-          <h2 id="library-title">按模块继续学习</h2>
-        </div>
-        <p>复习入口在上方；需要找方法、例题和讲解时，从这里进入。</p>
-      </div>
-
+      <h2 id="library-title">知识库目录</h2>
       <div class="library-grid">
-        <section class="library-section tone-xingce" aria-labelledby="xingce-library-title">
-          <div class="library-section__heading">
-            <h3 id="xingce-library-title">行测知识</h3>
-            <a :href="base('/xingce/图解速查')">跨模块图解 <span aria-hidden="true">↗</span></a>
-          </div>
-          <nav class="knowledge-links" aria-label="行测知识模块">
-            <a v-for="item in xingceModules" :key="item.name" :href="base(item.path)" class="knowledge-link">
-              <span><strong>{{ item.name }}</strong><small>{{ item.hint }}</small></span>
-              <span class="knowledge-link__arrow" aria-hidden="true">↗</span>
-            </a>
-          </nav>
-        </section>
-
-        <section class="library-section tone-shenlun" aria-labelledby="shenlun-library-title">
-          <div class="library-section__heading">
-            <h3 id="shenlun-library-title">申论知识</h3>
-            <a :href="base('/shenlun/kiwi-framework')">学习总纲 <span aria-hidden="true">↗</span></a>
-          </div>
-          <nav class="knowledge-links knowledge-links--essay" aria-label="申论题型知识">
-            <a v-for="item in shenlunTopics" :key="item.name" :href="base(item.path)" class="knowledge-link">
-              <span><strong>{{ item.name }}</strong><small>方法梳理与真题训练</small></span>
-              <span class="knowledge-link__arrow" aria-hidden="true">↗</span>
-            </a>
-            <a :href="base('/shenlun/scores')" class="knowledge-link knowledge-link--progress">
-              <span><strong>评分与进步</strong><small>首答、改写和迁移记录</small></span>
-              <span class="knowledge-link__arrow" aria-hidden="true">↗</span>
+        <section v-for="(items, subject) in subjects" :key="subject" :class="{ essay: subject === '申论' }">
+          <h3>{{ subject === '行测' ? '行测模块' : '申论题型' }}</h3>
+          <nav :aria-label="subject + '知识目录'">
+            <a v-for="[name, path] in items" :key="name" :href="withBase(path)" class="knowledge-link">
+              <strong>{{ name }}</strong><span>{{ hints[name] }}</span>
             </a>
           </nav>
         </section>
       </div>
     </section>
-
   </div>
 </template>
 
 <style scoped>
 .knowledge-home {
-  --home-accent: var(--vp-c-brand-1);
-  --home-accent-soft: var(--vp-c-brand-soft);
-  --home-accent-border: color-mix(in srgb, var(--home-accent) 24%, var(--vp-c-divider));
+  --accent: var(--tone-xingce);
+  --tint: var(--tone-xingce-soft);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  color: var(--vp-c-text-1);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.essay { --accent: var(--tone-shenlun); --tint: var(--tone-shenlun-soft); }
+.knowledge-home :is(h1, h2, h3, p) { margin: 0; padding: 0; border: 0; letter-spacing: 0; }
+.home-intro .home-position { color: var(--accent); font-size: 14px; font-weight: 600; }
+.home-intro h1 { margin: 8px 0 12px; font-size: 28px; line-height: 1.35; }
+.home-intro p:last-child { max-width: 58em; color: var(--vp-c-text-2); font-size: 16px; line-height: 1.8; }
+.knowledge-home a { text-decoration: none; font-weight: 400; color: inherit; }
+.knowledge-home svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.home-practices, .library-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.home-practices { margin-top: 24px; }
+.practice-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  width: min(1120px, 100%);
-  min-height: calc(100svh - var(--vp-nav-height) - 100px);
-  margin: 0 auto;
-  padding: 30px clamp(18px, 2.5vw, 36px) 28px;
-  color: var(--vp-c-text-1);
-  font-family: var(--vp-font-family-base);
+  position: relative;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tint) 52%, var(--vp-c-bg));
 }
-.knowledge-home a { color: inherit; text-decoration: none; }
-/* 模块色：行测蓝 / 申论青 / 错题珊瑚。深浅色取值定义在 brand.css。
-   --home-accent-border 必须在这里重新声明：自定义属性在声明处求值，
-   不会因后代改写 --home-accent 而重新计算。 */
-.tone-xingce { --home-accent: var(--tone-xingce); --home-accent-soft: var(--tone-xingce-soft); --home-accent-border: color-mix(in srgb, var(--tone-xingce) 24%, var(--vp-c-divider)); }
-.tone-shenlun { --home-accent: var(--tone-shenlun); --home-accent-soft: var(--tone-shenlun-soft); --home-accent-border: color-mix(in srgb, var(--tone-shenlun) 24%, var(--vp-c-divider)); }
-.tone-cuoti { --home-accent: var(--tone-cuoti); --home-accent-soft: var(--tone-cuoti-soft); --home-accent-border: color-mix(in srgb, var(--tone-cuoti) 24%, var(--vp-c-divider)); }
-.home-intro { margin-bottom: 20px; }
-.home-kicker { color: var(--home-accent); font-size: 12px; font-weight: 750; letter-spacing: .025em; }
-.home-intro h1 { margin: 8px 0 7px; border: 0; padding: 0; font-size: clamp(27px, 3vw, 36px); line-height: 1.25; letter-spacing: -.025em; }
-.home-intro p { margin: 0; color: var(--vp-c-text-2); font-size: 14px; line-height: 1.7; }
-.home-practices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 30px; }
-.practice-card { display: grid; align-content: start; gap: 7px; min-width: 0; min-height: 166px; padding: 18px 19px 15px; border: 1px solid var(--vp-c-divider); border-radius: 13px; background: var(--vp-c-bg); transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease; }
-.practice-card:hover { transform: translateY(-2px); border-color: var(--home-accent); background: var(--home-accent-soft); box-shadow: 0 8px 20px color-mix(in srgb, var(--home-accent) 10%, transparent); }
-.practice-card__label { color: var(--home-accent); font-size: 12px; font-weight: 700; }
-.practice-card > strong { font-size: 20px; line-height: 1.3; }
-.practice-card__detail { min-height: 34px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.5; }
-.practice-card__action { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 8px; color: var(--home-accent); font-size: 12px; font-weight: 750; }
-.home-quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: -17px 0 24px 2px; }
-.home-record-link { width: fit-content; padding: 5px 0; color: var(--home-accent); font-size: 12px; font-weight: 750; text-decoration: none; }
-.home-record-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.home-library { margin-top: 2px; }
-.library-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 12px; }
-.library-heading h2 { margin: 4px 0 0; border-top: 0; padding-top: 0; font-size: 19px; line-height: 1.35; }
-.library-heading > p { margin: 0 0 2px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.5; }
-.library-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: 13px; }
-.library-section { min-width: 0; padding: 15px 16px 16px; border: 1px solid var(--vp-c-divider); border-radius: 13px; background: var(--vp-c-bg); }
-.library-section__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.library-section__heading h3 { margin: 0; font-size: 15px; line-height: 1.4; }
-.library-section__heading > a { flex: 0 0 auto; color: var(--home-accent); font-size: 12px; font-weight: 700; text-decoration: none; }
-.knowledge-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-.knowledge-link { display: flex; align-items: center; justify-content: space-between; gap: 9px; min-width: 0; min-height: 49px; padding: 7px 9px; border: 1px solid var(--vp-c-divider); border-radius: 9px; transition: border-color .16s, background .16s, transform .16s; }
-.knowledge-link:hover { transform: translateY(-1px); border-color: var(--home-accent-border); background: var(--home-accent-soft); }
-.knowledge-link > span:first-child { display: grid; gap: 2px; min-width: 0; }
-.knowledge-link strong { overflow: hidden; font-size: 13px; line-height: 1.35; text-overflow: ellipsis; }
-.knowledge-link small { color: var(--vp-c-text-2); font-size: 12px; line-height: 1.4; }
-.knowledge-link__arrow { flex: 0 0 auto; color: var(--home-accent); font-size: 12px; }
-.knowledge-home a:focus-visible { outline: 3px solid var(--home-accent); outline-offset: 3px; border-radius: 5px; }
-@media (max-width: 760px) {
-  .knowledge-home { padding: 23px 16px 10px; }
-  .home-practices { grid-template-columns: 1fr; gap: 9px; margin-bottom: 23px; }
-  .home-quick-links { margin-top: -12px; margin-bottom: 20px; }
-  .practice-card { min-height: 0; padding: 14px 15px 12px; }
-  .practice-card__detail { min-height: 0; }
-  .practice-card__action { padding-top: 2px; }
-  .library-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.practice-card strong, .home-library h2 { font-size: 20px; line-height: 1.4; }
+.practice-card span { font-size: 14px; color: var(--vp-c-text-2); max-width: calc(100% - 80px); }
+.practice-figure { position: absolute; top: 16px; right: 16px; width: 80px; color: var(--accent); }
+.practice-card b { margin-top: auto; padding-top: 8px; font-size: 16px; color: var(--accent); }
+.practice-card:hover { border-color: var(--accent); background: var(--tint); }
+.home-tools { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 8px 0 24px; }
+.home-tools a { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--vp-c-text-2); }
+.home-tools svg { width: 20px; height: 20px; color: var(--accent); }
+.home-tools a:hover { color: var(--accent); text-decoration: underline; }
+.home-library h3 { margin: 16px 0 4px; color: var(--accent); font-size: 16px; }
+.knowledge-link { display: grid; grid-template-columns: 4.5em minmax(0,1fr); align-items: baseline; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--vp-c-divider); min-height: 44px; }
+.knowledge-link span { color: var(--vp-c-text-2); font-size: 14px; }
+.knowledge-link:hover strong { color: var(--accent); text-decoration: underline; }
+.knowledge-home a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 820px), (min-width: 960px) and (max-width: 1080px) {
+  .knowledge-home { padding: 24px 0; }
+  .home-practices, .library-grid { grid-template-columns: 1fr; gap: 12px; }
+  .practice-card { padding: 16px; }
+  .practice-figure { width: 56px; right: 12px; top: 12px; }
+  .practice-card span { max-width: calc(100% - 56px); }
+  .home-tools { margin-bottom: 16px; }
 }
 @media (max-width: 480px) {
-  .knowledge-home { padding-right: 13px; padding-left: 13px; }
-  .home-intro h1 { font-size: 26px; }
-  .home-intro p { font-size: 13px; }
-  .library-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
-  .library-section { padding: 13px 11px; }
-  .knowledge-links { gap: 6px; }
-  .knowledge-link { min-height: 58px; padding: 8px; }
-  .knowledge-link strong { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  .knowledge-link small { display: -webkit-box; overflow: hidden; font-size: 12px; line-height: 1.4; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .knowledge-home *, .knowledge-home *::before, .knowledge-home *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .home-intro h1 { font-size: 20px; }
+  .practice-card span { max-width: none; }
+  .practice-figure { width: 40px; top: 8px; }
+  .knowledge-link { grid-template-columns: 1fr; gap: 4px; }
 }
 </style>

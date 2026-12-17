@@ -13,4 +13,12 @@ sidebar: false
 import QuestionLibrary from '../QuestionLibrary.vue'
 </script>
 
+<div class="practice-search-intro">
+
+## 复盘题库
+
+搜索已经复盘的真题，打开单题作答。
+
+</div>
+
 <QuestionLibrary />

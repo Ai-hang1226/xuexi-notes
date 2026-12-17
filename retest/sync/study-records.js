@@ -1,3 +1,5 @@
+import { sameRound, roundScore } from '../practice-rules.mjs'
+
 const env = import.meta.env || {}
 const apiUrl = String(env.VITE_SUPABASE_URL || '').replace(/\/$/, '')
 const apiKey = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY || ''
@@ -241,7 +243,7 @@ export function collectLocalStudyRecords(context = {}) {
       startedAt: attempt.startedAt,
       finishedAt: attempt.finishedAt,
       durationSeconds: attempt.durationSeconds,
-      score: Number(attempt.correct) * 5,
+      score: roundScore(attempt),
       total: attempt.total,
       payload: { attempt: enrichedAttempt },
     }))
@@ -449,19 +451,19 @@ function mergeCloudIntoLocal(records) {
         quizChanged = true
       }
       for (const answer of payload.attempt.answers || []) {
-        if (!answer.id) continue
+        if (!answer.id || !answer.answer) continue
         const history = questionHistory[answer.id] || []
-        const key = `${payload.attempt.id}:${answer.id}`
-        if (!history.some((item) => item.sessionId === key || (item.sessionId === payload.attempt.id && item.kind === '20题复测'))) {
+        if (!history.some(item => sameRound(item, payload.attempt.id, answer.id))) {
           questionHistory[answer.id] = [...history, {
             sessionId: payload.attempt.id,
             finishedAt: payload.attempt.finishedAt,
-            kind: '20题复测',
+            kind: '错题复测',
             answer: answer.answer || '',
             correct: answer.correct || '',
             isCorrect: Boolean(answer.isCorrect),
-            durationSeconds: answer.durationSeconds ?? payload.attempt.durationSeconds ?? 0,
-            durationScope: 'question',
+            durationSeconds: answer.durationSeconds ?? null,
+            durationScope: Number.isFinite(answer.durationSeconds) ? 'question' : 'round',
+            isGuess: Boolean(answer.isGuess),
             isUncertain: Boolean(answer.isUncertain),
             isSlow: Boolean(answer.isSlow),
           }]
@@ -504,13 +506,14 @@ function mergeCloudIntoLocal(records) {
           isCorrect: attempt.isCorrect,
           durationSeconds: attempt.durationSeconds,
           durationScope: 'question',
-          isUncertain: false,
-          isSlow: false,
+          isUncertain: Boolean(attempt.isUncertain),
+          isGuess: Boolean(attempt.isGuess),
+          isSlow: Boolean(attempt.isSlow),
         }].sort((a, b) => (a.finishedAt || '').localeCompare(b.finishedAt || ''))
         quizChanged = true
       }
       if (!attempt.isCorrect) {
-        const totalWrong = questionHistory[attempt.quizId].filter((item) => item.isCorrect === false).length
+        const totalWrong = questionHistory[attempt.quizId].filter((item) => item.answer && item.isCorrect === false).length
         mistakeCounts[attempt.quizId] = Math.max(Number(mistakeCounts[attempt.quizId]) || 0, totalWrong)
         quizChanged = true
       }

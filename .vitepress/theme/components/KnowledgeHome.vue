@@ -1,20 +1,89 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import { subjects } from '../../study-nav.mjs'
-import { data as reviews } from './highlights.data.js'
+import { data as catalog } from './highlights.data.js'
 import StudyIcon from './StudyIcon.vue'
 
+import { getDraft, practiceView } from '../../../retest/practice-rules.mjs'
+import { countCleanCorrectStreak } from '../../../retest/review-priority-logic.mjs'
+
 const category = ref('全部')
+const draft = ref(null)
+const index = new Map(catalog.items.map(i => [i.id, i]))
+const featured = catalog.picks.map(id => index.get(id))
+const recommendations = ref([])
+const improved = ref([])
+const reviews = computed(() => [...recommendations.value, ...featured.filter(i =>
+  ![...recommendations.value, ...improved.value].some(x => x.id === i.id))])
+
+function refresh() {
+  try {
+    draft.value = getDraft()
+    const raw = JSON.parse(localStorage.getItem('xuexi-notes:retest-prototype:v1') || '{}')
+    const { history } = practiceView(raw.questionHistory, raw.mistakeCounts, raw.attempts)
+    const queue = []
+    const better = []
+    for (const [id, attempts] of Object.entries(history)) {
+      const item = index.get(id)
+      const last = attempts.at(-1)
+      if (!item || !last?.answer || !last.finishedAt) continue
+      const streak = countCleanCorrectStreak(attempts, item.reset)
+      const days = (Date.now() - Date.parse(last.finishedAt)) / 86400000
+      if (!Number.isFinite(days)) continue
+      const types = []
+      if (last.isCorrect === false) types.push('错题')
+      if (last.isGuess) types.push('猜题')
+      else if (last.isUncertain) types.push('不确定')
+      if (last.isSlow) types.push('耗时较长')
+      const repeated = attempts.filter(a => a.isCorrect === false).length >= 2
+      const row = { ...item, types, seconds: last.durationScope === 'round' ? null : last.durationSeconds,
+        date: new Date(Date.parse(last.finishedAt) + 8 * 3600000).toISOString().slice(0,10), days }
+      if (streak >= 2) better.push({ ...row, reason: '连对 ' + streak + ' 次' })
+      else queue.push({ ...row, rank: types.includes('错题') ? (repeated ? 0 : 1) : types.length ? 2 : days >= 2 ? 3 : 4,
+        reason: types.includes('错题') && repeated ? '多次答错' : types.length ? '最近作答' : days >= 2 ? '隔天再练' : '已答对一次' })
+    }
+    recommendations.value = queue.sort((a,b) => a.rank - b.rank || (a.rank >= 3 ? b.days - a.days : a.days - b.days))
+    improved.value = better.sort((a,b) => a.days - b.days)
+  } catch { /* 本机存储不可用时保留精选入口 */ }
+}
+const stateKey = 'study-home-position-v1'
+function remember() {
+  try { sessionStorage.setItem(stateKey, JSON.stringify({ type: category.value, subject: subject.value, start: start.value, y: window.scrollY })) } catch {}
+}
+function retrySize(n) {
+  window.location.assign(withBase('/retest/?start=1&size=' + n))
+}
+function retry(id) {
+  remember()
+  window.location.assign(withBase('/retest/?question=' + encodeURIComponent(id)))
+}
+onMounted(() => {
+  refresh()
+  window.addEventListener('pagehide', remember)
+  window.addEventListener('pageshow', refresh)
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(stateKey) || 'null')
+    if (!saved) return
+    if (filters.value.includes(saved.type)) category.value = saved.type
+    if (saved.subject === '申论') subject.value = saved.subject
+    start.value = saved.start < filtered.value.length ? saved.start : 0
+    if (!location.hash) nextTick(() => requestAnimationFrame(() => window.scrollTo({top: saved.y, behavior: 'instant'})))
+  } catch {}
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('pagehide', remember)
+  window.removeEventListener('pageshow', refresh)
+})
 const colors = { 错题: 'red', 猜题: 'amber', 不确定: 'purple', 耗时较长: 'blue' }
-const filters = ['全部', ...Object.keys(colors)]
+const filters = computed(() => ['全部', ...Object.keys(colors), ...(improved.value.length ? ['已连对'] : [])])
 const badges = {
   资料分析: ['bar', 'blue'], 图形推理: ['cube', 'purple'], 言语理解: ['book', 'teal'],
   数量关系: ['count', 'amber'], 逻辑判断: ['logic', 'indigo'],
 }
 const start = ref(0)
 const size = 5
-const filtered = computed(() => reviews.filter(item => category.value === '全部' || item.types.includes(category.value)))
+const filtered = computed(() => category.value === '已连对' ? improved.value : reviews.value.filter(item => category.value === '全部' || item.types.includes(category.value)))
 const rows = computed(() => filtered.value.slice(start.value, start.value + size))
 function select(type) {
   category.value = type
@@ -41,7 +110,7 @@ const tools = {
 </script>
 
 <template>
-  <div class="knowledge-home">
+  <div class="knowledge-home" @click.capture="remember">
     <header class="hero">
       <img class="land" :src="withBase('/jiangnan.svg')" width="880" height="280" alt="" fetchpriority="high">
       <div class="intro">
@@ -49,9 +118,11 @@ const tools = {
         <h1>行测与申论真题复习</h1>
         <p><span>行测只练复盘过的原题，交卷后自动判分。</span><span>申论对照原材料重写。</span></p>
         <div class="actions">
-          <a class="primary" :href="withBase('/retest/?start=1')"><StudyIcon name="play" :size="18" />开始行测复测</a>
+          <a class="primary" :href="withBase(draft ? '/retest/?resume=1' : '/retest/?start=1')"><StudyIcon name="play" :size="18" />{{ draft ? '继续第 ' + (draft.index + 1) + ' 题' : '开始行测复测' }}</a>
           <a class="secondary" :href="withBase('/retest/essay')"><StudyIcon name="pen" :size="18" />重写申论</a>
         </div>
+        <div v-if="!draft" class="sizes">短练<button v-for="n in [5,10]" :key="n" @click="retrySize(n)">{{ n }} 题</button></div>
+        <div v-else class="sizes">共 {{ draft.ids.length }} 题 · 本机草稿</div>
       </div>
     </header>
     <div class="layout">
@@ -64,22 +135,25 @@ const tools = {
           <button v-for="type in filters" :key="type" :aria-pressed="category === type" @click="select(type)">{{ type }}</button>
         </div>
         <div aria-live="polite">
-          <a v-for="item in rows" :key="item.url" :href="withBase(item.url)" class="row">
-            <span class="thumb" :class="badges[item.module][1]"><StudyIcon :name="badges[item.module][0]" :size="22" /></span>
+          <div v-for="item in rows" :key="item.id" class="row">
+            <span class="thumb" :class="(badges[item.module] || ['book','teal'])[1]"><StudyIcon :name="(badges[item.module] || ['book','teal'])[0]" :size="22" /></span>
             <span class="label">
               <strong>{{ item.title }}</strong>
-              <span class="meta">{{ item.module }}<span>·</span>{{ item.date.replaceAll('-', '.') }}</span>
+              <span class="meta">{{ item.module }}<span>·</span>{{ item.date.replaceAll('-', '.') }}<span v-if="item.reason">{{ item.reason }}</span></span>
             </span>
             <span class="tags">
               <span v-for="tag in item.types" :key="tag" class="tag" :class="colors[tag]">{{ tag }}</span>
             </span>
             <span class="time" :aria-label="'实际用时 ' + duration(item.seconds)"><StudyIcon name="clock" :size="16" />{{ duration(item.seconds) }}</span>
-            <StudyIcon class="chev" name="right" :size="16" />
-          </a>
-          <p v-if="!rows.length">这组精选里暂时没有符合条件的题，可打开错题本查看全部记录。</p>
+            <span class="review-actions">
+              <button type="button" :aria-label="'先重做 ' + item.title" @click="retry(item.id)">先重做</button>
+              <a :href="withBase(item.url)" :aria-label="'看复盘 ' + item.title">看复盘</a>
+            </span>
+          </div>
+          <p v-if="!rows.length">这组记录里暂时没有符合条件的题，可打开错题本查看全部记录。</p>
         </div>
         <div class="bottom">
-          <span v-if="rows.length">精选 {{ start + 1 }}–{{ start + rows.length }} 题，共 {{ filtered.length }} 题</span>
+          <span v-if="rows.length">{{ recommendations.length || improved.length ? '当前' : '精选' }} {{ start + 1 }}–{{ start + rows.length }} 题，共 {{ filtered.length }} 题</span>
           <button v-if="filtered.length > size" class="next" @click="next"><StudyIcon name="repeat" :size="16" />换一组</button>
         </div>
       </section>
@@ -108,7 +182,7 @@ const tools = {
     <section class="instructions">
       <h2>怎样用好一次复盘</h2>
       <p>这里整理了公务员考试中做过的真题、第一次作答和复盘笔记。适合正在准备江苏省考、想把做过的题再独立做一遍的同学。时间充裕时，可以开始一组行测复测，每组最多二十题。只有几分钟时，打开复盘题库，选一道以前拿不准的题，先写出自己的判断依据。</p>
-      <p>想看当时卡在哪一步，可以从上面的精选题进入复盘原文。标签会保留同一道题的多种情况。比如两个车间的分工问题，既是猜题，也花了较长时间。回看时先问自己，能不能说清题目中哪些条件必须用到，再试一次能否更快地列出关系。</p>
+      <p>有本机记录时，优先展示多次答错、最近答错、没把握和耗时长的题，其余位置用精选题补充。连续两次答对且没标记疑问或超时的题，移到“已连对”里。此处记录的是同一道原题的表现，能否独立运用还需另行验证。标签会保留同一道题的多种情况。比如两个车间的分工问题，既是猜题，也花了较长时间。回看时先问自己，能不能说清题目中哪些条件必须用到，再试一次能否更快地列出关系。</p>
       <p>遇到资料分析题，先在知识速查里找到对应的公式，核对时间、统计对象和分母。申论可以选一道小题，读完材料后独立重写，写完再对照首答和评分，看看有没有把案例中的具体做法提炼成题目要求的特点。</p>
     </section>
   </div>
@@ -288,5 +362,16 @@ const tools = {
 }
 @media(hover:none) {
   .filters button[aria-pressed=false]:hover:before { background: none; }
+}
+.review-actions,.sizes { display: flex; align-items: center; gap: 12px; font-size: var(--text-sm); color: var(--sub); }
+.sizes { margin-bottom: -12px; }
+.sizes button,.review-actions button { font-size: var(--text-sm); color: var(--green); font-weight: 600; min-width: 44px; }
+.review-actions { flex: none; gap: 8px; }
+.review-actions a { font-size: var(--text-sm); min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.review-actions a:hover,.review-actions button:hover,.sizes button:hover { text-decoration: underline; }
+.meta { flex-wrap: wrap; gap: 4px; }
+@media (max-width: 760px) {
+  .review-actions { grid-column: 2/-1; grid-row: 3; }
+  .sizes { justify-content: center; }
 }
 </style>

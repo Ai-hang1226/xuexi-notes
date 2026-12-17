@@ -13,4 +13,12 @@ sidebar: false
 import StudyRecordTimeline from './sync/StudyRecordTimeline.vue'
 </script>
 
+<div class="practice-search-intro">
+
+## 做题记录
+
+查看练习历史、错因和用时，管理跨设备同步。
+
+</div>
+
 <StudyRecordTimeline />

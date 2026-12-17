@@ -1,5 +1,5 @@
 <script setup>
-import { practiceSummary } from './practice-summary.mjs'
+import { practiceSummary, practiceBreakdown, reasonKey } from './practice-summary.mjs'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import {
@@ -29,7 +29,7 @@ let contextPromise
 let refreshTimer
 
 const kindLabels = {
-  xingce_round: '行测 · 20题复测',
+  xingce_round: '行测 · 原题复测',
   xingce_single: '行测 · 单题复测',
   library_answer: '题库作答',
   essay_retest: '申论复测',
@@ -87,6 +87,23 @@ const dayGroups = computed(() => {
   }
   return [...groups.entries()].map(([date, items]) => ({ date, items, summary: practiceSummary(items, questionAnswers) }))
 })
+
+const reasonStorage = 'xuexi-notes:mistake-reasons:v1'
+const reasonOptions = ['审题遗漏', '概念不清', '方法选择', '计算失误', '推理偏差', '时间不足', '其他']
+const reasons = ref({})
+const reasonWarning = ref(false)
+const breakdown = computed(() => practiceBreakdown(visibleRecords.value, questionAnswers, reasons.value))
+const chartDays = computed(() => dayGroups.value.filter(g => g.summary.count && g.date !== 'unknown').slice(0,7).reverse())
+
+function tag(record, item, label) {
+  const key = reasonKey(record, item)
+  if (label) reasons.value[key] = label
+  else delete reasons.value[key]
+  try {
+    localStorage.setItem(reasonStorage, JSON.stringify(reasons.value))
+    reasonWarning.value = false
+  } catch { reasonWarning.value = true }
+}
 
 const summary = computed(() => practiceSummary(visibleRecords.value, questionAnswers))
 
@@ -167,13 +184,27 @@ function setLocalRecords() {
   records.value = collectLocalStudyRecords()
 }
 
+let enriched = false
+async function showDetails(event) {
+  if (event?.type === 'toggle' && !event.target.open) return
+  if (enriched || !records.value.length || user.value) return
+  try {
+    const context = await loadLocalContext()
+    if (!user.value) {
+      records.value = collectLocalStudyRecords(context)
+      enriched = true
+    }
+  } catch { message.value = '部分旧题的题干暂时无法读取，原作答仍保留。' }
+}
+
 async function refreshRecords() {
   if (busy.value) return
   busy.value = true
   message.value = ''
   try {
-    const context = await loadLocalContext()
-    records.value = await readStudyRecords(collectLocalStudyRecords(context))
+    const local = collectLocalStudyRecords()
+    const context = local.length && (user.value || enriched) ? await loadLocalContext() : null
+    records.value = await readStudyRecords(context ? collectLocalStudyRecords(context) : local)
     if (user.value) {
       status.value = 'synced'
       message.value = `已加载 ${records.value.length} 条账号记录。`
@@ -252,6 +283,8 @@ function onFocus() {
 }
 
 onMounted(async () => {
+  try { reasons.value = JSON.parse(localStorage.getItem(reasonStorage) || '{}') || {} }
+  catch { reasonWarning.value = true }
   user.value = isCloudSyncConfigured ? getCloudUser() : null
   window.addEventListener(syncEventName, onSyncEvent)
   window.addEventListener('focus', onFocus)
@@ -310,15 +343,47 @@ onBeforeUnmount(() => {
       <div class="record-filters" aria-label="记录类别">
         <button v-for="item in ['全部', '行测', '题库作答', '申论']" :key="item" type="button" :class="{ active: filter === item }" :aria-pressed="filter === item" @click="filter = item">{{ item }}</button>
       </div>
-      <label class="search-records"><span class="sr-only">搜索做题记录</span><input v-model="search" type="search" placeholder="搜索题目、模块或来源"></label>
+      <label class="search-records"><span class="sr-only">搜索做题记录</span><input v-model="search" @focus="showDetails" type="search" placeholder="搜索题目、模块或来源"></label>
     </div>
 
     <section v-if="!initializing && summary.count" class="practice-summary" aria-label="筛选范围内的客观题记录">
       <div><span>作答正确率</span><strong>{{ summary.rate }}%</strong><small>答对 {{ summary.correct }} 次，共判分 {{ summary.count }} 次</small></div>
       <div><span>平均每题用时</span><strong>{{ formatDuration(summary.mean) }}</strong><small>{{ summary.timed }} 次有单题计时</small></div>
       <div><span>反复出错的题</span><strong>{{ summary.repeated }} 道</strong><small>同一题答错两次及以上</small></div>
-      <p>仅统计当前筛选中已作答并判分的客观题。重复作答按次计，未记录的用时不参与平均。</p>
+      <p>仅统计当前筛选中已作答并判分的客观题。重复作答按次计，未记录的用时不参与平均。<template v-if="breakdown.blank">另有 {{ breakdown.blank }} 题未答。</template></p>
     </section>
+    <details v-if="!initializing && summary.count" class="insights" @toggle="showDetails">
+      <summary>按模块看表现、反复错题与错因</summary>
+      <h3>模块表现</h3>
+      <div class="meter-row" v-for="m in breakdown.subjects" :key="m.name">
+        <strong>{{ m.name }}</strong>
+        <div class="meter" aria-hidden="true"><i :style="{ width: m.rate + '%' }"></i></div>
+        <span>{{ m.rate }}% · 答对 {{ m.correct }}/{{ m.count }}</span>
+        <small>{{ m.timed ? '平均 ' + formatDuration(m.mean) + '（' + m.timed + ' 次计时）' : '未记单题用时' }}</small>
+      </div>
+      <template v-if="chartDays.length >= 2">
+        <h3>最近 {{ chartDays.length }} 个练习日</h3>
+        <div class="meter-row" v-for="day in chartDays" :key="day.date">
+          <strong>{{ day.date.slice(5) }}</strong>
+          <div class="meter" aria-hidden="true"><i :style="{ width: day.summary.rate + '%' }"></i></div>
+          <span>{{ day.summary.rate }}% · 答对 {{ day.summary.correct }}/{{ day.summary.count }}</span>
+          <small>{{ day.summary.timed ? '平均 ' + formatDuration(day.summary.mean) : '未记单题用时' }}</small>
+        </div>
+        <p>各天的题目和题量会变化，百分比仅反映当日作答。</p>
+      </template>
+      <template v-if="breakdown.repeated.length">
+        <h3>反复出错的原题</h3>
+        <div v-for="row in breakdown.repeated" :key="row.id" class="repeat-entry">
+          <b>错 {{ row.count }} 次</b>
+          <a v-if="questionUrl(row.item)" :href="questionUrl(row.item)">{{ questionTitle(row.item) }}</a>
+          <span v-else>{{ questionTitle(row.item) }}</span>
+        </div>
+      </template>
+      <h3>我标注的错因</h3>
+      <p v-if="!breakdown.reasons.length">展开下方的详细作答，在答错的题目旁选择错因。标注仅存本机。</p>
+      <div v-for="[reason, n] in breakdown.reasons" :key="reason">{{ reason }} · {{ n }} 次</div>
+    </details>
+    <p v-if="reasonWarning" role="alert">未能读写本机错因标注。</p>
 
     <p v-if="initializing || (busy && !records.length)" class="empty-records" role="status">正在读取做题记录…</p>
     <section v-else-if="status === 'error' && !visibleRecords.length" class="empty-records">
@@ -347,7 +412,7 @@ onBeforeUnmount(() => {
             <span v-else-if="record.kind === 'essay_retest'">{{ record.payload?.attempt?.characterCount ?? record.payload?.attempt?.answer?.length ?? 0 }} 字</span>
             <span>{{ formatDuration(record.durationSeconds) }}</span>
           </div>
-          <details class="attempt-details">
+          <details class="attempt-details" @toggle="showDetails">
             <summary>查看本次详细作答</summary>
             <p v-if="record.startedAt" class="attempt-range">开始 {{ formatTime(record.startedAt) }} · 交卷 {{ formatTime(record.finishedAt) }}</p>
             <p v-else class="attempt-range">开始时间未保存在历史记录中 · 交卷 {{ formatTime(record.finishedAt) }}</p>
@@ -360,10 +425,16 @@ onBeforeUnmount(() => {
                 <div class="answer-title"><b>{{ String(index + 1).padStart(2, '0') }}</b><span>{{ questionTitle(item) }}</span><small v-if="item.question?.module || item.module">{{ item.question?.module || item.module }}</small></div>
                 <p v-if="questionPrompt(item)" class="question-prompt">{{ questionPrompt(item) }}</p>
                 <p v-if="questionMaterial(item)" class="question-options">材料：{{ questionMaterial(item) }}</p>
-                <p v-if="typeof item.answer !== 'string' || item.answer.length <= 180">你的答案：{{ answerLabel(item.answer) }}<template v-if="item.correct"> · 参考答案：{{ item.correct }}</template><template v-if="item.isCorrect !== undefined && item.isCorrect !== null"> · {{ item.isCorrect ? '答对' : '答错' }}</template><template v-if="item.isUncertain"> · 不确定</template></p>
+                <p v-if="typeof item.answer !== 'string' || item.answer.length <= 180">你的答案：{{ answerLabel(item.answer) }}<template v-if="item.correct"> · 参考答案：{{ item.correct }}</template><template v-if="item.answer && item.isCorrect !== undefined && item.isCorrect !== null"> · {{ item.isCorrect ? '答对' : '答错' }}</template><template v-if="item.answer && item.isGuess"> · 猜题</template><template v-else-if="item.answer && item.isUncertain"> · 不确定</template><template v-if="item.answer && item.isSlow"> · 耗时较长</template></p>
                 <pre v-else class="long-answer">{{ item.answer }}</pre>
                 <p v-if="item.question?.options?.length" class="question-options">选项：<span v-for="option in item.question.options" :key="option.label">{{ option.label }} {{ plainText(option.text || option.html) }}； </span></p>
                 <small v-if="item.durationSeconds !== null && item.durationSeconds !== undefined">本题用时 {{ formatDuration(item.durationSeconds) }}</small>
+                <label v-if="item.answer && item.isCorrect === false && item.isScored !== false && !item.isEssay" class="reason">
+                  错因（仅本机）
+                  <select :value="reasons[reasonKey(record, item)] || ''" @change="tag(record, item, $event.target.value)">
+                    <option value="">未标注</option><option v-for="name in reasonOptions" :key="name">{{ name }}</option>
+                  </select>
+                </label>
                 <a v-if="questionUrl(item)" class="original-link" :href="questionUrl(item)" target="_blank" rel="noopener">打开原题</a>
               </li>
             </ol>
@@ -466,4 +537,17 @@ onBeforeUnmount(() => {
   .practice-summary > div { grid-template-columns: 1fr auto; align-items: center; padding: var(--space-2) var(--space-3); }
   .practice-summary small { grid-column: 1/-1; }
 }
+.insights { padding: 0 16px; margin: 16px 0; border-radius: 12px; border: 1px solid var(--vp-c-divider); font-size: var(--text-sm); }
+.insights[open] { padding-bottom: 16px; }
+.insights summary { cursor: pointer; min-height: 44px; padding: 12px 0; color: var(--vp-c-brand-1); font-weight: 600; }
+.insights h3 { font-size: var(--text-md); margin: 16px 0 8px; }
+.insights p,.meter-row small { color: var(--vp-c-text-2); font-size: var(--text-xs); }
+.meter-row { display: grid; grid-template-columns: 8em minmax(52px,1fr) 11em 14em; gap: 8px; padding: 8px 0; align-items: center; }
+.meter { height: 8px; border-radius: 8px; background: var(--vp-c-bg-soft); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--vp-c-brand-1); }
+.repeat-entry,.reason { display: flex; gap: 12px; align-items: center; min-height: 44px; flex-wrap: wrap; }
+.repeat-entry a { color: var(--vp-c-brand-1); padding: 12px 0; }
+.reason { margin: 8px 0; font-size: var(--text-sm); }
+.reason select { min-height: 44px; border: 1px solid var(--vp-c-divider); border-radius: 8px; padding: 0 12px; appearance: auto; color: inherit; background: var(--vp-c-bg); }
+@media(max-width: 780px) { .meter-row { grid-template-columns: auto 1fr; gap: 4px 8px; } .meter-row small { grid-column: 1/-1; } .meter-row span { grid-column: 1/-1; } }
 </style>

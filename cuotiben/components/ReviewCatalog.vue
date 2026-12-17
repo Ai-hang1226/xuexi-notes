@@ -87,29 +87,6 @@ const reset = () => { module.value = '全部'; type.value = '全部'; keyword.va
 
 <template>
   <section class="review-catalog" aria-label="行测复盘题目">
-    <!-- 统计条：先看到规模，再决定从哪下手 -->
-    <div class="catalog-stats">
-      <div><b>{{ stats.total }}</b><span>题记录</span></div>
-      <div><b>{{ stats.wrong }}</b><span>错题</span></div>
-      <div><b>{{ stats.guess }}</b><span>猜题</span></div>
-      <div><b>{{ stats.slow }}</b><span>慢题</span></div>
-      <div class="is-pending"><b>{{ stats.pendingVerification }}</b><span>独立运用待验证</span></div>
-    </div>
-    <p class="pending-note"><strong>先看当前待办：</strong>{{ stats.awaitingReview }} 条尚未单独复盘；{{ stats.pendingVerification }} 条已复盘、仍待陌生真题独立验证。可用下方两个筛选分别查看；其余记录保留为历史。看过解析或重做原题都不自动记为已掌握。</p>
-    <div v-if="stats.pendingVerification" class="pending-practice">
-      <span>想先检查原题回忆？可以从待验证记录对应的原题中抽 20 道复做。</span>
-      <a :href="withBase('/retest/') + '?scope=pending-originals&start=1'">复做待验证原题 →</a>
-      <small>这只是原题复做，不代表完成陌生真题迁移验证；复测状态会继续保留。</small>
-    </div>
-
-    <div class="module-bars" aria-label="模块沉淀分布">
-      <span v-for="m in moduleBars" :key="m.name" class="module-bar" :title="`${m.name} ${m.count} 条`">
-        <i :style="{ height: m.pct + '%' }"></i>
-        <small>{{ m.name.slice(0, 2) }} {{ m.count }}</small>
-      </span>
-    </div>
-
-    <!-- 筛选 -->
     <div class="filters">
       <label class="search-field">搜索题目 / 错因
         <input v-model="keyword" type="search" placeholder="如：分母、交叉关系、独立迁移" aria-label="搜索题目与错因" />
@@ -139,6 +116,30 @@ const reset = () => { module.value = '全部'; type.value = '全部'; keyword.va
       </button>
       <button v-if="module !== '全部' || type !== '全部' || keyword || pendingFilter" class="reset" type="button" @click="reset">清除筛选</button>
     </div>
+    <details class="totals">
+      <summary>复盘统计与待验证原题练习</summary>
+    <div class="catalog-stats">
+      <div><b>{{ stats.total }}</b><span>题记录</span></div>
+      <div><b>{{ stats.wrong }}</b><span>错题</span></div>
+      <div><b>{{ stats.guess }}</b><span>猜题</span></div>
+      <div><b>{{ stats.slow }}</b><span>慢题</span></div>
+      <div class="is-pending"><b>{{ stats.pendingVerification }}</b><span>独立运用待验证</span></div>
+    </div>
+    <p class="pending-note"><strong>先看当前待办：</strong>{{ stats.awaitingReview }} 条尚未单独复盘；{{ stats.pendingVerification }} 条已复盘、仍待陌生真题独立验证。可用下方两个筛选分别查看；其余记录保留为历史。看过解析或重做原题都不自动记为已掌握。</p>
+    <div v-if="stats.pendingVerification" class="pending-practice">
+      <span>想先检查原题回忆？可以从待验证记录对应的原题中抽取最多 20 道复做。</span>
+      <a :href="withBase('/retest/') + '?scope=pending-originals&start=1'">复做待验证原题 →</a>
+      <small>这只是原题复做，不代表完成陌生真题迁移验证；复测状态会继续保留。</small>
+    </div>
+
+    <div class="module-bars" aria-label="模块沉淀分布">
+      <span v-for="m in moduleBars" :key="m.name" class="module-bar" :title="`${m.name} ${m.count} 条`">
+        <i :style="{ height: m.pct + '%' }"></i>
+        <small>{{ m.name.slice(0, 2) }} {{ m.count }}</small>
+      </span>
+    </div>
+
+    </details>
 
     <p class="result-count" role="status" aria-live="polite">
       当前 {{ filtered.length }} 条 / 共 {{ stats.total }} 条 · 按模块展开。标签可叠加，条目数不等于新做题量。
@@ -186,7 +187,7 @@ const reset = () => { module.value = '全部'; type.value = '全部'; keyword.va
 .search-field input { width: 100%; }
 .pending-toggle { padding: var(--space-3) var(--space-4); border: 1px solid var(--vp-c-divider); border-radius: var(--radius-sm); color: #92400e; background: #fff8e8; font: inherit; font-size: var(--text-md); font-weight: 700; cursor: pointer; }
 .pending-toggle.active { color: #fff; background: #b45309; border-color: var(--vp-c-divider); }
-.pending-toggle:disabled { opacity: .55; cursor: not-allowed; }
+.pending-toggle:disabled { opacity: 1; color: var(--vp-c-text-2); background: var(--vp-c-bg-soft); cursor: not-allowed; }
 .reset { color: var(--vp-c-brand-1); padding: var(--space-3) 0; font: inherit; font-size: var(--text-md); text-decoration: underline; cursor: pointer; }
 .filters :focus-visible, summary:focus-visible, .question-link:focus-visible { outline: 3px solid var(--vp-c-brand-1); outline-offset: 4px; }
 .result-count { color: var(--vp-c-text-2); font-size: var(--text-md); }
@@ -222,5 +223,17 @@ const reset = () => { module.value = '全部'; type.value = '全部'; keyword.va
   .pending-practice > a { grid-column: 1; grid-row: auto; white-space: normal; }
   .review-group summary { padding: var(--space-4) var(--space-1); }
   .question-list { padding-left: var(--space-1); padding-right: var(--space-1); }
+}
+.totals summary { cursor: pointer; padding: 12px 0; font-size: var(--text-sm); color: var(--vp-c-brand-1); }
+.filters select, .filters input, .filters button, .totals summary { min-height: 44px; }
+@media (max-width: 640px) {
+  .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .filters label { min-width: 0; font-size: var(--text-sm); }
+  .filters .search-field { grid-column: 1 / -1; }
+  .filters select { font-size: var(--text-sm); padding-inline: 4px; }
+  .filters .pending-toggle { grid-column: auto; padding: 4px; text-align: center; font-size: var(--text-xs); }
+  .filters .pending-toggle:first-of-type { padding-inline: 0; }
+  .filters select { padding-inline: 0; }
+  .filters .pending-review-toggle { grid-column: span 2; }
 }
 </style>

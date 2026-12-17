@@ -8,6 +8,11 @@ import { studyLinks, subjects, studySection } from './study-nav.mjs'
 // 用 fs 读取而非 import：Node 直接加载本文件时要求 JSON 导入带 type 属性，Vite 不需要。
 // 统一走 fs 后，scripts/check-links.mjs 也能直接 import 本文件拿到真实侧栏树，
 // 不必再靠正则从源码文本里猜链接（那样会漏掉 completeSidebar 自动归类的页面）。
+const quizArchive = JSON.parse(fs.readFileSync(new URL('../daily-quizzes/archive-data.json', import.meta.url), 'utf8'))
+const papers = new Map(quizArchive.months.flatMap(m => m.records)
+  .filter(r => r.status === '待作答' && (/8道行测＋1道申论/.test(r.detail) || (!r.detail && r.date <= '2026-11-05')))
+  .map(r => [r.links[0][1], r.date]))
+
 const dailyQuizSidebar = JSON.parse(
   fs.readFileSync(new URL('../daily-quizzes/sidebar.json', import.meta.url), 'utf8'))
 
@@ -436,10 +441,17 @@ export default defineConfig({
   // 首页和复测工作区使用顶部导航，知识正文保留学习目录。
   // 分享卡按页面生成：静态 head 里的 og:title / og:description / og:url 已移除，
   // 否则内页分享出去仍显示首页文案。
+  transformHtml(html, _file, { pageData }) {
+    if (pageData.relativePath !== 'retest/records.md') return html
+    // 仅在记录页取消题库资料的静态预载，展开详情时仍由动态导入读取。
+    return html.replace(/<link\b(?=[^>]*\brel="modulepreload")(?=[^>]*\/(?:questions-metadata|full-catalog-metadata|essay-review)\.[^"]+\.js")[^>]*>/g, '')
+  },
+
   transformPageData(pageData) {
     pageData.frontmatter.aside = false
     const route = '/' + pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
     pageData.frontmatter.sidebar = !['/', '/retest/', '/retest/essay', '/retest/library/', '/retest/records'].includes(route)
+    if (papers.has(route)) pageData.frontmatter.paperDate = papers.get(route)
     pageData.frontmatter.studySection = studySection(route)
     pageData.frontmatter.studySubject = subjectByPath.get(route)
     if (route === '/cuotiben/') pageData.frontmatter.reviewGroups = reviewGroups

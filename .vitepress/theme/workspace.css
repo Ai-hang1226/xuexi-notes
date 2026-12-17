@@ -99,3 +99,7 @@
   .Layout .VPNavBar:not(.has-sidebar) .VPNavBarSocialLinks { display: flex; }
 }
 @media print { .study-nav { display: none; } }
+
+/* 交互页的朗读导语和站内搜索落点，紧贴实际练习入口。 */
+.practice-search-intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.practice-search-intro h2 { margin: 0 !important; padding: 0 !important; }

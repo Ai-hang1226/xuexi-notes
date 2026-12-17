@@ -1,9 +1,10 @@
 <script setup>
 import { useData, withBase } from 'vitepress'
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { studyLinks, subjects } from '../../study-nav.mjs'
 import PageOutline from './PageOutline.vue'
 
+const AnswerPad = defineAsyncComponent(() => import('../../../daily-quizzes/components/AnswerPad.vue'))
 const { page, frontmatter } = useData()
 const path = computed(() => '/' + page.value.relativePath.replace(/index\.md$/, '').replace(/\.md$/, ''))
 const section = computed(() => studyLinks.find(s => s.text === frontmatter.value.studySection))
@@ -40,6 +41,7 @@ const crumbs = computed(() => {
     <a :href="withBase('/shenlun/scores')" :aria-current="path === '/shenlun/scores' ? 'page' : undefined">申论评分与进步</a>
   </nav>
   <PageOutline v-if="showTrail && !frontmatter.studyHub" :key="path" />
+  <ClientOnly><AnswerPad v-if="frontmatter.paperDate" :key="frontmatter.paperDate" :date="frontmatter.paperDate" /></ClientOnly>
 </template>
 
 <style scoped>

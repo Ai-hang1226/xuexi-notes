@@ -25,16 +25,24 @@ const picks = [
 ]
 
 export default {
-  watch: ['../../../cuotiben/review-catalog.json', '../../../retest/questions.json'],
+  watch: ['../../../cuotiben/review-catalog.json', '../../../retest/questions.json', '../../../retest/review-priority.json'],
   load() {
     const read = file => JSON.parse(fs.readFileSync(new URL('../../../' + file, import.meta.url), 'utf8'))
     const reviews = new Map(read('cuotiben/review-catalog.json').map(item => [item.id, item]))
-    const eligible = new Set(read('retest/questions.json').questions.map(q => q.reviewUrl))
-    return picks.flatMap(([id, title]) => {
-      const item = reviews.get(id)
-      if (!item || !eligible.has(item.url) || item.types.includes('未作答')) return []
-      const { module, types, date, seconds, url } = item
-      return [{ title, module, types, date, seconds, url }]
+    const reviewsByUrl = new Map([...reviews.values()].map(item => [item.url, item]))
+    const priorities = new Map(read('retest/review-priority.json').questions.map(item => [item.id, item]))
+    const names = new Map(picks)
+    // 首页只发送识别题目所需的短字段，不打包原题或答案。
+    const items = read('retest/questions.json').questions.flatMap(q => {
+      const item = reviewsByUrl.get(q.reviewUrl)
+      const info = priorities.get(q.id)
+      if (!q.reviewUrl || item?.types.includes('未作答')) return []
+      const module = item?.module || q.module
+      const title = names.get(item?.id) || module + ' · ' + (q.number ? '第' + q.number + '题' : '原题重练')
+      return [{ id: q.id, title, module, types: item?.types || info?.types || [],
+        date: item?.date || info?.date || '', seconds: item?.seconds, url: q.reviewUrl,
+        reset: info?.reenteredReviewDate, pick: picks.findIndex(([id]) => id === item?.id) }]
     })
+    return { items, picks: items.filter(i => i.pick >= 0).sort((a, b) => a.pick - b.pick).map(i => i.id) }
   },
 }

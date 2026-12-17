@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
+import { essayLength, essayLimit } from './practice-rules.mjs'
 import bank from './essay-review.json'
 import RecordBackup from './components/RecordBackup.vue'
 import { saveStudyAttempt, syncCurrentDeviceInBackground } from './sync/study-records.js'
@@ -17,7 +18,8 @@ const storageWarning = ref(false)
 const validationMessage = ref('')
 const startedAt = ref(0)
 const submittedAt = ref(0)
-const answerLength = computed(() => answerText.value.trim().length)
+const limit = computed(() => essayLimit(selectedEssay.value?.stemHtml))
+const answerLength = computed(() => essayLength(answerText.value))
 
 function safeUrl(url) {
   if (!url || /^(?:[a-z]+:|\/\/|#)/i.test(url)) return url || '#'
@@ -77,7 +79,7 @@ function submitAnswer() {
     submittedAt: new Date(submittedAt.value).toISOString(),
     durationSeconds: Math.max(0, Math.floor((submittedAt.value - startedAt.value) / 1000)),
     answer: answerText.value.trim(),
-    characterCount: answerText.value.trim().length,
+    characterCount: essayLength(answerText.value),
     essayTitle: selectedEssay.value.title,
     source: selectedEssay.value.source,
   }
@@ -168,7 +170,7 @@ onMounted(async () => {
           <div class="prompt-content" tabindex="0" role="region" aria-label="阅读原题材料" v-html="selectedEssay.stemHtml"></div>
         </section>
         <section class="writing-card">
-          <div class="writing-heading"><div><strong>本次作答</strong><small>边写边保存在当前浏览器</small></div><span>{{ answerLength }} 字符</span></div>
+          <div class="writing-heading"><div><strong>本次作答</strong><small>本机自动保存 · 计数不含空白</small></div><span>{{ answerLength }} 字<template v-if="limit"> / 限 {{ limit }} 字{{ answerLength > limit ? ' · 已超出' : '' }}</template></span></div>
           <textarea aria-label="本次申论答案" v-model="answerText" rows="15" placeholder="在这里写下本次答案……" @input="saveDraft"></textarea>
           <p v-if="validationMessage" class="validation-message" role="alert">{{ validationMessage }}</p>
           <div class="writing-actions">

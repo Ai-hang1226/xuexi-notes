@@ -39,6 +39,16 @@ export function createQuestionClock(isActive = () => true) {
         : 0
       return (accumulatedMs[questionId] || 0) + activeElapsed
     },
+    times() {
+      const times = { ...accumulatedMs }
+      if (activeQuestionId) times[activeQuestionId] = this.elapsedMs(activeQuestionId)
+      return { times, started: { ...firstStartedAt } }
+    },
+    restore({ times, started }) {
+      this.reset()
+      accumulatedMs = { ...times }
+      firstStartedAt = { ...started }
+    },
     snapshot() {
       flush()
       return { ...accumulatedMs }

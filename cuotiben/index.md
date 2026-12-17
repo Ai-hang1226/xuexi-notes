@@ -11,10 +11,10 @@ const { frontmatter } = useData()
 
 # 行测错题本
 
-错题、不确定、猜题和耗时较长的题统一收录。先用下方筛选定位题目，再看原答、讨论结论和复测状态。
+<ReviewCatalog />
 
 <div class="retest-entry">
-  <div><strong>想直接做一组题？</strong><span>从可判分真题中抽20题，交卷后自动看分数和答案。</span></div>
+  <div><strong>想直接做一组题？</strong><span>用已复盘的行测真题练习 5、10 或 20 题。</span></div>
   <a href="/xuexi-notes/retest/">开始行测复测 →</a>
 </div>
 
@@ -37,7 +37,6 @@ const { frontmatter } = useData()
 </section>
 </details>
 
-<ReviewCatalog />
 
 ## 专题复习与记录说明
 

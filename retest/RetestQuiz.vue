@@ -7,11 +7,19 @@ import topicPractice from './topic-practice.json'
 import OriginalFigure from '../.vitepress/theme/components/OriginalFigure.vue'
 import RecordBackup from './components/RecordBackup.vue'
 import { getAnswerEvidence, originalRepository } from './question-evidence.js'
+import { practiceView, slowQuestion, roundScore, draftKey, getDraft } from './practice-rules.mjs'
 import { createQuestionClock } from './question-clock.js'
 import { countCleanCorrectStreak } from './review-priority-logic.mjs'
 import { saveStudyAttempt, syncCurrentDeviceInBackground } from './sync/study-records.js'
 
 const questionCount = 20
+const size = ref(questionCount)
+const subject = ref('')
+const repeatOnly = ref(false)
+const draft = ref(null)
+const session = ref('')
+let lastSave = 0
+const subjects = computed(() => [...new Set(availableRealQuestions.value.map(q => categories.get(q.reviewUrl) || q.module))].filter(Boolean).sort())
 const storageKey = 'xuexi-notes:retest-prototype:v1'
 const historicalReviewById = new Map()
 const questions = ref([])
@@ -38,8 +46,12 @@ const submittedAt = ref(0)
 const now = ref(Date.now())
 const currentRunScope = ref('mixed')
 const attempts = ref([])
-const mistakeCounts = ref({})
-const questionHistory = ref({})
+const rawMistakes = ref({})
+const rawHistory = ref({})
+const view = computed(() => practiceView(rawHistory.value, rawMistakes.value, attempts.value))
+const mistakeCounts = computed(() => view.value.mistakes)
+const questionHistory = computed(() => view.value.history)
+const categories = new Map()
 const mistakeFilter = ref('')
 const flaggedFilter = ref('')
 const mistakeResult = ref(null)
@@ -61,6 +73,7 @@ async function loadLocalQuestionData() {
       import('./review-priority.json'),
     ]).then(([bankModule, catalogModule, priorityModule]) => {
       const bank = bankModule.default
+      for (const item of catalogModule.default) categories.set(item.url, item.module)
       questions.value = bank.questions
       localQuestionCount.value = bank.imported
       for (const item of priorityModule.default.questions) historicalReviewById.set(item.id, item)
@@ -88,9 +101,10 @@ function browserIsActive() {
 const questionClock = createQuestionClock(browserIsActive)
 
 function plainQuestionText(value = '') {
-  const element = document.createElement('div')
+  // 用惰性模板提取文字，避免浏览器额外请求原始相对路径的图片。
+  const element = document.createElement('template')
   element.innerHTML = String(value)
-  return (element.textContent || '').replace(/\s+/g, ' ').trim()
+  return (element.content.textContent || '').replace(/\s+/g, ' ').trim()
 }
 
 function reviewableArchivedQuestion(question) {
@@ -138,9 +152,8 @@ const activeQuestionCount = computed(() => mode.value === 'mistake-answer'
   : (selectedQuestions.value.length || questionCount))
 const answeredCount = computed(() => Object.keys(answers.value).filter((id) => answers.value[id]).length)
 const unansweredCount = computed(() => Math.max(0, activeQuestionCount.value - answeredCount.value))
-const elapsedSeconds = computed(() => startedAt.value
-  ? Math.max(0, Math.floor(((submittedAt.value || now.value) - startedAt.value) / 1000))
-  : 0)
+const elapsedSeconds = computed(() => Math.floor(selectedQuestions.value.reduce(
+  (total, q) => total + questionClock.elapsedMs(q.id, now.value), 0) / 1000))
 const progress = computed(() => Math.round((answeredCount.value / activeQuestionCount.value) * 100))
 const availableQuestions = computed(() => {
   // 云端历史快照只保存纯文字；已作答的固定题源优先恢复完整题图与材料。
@@ -237,7 +250,8 @@ const results = computed(() => selectedQuestions.value.map((question) => {
   return {
     ...question,
     answer: answers.value[question.id] || '',
-    isCorrect: answers.value[question.id] === question.correct,
+    isCorrect: answers.value[question.id] ? answers.value[question.id] === question.correct : null,
+    isGuess: uncertainAnswers.value[question.id] === 'guess',
     isUncertain: Boolean(uncertainAnswers.value[question.id]),
     durationSeconds: Math.floor(durationMs / 1000),
     isSlow: isSlowQuestion(question, durationMs),
@@ -246,7 +260,7 @@ const results = computed(() => selectedQuestions.value.map((question) => {
 }))
 const correctCount = computed(() => results.value.filter((item) => item.isCorrect).length)
 const evidenceNeedsAttentionCount = computed(() => results.value.filter((item) => item.answerEvidence.key !== 'fenbi').length)
-const reviewFlagCount = computed(() => results.value.filter((item) => !item.isCorrect || item.isUncertain || item.isSlow).length)
+const reviewFlagCount = computed(() => results.value.filter(item => item.answer && (!item.isCorrect || item.isUncertain || item.isSlow)).length)
 const moduleStats = computed(() => {
   const grouped = new Map()
   for (const item of results.value) {
@@ -286,10 +300,7 @@ function isSkillQuestion(question) {
 }
 
 function isSlowQuestion(question, durationMs) {
-  const kind = `${question.module || ''} ${question.type || ''}`
-  if (/图形推理|图形判断/.test(kind)) return durationMs > 90_000
-  if (/类比推理|逻辑判断/.test(kind)) return durationMs > 60_000
-  return false
+  return slowQuestion(question, durationMs, categories.get(question.reviewUrl))
 }
 
 function cleanCorrectStreak(question) {
@@ -324,57 +335,96 @@ function reviewPriorityRank(question) {
   return rank + (cleanCorrectStreak(question) > 0 ? 4 : 0)
 }
 
-function compareReviewPriority(a, b) {
-  const rank = reviewPriorityRank(a) - reviewPriorityRank(b)
-  if (rank) return rank
-  const aLast = questionHistory.value[a.id]?.at(-1)?.finishedAt || historicalReviewById.get(a.id)?.date || ''
-  const bLast = questionHistory.value[b.id]?.at(-1)?.finishedAt || historicalReviewById.get(b.id)?.date || ''
-  return aLast.localeCompare(bLast)
-    || (mistakeCounts.value[b.id] || 0) - (mistakeCounts.value[a.id] || 0)
-}
-
 function questionSeconds(questionId) {
   return Math.floor(questionClock.elapsedMs(questionId, now.value) / 1000)
 }
 
 // 早期记录按每题 5 分记分；题数现在可变，统一按比例折算成百分制。
 function attemptScore(attempt) {
-  const total = Number(attempt?.total) || questionCount
-  return total ? Math.round((attempt.correct / total) * 100) : 0
+  return roundScore(attempt)
 }
 
 async function drawQuestions(scope = 'mixed') {
-  if (scope === 'pending-originals') {
-      const priority = pendingOriginalQuestions.value
-      .filter(isReviewPriority)
-      .sort(compareReviewPriority)
-      .slice(0, questionCount)
-    const chosen = new Set(priority.map((question) => question.id))
-    const rest = shuffle(pendingOriginalQuestions.value.filter((question) => !chosen.has(question.id)))
-    const selected = [...priority, ...rest.slice(0, questionCount - priority.length)]
-    if (selected.length !== questionCount) throw new Error(`待验证原题目前只有 ${selected.length} 道可抽，无法组成20题。`)
-    poolNotice.value = `本轮从 ${pendingOriginalQuestions.value.length} 道待验证记录对应的原题中抽取20道。此模式用于复做原题；答对不会自动清除“独立运用待验证”状态。`
-    return shuffle(selected)
-  }
+  const pool = (scope === 'pending-originals' ? pendingOriginalQuestions.value : availableRealQuestions.value)
+    .filter(q => !subject.value || (categories.get(q.reviewUrl) || q.module) === subject.value)
+    .filter(q => !repeatOnly.value || mistakeCounts.value[q.id] >= 2)
+  if (!pool.length) throw new Error('没有符合筛选条件的已复盘原题，请调整范围。')
+  // 先按复习优先级分层。同一层先取上组没有的题，层内顺序随机。
+  const previous = new Set(draft.value?.ids || selectedQuestions.value.map(q => q.id))
+  const rank = q => isReviewPriority(q) ? reviewPriorityRank(q) : 10
+  const group = shuffle(pool).sort((a, b) => rank(a) - rank(b)
+    || Number(previous.has(a.id)) - Number(previous.has(b.id))).slice(0, size.value)
+  poolNotice.value = (group.length < size.value ? '符合条件的原题只有 ' + group.length + ' 道，已全部选入。' : '')
+    + (scope === 'pending-originals' ? '复做原题不会改变独立运用待验证状态。' : '')
+  return shuffle(group)
+}
 
-  const pool = availableRealQuestions.value
-  if (!pool.length) throw new Error('当前还没有符合复测条件的已复盘原题。')
-  const priority = pool.filter(isReviewPriority).sort(compareReviewPriority).slice(0, questionCount)
-  const chosen = new Set(priority.map((question) => question.id))
-  const rest = shuffle(pool.filter((question) => !chosen.has(question.id)))
-  const complete = [...priority, ...rest.slice(0, questionCount - priority.length)]
-  poolNotice.value = '本轮共 ' + complete.length + ' 道已复盘原题，其中优先复习 ' + priority.length + ' 道。'
-  return shuffle(complete)
+function saveDraft(replaceSession) {
+  if (mode.value !== 'answer') return
+  lastSave = Date.now()
+  draft.value = {
+    session: session.value, ids: selectedQuestions.value.map(q => q.id),
+    index: currentIndex.value, answers: { ...answers.value }, flags: { ...uncertainAnswers.value },
+    clock: questionClock.times(), start: startedAt.value, scope: currentRunScope.value,
+    size: size.value, subject: subject.value, repeat: repeatOnly.value,
+  }
+  try {
+    const current = getDraft()
+    if (current && current.session !== session.value && current.session !== replaceSession) { storageWarning.value = true; return }
+    localStorage.setItem(draftKey, JSON.stringify(draft.value))
+  } catch { storageWarning.value = true }
+}
+
+function pauseQuiz() {
+  questionClock.pause()
+  saveDraft()
+  mode.value = 'intro'
+  scrollToTop()
+}
+
+async function resumeQuiz() {
+  if (!draft.value || loadingQuiz.value) return
+  loadingQuiz.value = true
+  try {
+    await loadLocalQuestionData()
+    const saved = draft.value
+    const group = saved.ids.map(id => practiceById.value.get(id))
+    if (group.some(q => !q)) throw new Error()
+    selectedQuestions.value = group
+    session.value = saved.session
+    currentIndex.value = saved.index
+    answers.value = { ...saved.answers }
+    uncertainAnswers.value = { ...saved.flags }
+    currentRunScope.value = saved.scope
+    size.value = saved.size
+    subject.value = saved.subject
+    repeatOnly.value = saved.repeat
+    startedAt.value = saved.start
+    submittedAt.value = 0
+    now.value = Date.now()
+    confirmSubmit.value = false
+    poolNotice.value = ''
+    questionClock.restore(saved.clock)
+    mode.value = 'answer'
+    questionClock.select(group[saved.index].id)
+    scrollToTop()
+  } catch { poolNotice.value = '暂时无法完整恢复原题，草稿仍保留。请稍后重试。' }
+  finally { loadingQuiz.value = false }
 }
 
 async function startQuiz(scope = 'mixed') {
-  if (loadingQuiz.value) return
+  if (loadingQuiz.value || localRecordsError.value) return
   loadingQuiz.value = true
-  currentRunScope.value = scope
   poolNotice.value = ''
   try {
     await loadLocalQuestionData()
-    selectedQuestions.value = await drawQuestions(scope)
+    const group = await drawQuestions(scope)
+    if (draft.value && !window.confirm('换一组会替换这份未交卷的本机草稿，确认换题？')) return
+    const saved = getDraft()
+    if (saved && saved.session !== draft.value?.session) throw new Error('另一页面有未交卷的草稿，请刷新后继续。')
+    session.value = String(Date.now())
+    selectedQuestions.value = group
+    currentRunScope.value = scope
     answers.value = {}
     uncertainAnswers.value = {}
     currentIndex.value = 0
@@ -384,6 +434,7 @@ async function startQuiz(scope = 'mixed') {
     questionClock.reset()
     mode.value = 'answer'
     questionClock.select(selectedQuestions.value[0]?.id)
+    saveDraft(saved?.session)
     scrollToTop()
   } catch (error) {
     poolNotice.value = `${error.message} 本轮未开始。`
@@ -413,20 +464,24 @@ function startMistakeReview(record, scope = 'mixed') {
 function selectAnswer(label) {
   if (!currentQuestion.value) return
   answers.value[currentQuestion.value.id] = label
+  saveDraft()
 }
 
-function toggleUncertain() {
+function toggleUncertain(flag) {
   const id = currentQuestion.value?.id
   if (!id) return
-  uncertainAnswers.value = { ...uncertainAnswers.value, [id]: !uncertainAnswers.value[id] }
+  uncertainAnswers.value = { ...uncertainAnswers.value, [id]: uncertainAnswers.value[id] === flag ? '' : flag }
+  saveDraft()
 }
 
 function goTo(index) {
   if (index < 0 || index >= selectedQuestions.value.length) return
   if (index === currentIndex.value) return
+  now.value = Date.now()
   questionClock.pause()
   currentIndex.value = index
   questionClock.select(selectedQuestions.value[index]?.id)
+  saveDraft()
   confirmSubmit.value = false
   scrollToTop()
 }
@@ -436,10 +491,12 @@ function requestSubmit() {
 }
 
 function submitQuiz() {
+  if (localRecordsError.value) return
+  if (!answeredCount.value || mode.value !== 'answer') return
   questionClock.pause()
   now.value = Date.now()
   submittedAt.value = Date.now()
-  const nextMistakes = { ...mistakeCounts.value }
+  const nextMistakes = { ...rawMistakes.value }
   const attempt = {
     id: `${submittedAt.value}-${Math.random().toString(36).slice(2, 8)}`,
     startedAt: new Date(startedAt.value).toISOString(),
@@ -452,6 +509,7 @@ function submitQuiz() {
       answer: item.answer,
       correct: item.correct,
       isCorrect: item.isCorrect,
+      isGuess: item.isGuess,
       isUncertain: item.isUncertain,
       durationSeconds: item.durationSeconds,
       isSlow: item.isSlow,
@@ -460,6 +518,7 @@ function submitQuiz() {
   }
 
   for (const item of results.value) {
+    if (!item.answer) continue
     if (!item.isCorrect) nextMistakes[item.id] = (nextMistakes[item.id] || 0) + 1
     recordQuestionAttempt(item, attempt.id, '错题复测', item.durationSeconds)
   }
@@ -468,7 +527,7 @@ function submitQuiz() {
     if (isSkillQuestion(item)) nextArchive[item.id] = item
   }
   attempts.value = [attempt, ...attempts.value]
-  mistakeCounts.value = nextMistakes
+  rawMistakes.value = nextMistakes
   questionArchive.value = nextArchive
   persistLocalRecords()
   saveStudyAttempt({
@@ -477,18 +536,24 @@ function submitQuiz() {
     startedAt: attempt.startedAt,
     finishedAt: attempt.finishedAt,
     durationSeconds: attempt.durationSeconds,
-    score: attemptScore.value,
+    score: roundScore(attempt),
     total: attempt.total,
     payload: { attempt },
   })
   confirmSubmit.value = false
   mode.value = 'result'
+  if (!storageWarning.value) {
+    try {
+      if (getDraft()?.session === session.value) localStorage.removeItem(draftKey)
+      draft.value = null
+    } catch { storageWarning.value = true }
+  }
   scrollToTop()
 }
 
 function submitMistakeReview() {
   const question = currentQuestion.value
-  if (!question || !answers.value[question.id]) return
+  if (localRecordsError.value || !question || !answers.value[question.id]) return
   questionClock.pause()
   now.value = Date.now()
   submittedAt.value = Date.now()
@@ -499,6 +564,7 @@ function submitMistakeReview() {
     ...question,
     answer,
     isCorrect: answer === question.correct,
+    isGuess: uncertainAnswers.value[question.id] === 'guess',
     isUncertain: Boolean(uncertainAnswers.value[question.id]),
     durationSeconds,
     isSlow: isSlowQuestion(question, durationMs),
@@ -508,7 +574,7 @@ function submitMistakeReview() {
   }
   const id = `${submittedAt.value}-${Math.random().toString(36).slice(2, 8)}`
   recordQuestionAttempt(result, id, '单题复测', result.durationSeconds)
-  if (!result.isCorrect) mistakeCounts.value = { ...mistakeCounts.value, [question.id]: (mistakeCounts.value[question.id] || 0) + 1 }
+  if (!result.isCorrect) rawMistakes.value = { ...rawMistakes.value, [question.id]: (rawMistakes.value[question.id] || 0) + 1 }
   if (isSkillQuestion(question)) questionArchive.value = { ...questionArchive.value, [question.id]: question }
   mistakeResult.value = result
   persistLocalRecords()
@@ -541,13 +607,14 @@ function recordQuestionAttempt(item, sessionId, kind, durationSeconds) {
     isCorrect: Boolean(item.isCorrect),
     durationSeconds,
     durationScope: 'question',
+    isGuess: Boolean(item.isGuess),
     isUncertain: Boolean(item.isUncertain),
     isSlow: Boolean(item.isSlow),
     question: snapshotQuestion(item),
   }
-  questionHistory.value = {
-    ...questionHistory.value,
-    [item.id]: [...(questionHistory.value[item.id] || []), record],
+  rawHistory.value = {
+    ...rawHistory.value,
+    [item.id]: [...(rawHistory.value[item.id] || []), record],
   }
 }
 
@@ -556,8 +623,8 @@ function persistLocalRecords() {
     localStorage.setItem(storageKey, JSON.stringify({
       schemaVersion: 3,
       attempts: attempts.value,
-      mistakeCounts: mistakeCounts.value,
-      questionHistory: questionHistory.value,
+      mistakeCounts: rawMistakes.value,
+      questionHistory: rawHistory.value,
       questionArchive: questionArchive.value,
     }))
   } catch {
@@ -570,17 +637,9 @@ function readLocalRecords() {
     localRecordsError.value = false
     const saved = JSON.parse(localStorage.getItem(storageKey) || '{}')
     if (Array.isArray(saved.attempts)) attempts.value = saved.attempts
-    if (saved.mistakeCounts && typeof saved.mistakeCounts === 'object') mistakeCounts.value = saved.mistakeCounts
+    if (saved.mistakeCounts && typeof saved.mistakeCounts === 'object') rawMistakes.value = saved.mistakeCounts
     if (saved.questionHistory && typeof saved.questionHistory === 'object') {
-      questionHistory.value = Object.fromEntries(Object.entries(saved.questionHistory).map(([id, rows]) => [
-        id,
-        Array.isArray(rows) ? rows.map((row) => ({
-          ...row,
-          durationScope: row.durationScope || (['单题复测', '同考点真题'].includes(row.kind) ? 'question' : 'round'),
-          isUncertain: Boolean(row.isUncertain),
-          isSlow: Boolean(row.isSlow),
-        })) : [],
-      ]))
+      rawHistory.value = saved.questionHistory
     } else {
       // Upgrade the earlier prototype's retained session rows without discarding them.
       const migrated = {}
@@ -595,15 +654,15 @@ function readLocalRecords() {
             answer: answer.answer || '',
             correct: answer.correct || '',
             isCorrect: Boolean(answer.isCorrect),
-            durationSeconds: attempt.durationSeconds || 0,
-            durationScope: 'round',
+            durationSeconds: answer.durationSeconds ?? null,
+            durationScope: Number.isFinite(answer.durationSeconds) ? 'question' : 'round',
             isUncertain: Boolean(answer.isUncertain),
             isSlow: Boolean(answer.isSlow),
           })
         }
       }
-      questionHistory.value = migrated
-      if (attempts.value.length) persistLocalRecords()
+      rawHistory.value = migrated
+
     }
     if (saved.questionArchive && typeof saved.questionArchive === 'object') questionArchive.value = saved.questionArchive
   } catch {
@@ -652,6 +711,7 @@ function questionStemForDisplay(question) {
 }
 
 function formatDuration(seconds) {
+  if (!Number.isFinite(seconds)) return '未记录'
   const minutes = Math.floor(seconds / 60)
   const remainder = seconds % 60
   return `${String(minutes).padStart(2, '0')}:${String(remainder).padStart(2, '0')}`
@@ -696,8 +756,10 @@ function questionLabel(number) {
 }
 
 function syncQuestionClock() {
+  if (!['answer', 'mistake-answer'].includes(mode.value)) return
   if (browserIsActive()) questionClock.resume()
   else questionClock.pause()
+  if (!browserIsActive() || Date.now() - lastSave >= 5000) saveDraft()
 }
 
 function syncAccountOnFocus() {
@@ -711,6 +773,11 @@ function syncAccountOnFocus() {
 onMounted(() => {
   readLocalRecords()
   localRecordsRead.value = true
+  if (localRecordsError.value) {
+    poolNotice.value = '不能安全读取本机历史记录，请先恢复备份，暂不覆盖已有数据。'
+    initialSyncPending.value = false
+    return
+  }
   // Do not briefly present an empty history while stored records are still loading.
   initialSyncTimer = window.setTimeout(() => { initialSyncPending.value = false }, 5000)
   void syncCurrentDeviceInBackground().then(readLocalRecords).finally(() => {
@@ -731,13 +798,27 @@ onMounted(() => {
   document.addEventListener('visibilitychange', syncAccountOnFocus)
   const params = new URLSearchParams(window.location.search)
   const scope = params.get('scope') === 'pending-originals' ? 'pending-originals' : 'mixed'
-  if (params.get('start') === '1') {
+  try { draft.value = getDraft() } catch { storageWarning.value = true }
+  window.addEventListener('pagehide', saveDraft)
+  const id = params.get('question')
+  if (id) {
+    void loadLocalQuestionData().then(() => {
+      if (practiceById.value.has(id)) startMistakeReview({ id })
+      else poolNotice.value = '这道题暂时无法自动判分。'
+    }).catch(() => {})
+  } else if (params.get('start') === '1' || params.has('resume')) {
     window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.hash}`)
-    void startQuiz(scope)
+    if (draft.value) void resumeQuiz()
+    else if (params.has('start')) {
+      if ([5, 10, 20].includes(Number(params.get('size')))) size.value = Number(params.get('size'))
+      void startQuiz(scope)
+    }
   }
 })
 
 onBeforeUnmount(() => {
+  saveDraft()
+  window.removeEventListener('pagehide', saveDraft)
   if (timer) window.clearInterval(timer)
   window.clearTimeout(recordSyncTimer)
   window.clearTimeout(initialSyncTimer)
@@ -755,11 +836,21 @@ onBeforeUnmount(() => {
     <template v-if="mode === 'intro'">
       <header class="intro-card">
         <div class="intro-copy">
+          <p v-if="view.duplicates">统计已合并 {{ view.duplicates }} 条同轮重复记录，原始历史已保留。</p>
           <span class="eyebrow">行测复测 · 我的复盘题库</span>
           <h1>行测原题复测</h1>
           <p>只抽你复盘过的原题，优先练错题、猜题、没把握和耗时较长的题。</p>
-          <button class="button button--primary" type="button" :disabled="loadingQuiz" @click="startQuiz('mixed')">{{ loadingQuiz ? '正在组题…' : '开始错题复测' }} <span v-if="!loadingQuiz" aria-hidden="true">→</span></button>
-          <button class="button button--outline pending-scope-button" type="button" :disabled="loadingQuiz || (questionDataLoaded && pendingOriginalQuestions.length < questionCount)" @click="startQuiz('pending-originals')">{{ questionDataLoaded ? `复做待验证原题（${pendingOriginalQuestions.length} 道）` : '读取题库后复做待验证原题' }}</button>
+          <div v-if="draft" class="round-choice">
+            <button type="button" class="button button--primary" :disabled="loadingQuiz" @click="resumeQuiz">继续第 {{ draft.index + 1 }} 题 / 共 {{ draft.ids.length }} 题</button>
+            <small>本机草稿 · 未交卷</small>
+          </div>
+          <div class="round-choice">
+            <select v-model.number="size" aria-label="每轮题数"><option v-for="n in [5,10,20]" :key="n" :value="n">{{ n }} 题</option></select>
+            <select v-model="subject" aria-label="题型"><option value="">全部题型</option><option v-for="name in subjects" :key="name">{{ name }}</option></select>
+            <label><input type="checkbox" v-model="repeatOnly"> 至少错过两次</label>
+          </div>
+          <button class="button button--primary" type="button" :disabled="loadingQuiz" @click="startQuiz('mixed')">{{ loadingQuiz ? '正在组题…' : draft ? '换一组' : '开始错题复测' }} <span v-if="!loadingQuiz" aria-hidden="true">→</span></button>
+          <button class="button button--outline pending-scope-button" type="button" :disabled="loadingQuiz || (questionDataLoaded && !pendingOriginalQuestions.length)" @click="startQuiz('pending-originals')">{{ questionDataLoaded ? `复做待验证原题（${pendingOriginalQuestions.length} 道）` : '读取题库后复做待验证原题' }}</button>
           <small class="pending-scope-note">复做原题用于回忆和检查，不会自动清除“独立运用待验证”状态。</small>
           <small class="preflight-caveat">交卷后可以查看每道题的答案依据。</small>
           <a class="button button--quiet library-entry" :href="withBase('/retest/library/')">查看我的复盘题库 →</a>
@@ -833,7 +924,7 @@ onBeforeUnmount(() => {
             <summary>
               <span class="mistake-date-summary__copy">
                 <strong>{{ mistakeDateLabel(group.date) }}</strong>
-                <small>{{ group.questions.length }} 道错题 · {{ group.attemptCount }} 次错答 / 未答</small>
+                <small>{{ group.questions.length }} 道错题 · {{ group.attemptCount }} 次错答</small>
               </span>
               <span class="mistake-date-chevron" aria-hidden="true">⌄</span>
             </summary>
@@ -889,7 +980,7 @@ onBeforeUnmount(() => {
                 <span v-if="record.markedAttempts.some((item) => item.isSlow)" class="review-flag review-flag--slow">耗时较长</span>
               </div>
               <strong>{{ record.question.title || record.question.source }}</strong>
-              <small>最近一次 {{ record.lastAttempt?.isCorrect ? '答对' : '答错 / 未答' }} · <template v-if="record.lastAttempt?.durationScope === 'round'">旧记录整卷用时 {{ formatDuration(record.lastAttempt?.durationSeconds || 0) }}</template><template v-else>本题用时 {{ formatDuration(record.lastAttempt?.durationSeconds || 0) }}</template></small>
+              <small>最近一次 {{ record.lastAttempt?.isCorrect ? '答对' : '答错' }} · 本题用时 {{ formatDuration(record.lastAttempt?.durationSeconds) }}</small>
             </div>
             <button v-if="practiceById.has(record.question.id)" class="button button--outline mistake-review-button" type="button" @click="startMistakeReview(record.question)">单独再做</button>
           </article>
@@ -909,7 +1000,9 @@ onBeforeUnmount(() => {
     <template v-else-if="(mode === 'answer' || mode === 'mistake-answer') && currentQuestion">
       <header class="quiz-topbar">
         <div><span class="eyebrow">{{ mode === 'mistake-answer' ? '行测单题复测' : '行测错题复测' }} · 共 {{ activeQuestionCount }} 题</span><h1>{{ currentQuestion.module }} · 第 {{ currentIndex + 1 }} 题</h1></div>
+        <button v-if="mode === 'answer'" type="button" class="button button--quiet" @click="pauseQuiz">暂停并保存</button>
       </header>
+      <p v-if="storageWarning" role="alert">未能保存到本机，请检查存储空间或其他页面中的草稿。</p>
       <p v-if="poolNotice" class="pool-notice" role="status">{{ poolNotice }}</p>
       <div class="progress-track" role="progressbar" :aria-valuenow="answeredCount" :aria-valuemin="0" :aria-valuemax="activeQuestionCount">
         <span :style="{ width: `${progress}%` }"></span>
@@ -950,8 +1043,8 @@ onBeforeUnmount(() => {
             >{{ currentQuestion.sourceUrl ? '查看原题来源' : '查看本库记录' }}</a>
           </div>
           <div class="question-review-tools">
-            <button class="uncertainty-button" :class="{ active: uncertainAnswers[currentQuestion.id] }" type="button" :aria-pressed="Boolean(uncertainAnswers[currentQuestion.id])" @click="toggleUncertain">
-              {{ uncertainAnswers[currentQuestion.id] ? '已标记：不确定 / 猜题' : '标记不确定 / 猜题' }}
+            <button v-for="flag in ['guess','unsure']" :key="flag" class="uncertainty-button" :class="{ active: uncertainAnswers[currentQuestion.id] === flag }" type="button" :aria-pressed="uncertainAnswers[currentQuestion.id] === flag" @click="toggleUncertain(flag)">
+              {{ flag === 'guess' ? '猜题' : '不确定' }}
             </button>
             <small>本题用时按当前题目页面可见时间累计。</small>
           </div>
@@ -966,8 +1059,8 @@ onBeforeUnmount(() => {
             <button class="button button--primary" type="button" :disabled="!answers[currentQuestion.id]" @click="submitMistakeReview">提交本题</button>
           </div>
           <div v-if="mode === 'answer' && confirmSubmit" class="submit-confirm" role="alertdialog" aria-label="确认交卷">
-            <div><strong>{{ unansweredCount ? `还有 ${unansweredCount} 题未作答` : `${activeQuestionCount}题已全部作答` }}</strong><p>交卷后会显示答案、得分并记录本轮错题。</p></div>
-            <div><button class="button button--quiet" type="button" @click="confirmSubmit = false">返回检查</button><button class="button button--primary" type="button" @click="submitQuiz">确认交卷</button></div>
+            <div><strong>{{ unansweredCount ? `还有 ${unansweredCount} 题未作答` : `${activeQuestionCount}题已全部作答` }}</strong><p>按整卷计分，未答题单列，不计入错题次数。</p></div>
+            <div><button class="button button--quiet" type="button" @click="confirmSubmit = false">返回检查</button><button class="button button--primary" type="button" :disabled="!answeredCount" @click="submitQuiz">确认交卷</button></div>
           </div>
         </section>
 
@@ -988,7 +1081,7 @@ onBeforeUnmount(() => {
       <header class="result-hero">
         <span class="eyebrow">单题复测已记录 · {{ formatDate(mistakeResult.finishedAt) }}</span>
         <div class="score-line"><strong>{{ mistakeResult.isCorrect ? '答对' : '再看' }}</strong><b>你的答案 {{ answerText(mistakeResult) }} · 参考答案 {{ mistakeResult.correct }}</b></div>
-        <p>本题用时 {{ formatDuration(mistakeResult.durationSeconds) }}<template v-if="mistakeResult.isUncertain"> · 你标记了不确定 / 猜题</template><template v-if="mistakeResult.isSlow"> · 超过该题型复盘阈值</template>。这次结果已追加保存；过去记录仍保留。</p>
+        <p>本题用时 {{ formatDuration(mistakeResult.durationSeconds) }}<template v-if="mistakeResult.isUncertain"> · {{ mistakeResult.isGuess ? '猜题' : '不确定' }}</template><template v-if="mistakeResult.isSlow"> · 超过该题型复盘阈值</template>。这次结果已追加保存；过去记录仍保留。</p>
         <div class="result-actions">
           <button class="button button--primary" type="button" @click="startMistakeReview(mistakeResult)">再复测一次 →</button>
           <button class="button button--quiet" type="button" @click="mode = 'intro'">回到错题复测库</button>
@@ -1020,7 +1113,7 @@ onBeforeUnmount(() => {
           <div class="section-title"><div><span class="eyebrow">本题档案</span><h2>历次作答</h2></div><span>{{ (questionHistory[mistakeResult.id] || []).length }} 次</span></div>
           <div class="history-list">
             <div v-for="(item, index) in [...(questionHistory[mistakeResult.id] || [])].reverse()" :key="item.sessionId + '-' + index" class="history-row question-history-row">
-              <span>{{ formatDate(item.finishedAt) }} · {{ item.kind }}</span><strong>你的答案 {{ item.answer || '未作答' }}</strong><span>参考 {{ item.correct }}</span><span>{{ item.durationScope === 'round' ? '整卷' : '本题' }} {{ formatDuration(item.durationSeconds || 0) }}</span><span :class="item.isCorrect ? 'status-good' : 'status-bad'">{{ item.isCorrect ? '答对' : '答错' }}<template v-if="item.isUncertain"> · 不确定</template><template v-if="item.isSlow"> · 慢题</template></span>
+              <span>{{ formatDate(item.finishedAt) }} · {{ item.kind }}</span><strong>你的答案 {{ item.answer || '未作答' }}</strong><span>参考 {{ item.correct }}</span><span>本题 {{ formatDuration(item.durationSeconds) }}</span><span :class="item.isCorrect ? 'status-good' : 'status-bad'">{{ item.isCorrect ? '答对' : '答错' }}<template v-if="item.isGuess"> · 猜题</template><template v-else-if="item.isUncertain"> · 不确定</template><template v-if="item.isSlow"> · 慢题</template></span>
             </div>
           </div>
         </section>
@@ -1032,6 +1125,7 @@ onBeforeUnmount(() => {
       <header class="result-hero">
         <span class="eyebrow">本轮复测完成</span>
         <div class="score-line"><strong>{{ activeQuestionCount ? Math.round((correctCount / activeQuestionCount) * 100) : 0 }}</strong><span>/ 100 分</span><i></i><b>答对 {{ correctCount }} / {{ activeQuestionCount }} 题</b></div>
+        <p>完成 {{ answeredCount }}/{{ activeQuestionCount }} 题 · 答错 {{ answeredCount - correctCount }} 题 · 未答 {{ unansweredCount }} 题 · 已答正确率 {{ answeredCount ? Math.round(correctCount * 100 / answeredCount) + '%' : '暂无' }}</p>
         <p v-if="currentRunScope === 'pending-originals'">本轮用时 {{ formatDuration(elapsedSeconds) }}。这是对已收录原题的复做；即使答对，也不会自动清除“独立运用待验证”状态。</p>
         <p v-else>本轮用时 {{ formatDuration(elapsedSeconds) }}。错题、不确定题和超过既定题型阈值的题会进入本机优先复习；正确答案仍需看题目依据，得分不自动等于掌握。</p>
         <p v-if="evidenceNeedsAttentionCount" class="score-evidence-note">本轮 {{ evidenceNeedsAttentionCount }} 道题的答案依据不是“粉笔题库核对”状态；请逐题查看答案标识和来源说明。</p>
@@ -1039,7 +1133,7 @@ onBeforeUnmount(() => {
       </header>
 
       <section class="module-results">
-        <div class="section-title"><div><span class="eyebrow">按行测模块</span><h2>本轮表现</h2></div><span>仅反映这20题</span></div>
+        <div class="section-title"><div><span class="eyebrow">按行测模块</span><h2>本轮表现</h2></div><span>仅反映本轮 {{ activeQuestionCount }} 题</span></div>
         <div class="module-grid">
           <div v-for="item in moduleStats" :key="item.name" class="module-row">
             <div><strong>{{ item.name }}</strong><span>{{ item.correct }}/{{ item.total }}</span></div>
@@ -1052,9 +1146,9 @@ onBeforeUnmount(() => {
         <div class="section-title"><div><span class="eyebrow">逐题核对</span><h2>答案与原题</h2></div><span>{{ reviewFlagCount }} 道带复盘标记</span></div>
         <details v-for="(item, index) in results" :key="item.id" class="result-item" :open="!item.isCorrect || item.isUncertain || item.isSlow">
           <summary>
-            <span class="result-index" :class="item.isCorrect ? 'result-index--correct' : 'result-index--wrong'">{{ index + 1 }}</span>
+            <span class="result-index" :class="!item.answer ? '' : item.isCorrect ? 'result-index--correct' : 'result-index--wrong'">{{ index + 1 }}</span>
             <span class="result-summary-copy"><strong>{{ item.module }} · {{ questionLabel(item.number) }}</strong><small>你的答案：{{ answerText(item) }}　参考答案：{{ item.correct }}　·　本题 {{ formatDuration(item.durationSeconds) }}</small></span>
-            <span class="result-status" :class="item.isCorrect ? 'result-status--correct' : 'result-status--wrong'">{{ !item.answer ? '未作答' : item.isCorrect ? '答对' : '答错' }}<template v-if="item.isUncertain"> · 不确定</template><template v-if="item.isSlow"> · 耗时长</template></span>
+            <span class="result-status" :class="!item.answer ? '' : item.isCorrect ? 'result-status--correct' : 'result-status--wrong'">{{ !item.answer ? '未作答' : item.isCorrect ? '答对' : '答错' }}<template v-if="item.isGuess"> · 猜题</template><template v-else-if="item.isUncertain"> · 不确定</template><template v-if="item.isSlow"> · 耗时长</template></span>
           </summary>
           <div class="result-detail">
             <div v-if="item.materialHtml" class="result-material"><b>{{ item.materialTitle }}</b><div class="material-content" v-html="formatHtml(item.materialHtml)"></div></div>
@@ -1369,4 +1463,8 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .retest-shell *, .retest-shell *::before, .retest-shell *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+.round-choice { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.round-choice select, .round-choice label { min-height: 44px; display: inline-flex; gap: 8px; align-items: center; font-size: var(--text-sm); max-width: 100%; }
+.round-choice select { appearance: auto; padding: 0 12px; color: var(--vp-c-text-1); background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); border-radius: 8px; }
+.question-review-tools { flex-wrap: wrap; }
 </style>

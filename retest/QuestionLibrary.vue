@@ -1,7 +1,9 @@
 <script setup>
-import { computed, onMounted, ref, shallowRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { withBase } from 'vitepress'
 import reviewedQuestions from './reviewed-questions.json'
+import { slowQuestion, practiceView, essayLength, essayLimit } from './practice-rules.mjs'
+import { createQuestionClock } from './question-clock.js'
 import RecordBackup from './components/RecordBackup.vue'
 import { getAnswerEvidenceForCatalog } from './question-evidence.js'
 import { saveStudyAttempt, syncCurrentDeviceInBackground } from './sync/study-records.js'
@@ -27,6 +29,18 @@ const libraryRecords = ref({ drafts: {}, marked: {}, answers: {}, attempts: [] }
 const quizMistakes = ref({})
 const storageWarning = ref(false)
 const selectedAt = ref(0)
+const flag = ref('')
+const categories = new Map()
+const clock = createQuestionClock(() => document.visibilityState === 'visible' && document.hasFocus())
+function updateClock() {
+  if (selected.value && !submitted.value && document.visibilityState === 'visible' && document.hasFocus()) clock.resume()
+  else clock.pause()
+}
+onBeforeUnmount(() => {
+  document.removeEventListener('visibilitychange', updateClock)
+  window.removeEventListener('focus', updateClock)
+  window.removeEventListener('blur', updateClock)
+})
 let cataloguePromise = null
 
 async function loadCatalogue() {
@@ -39,6 +53,7 @@ async function loadCatalogue() {
     ]).then(([catalogueModule, bankModule, reviewModule, priorityModule]) => {
       const bank = bankModule.default
       for (const item of reviewModule.default) {
+        categories.set(item.url, item.module)
         if (/独立运用待验证/.test(item.note || '') && item.url) pendingReviewUrls.add(item.url)
       }
       for (const question of bank.questions) {
@@ -63,7 +78,10 @@ async function loadCatalogue() {
       if (needsSave) {
         try {
           const quizSaved = JSON.parse(localStorage.getItem(quizStorageKey) || '{}')
-          quizSaved.mistakeCounts = quizMistakes.value
+          quizSaved.mistakeCounts ||= {}
+          for (const [id, count] of Object.entries(quizMistakes.value)) {
+            if (count && !quizSaved.mistakeCounts[id]) quizSaved.mistakeCounts[id] = count
+          }
           localStorage.setItem(quizStorageKey, JSON.stringify(quizSaved))
         } catch {
           storageWarning.value = true
@@ -157,9 +175,13 @@ function openQuestion(item) {
   draft.value = savedId === undefined ? '' : drafts[savedId]
   submitted.value = false
   selectedAt.value = Date.now()
+  flag.value = ''
+  clock.reset()
+  clock.select(item.id)
   if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 function closeQuestion() {
+  clock.reset()
   selected.value = null
   submitted.value = false
   selectedAt.value = 0
@@ -178,9 +200,10 @@ function saveDraft() {
   saveLibrary()
 }
 function questionText(value = '') {
-  const element = document.createElement('div')
+  // 用惰性模板提取文字，避免浏览器额外请求原始相对路径的图片。
+  const element = document.createElement('template')
   element.innerHTML = String(value)
-  return (element.textContent || '').replace(/\s+/g, ' ').trim()
+  return (element.content.textContent || '').replace(/\s+/g, ' ').trim()
 }
 function addQuizAttempt(id, attempt, archiveQuestion) {
   if (!id || !attempt.isScored) return
@@ -202,8 +225,9 @@ function addQuizAttempt(id, attempt, archiveQuestion) {
         isCorrect: Boolean(attempt.isCorrect),
         durationSeconds: attempt.durationSeconds,
         durationScope: 'question',
-        isUncertain: false,
-        isSlow: false,
+        isGuess: attempt.isGuess,
+        isUncertain: attempt.isUncertain,
+        isSlow: attempt.isSlow,
       }].sort((a, b) => (a.finishedAt || '').localeCompare(b.finishedAt || ''))
     }
     if (!attempt.isCorrect) {
@@ -212,7 +236,7 @@ function addQuizAttempt(id, attempt, archiveQuestion) {
     }
     if (!saved.questionArchive[id] && archiveQuestion) saved.questionArchive[id] = archiveQuestion
     localStorage.setItem(quizStorageKey, JSON.stringify(saved))
-    quizMistakes.value = { ...saved.mistakeCounts }
+    quizMistakes.value = practiceView(saved.questionHistory, saved.mistakeCounts, saved.attempts).mistakes
   } catch {
     storageWarning.value = true
   }
@@ -222,6 +246,8 @@ function submitQuestion() {
   if (isEssay.value && !draft.value.trim()) return
   if (isEssay.value) saveDraft()
   if (canChoose.value && !picked.value) return
+  clock.pause()
+  const ms = clock.elapsedMs(selected.value.id)
   const submittedAt = Date.now()
   const answerValue = isEssay.value ? draft.value.trim() : picked.value
   const archiveQuestion = selected.value.quizId ? {
@@ -255,7 +281,10 @@ function submitQuestion() {
     quizId: selected.value.quizId || '',
     startedAt: selectedAt.value ? new Date(selectedAt.value).toISOString() : '',
     submittedAt: new Date(submittedAt).toISOString(),
-    durationSeconds: selectedAt.value ? Math.max(0, Math.floor((submittedAt - selectedAt.value) / 1000)) : null,
+    durationSeconds: Math.floor(ms / 1000),
+    isGuess: flag.value === 'guess',
+    isUncertain: Boolean(flag.value),
+    isSlow: isScored.value && slowQuestion(current.value, ms, categories.get(question.reviewUrl)),
     answer: answerValue,
     correct: isScored.value ? current.value.correct : '',
     isScored: isScored.value,
@@ -295,7 +324,7 @@ function toggleMarked(item) {
       if (removing) delete saved.mistakeCounts[item.quizId]
       else saved.mistakeCounts[item.quizId] = Math.max(1, Number(saved.mistakeCounts[item.quizId]) || 0)
       localStorage.setItem(quizStorageKey, JSON.stringify(saved))
-      quizMistakes.value = { ...saved.mistakeCounts }
+      quizMistakes.value = practiceView(saved.questionHistory, saved.mistakeCounts, saved.attempts).mistakes
     } catch {
       storageWarning.value = true
     }
@@ -333,6 +362,9 @@ function labelFor(status) {
 }
 
 onMounted(() => {
+  document.addEventListener('visibilitychange', updateClock)
+  window.addEventListener('focus', updateClock)
+  window.addEventListener('blur', updateClock)
   try {
     const saved = JSON.parse(localStorage.getItem(libraryStorageKey) || '{}')
     libraryRecords.value = {
@@ -342,7 +374,7 @@ onMounted(() => {
       attempts: Array.isArray(saved.attempts) ? saved.attempts : [],
     }
     const quizSaved = JSON.parse(localStorage.getItem(quizStorageKey) || '{}')
-    quizMistakes.value = quizSaved.mistakeCounts && typeof quizSaved.mistakeCounts === 'object' ? quizSaved.mistakeCounts : {}
+    quizMistakes.value = practiceView(quizSaved.questionHistory, quizSaved.mistakeCounts, quizSaved.attempts).mistakes
   } catch {
     storageWarning.value = true
   }
@@ -360,7 +392,7 @@ onMounted(() => {
       attempts: Array.isArray(saved.attempts) ? saved.attempts : libraryRecords.value.attempts,
     }
     const quizSaved = JSON.parse(localStorage.getItem(quizStorageKey) || '{}')
-    quizMistakes.value = quizSaved.mistakeCounts && typeof quizSaved.mistakeCounts === 'object' ? quizSaved.mistakeCounts : quizMistakes.value
+    quizMistakes.value = practiceView(quizSaved.questionHistory, quizSaved.mistakeCounts, quizSaved.attempts).mistakes
   })
 })
 </script>
@@ -370,20 +402,11 @@ onMounted(() => {
     <template v-if="!selected">
       <header class="library-header">
         <div>
-          <a class="back-link" :href="withBase('/retest/')">← 返回 20 题复测</a>
           <h1>我的复盘题库</h1>
           <p>只收录你复盘过的题。可按题干、知识点或年份查找。</p>
         </div>
         <a class="primary-action" :href="withBase('/retest/')">行测复测 →</a>
       </header>
-
-      <div class="library-summary">
-        <span><strong>{{ catalogue.entries.length }}</strong> 条题目记录</span>
-        <span><strong>{{ importedQuestionCount || '…' }}</strong> 道可自动判分</span>
-        <span><strong>{{ markedCount }}</strong> 条本机待复习</span>
-      </div>
-      <RecordBackup />
-      <p class="scope-note">同题多次复盘只列一次。待核对的题可以查看复盘，暂不参与作答和判分。</p>
 
       <section class="search-panel" aria-label="筛选题目">
         <label class="search-label" for="question-search">搜索题目</label>
@@ -393,6 +416,16 @@ onMounted(() => {
         </div>
         <p class="result-count">找到 {{ filtered.length }} 条<span v-if="query">与“{{ query }}”相关的记录</span></p>
       </section>
+      <details class="library-help">
+        <summary>题库统计、说明和记录备份</summary>
+      <div class="library-summary">
+        <span><strong>{{ catalogue.entries.length }}</strong> 条题目记录</span>
+        <span><strong>{{ importedQuestionCount || '…' }}</strong> 道可自动判分</span>
+        <span><strong>{{ markedCount }}</strong> 条本机待复习</span>
+      </div>
+      <RecordBackup />
+      <p class="scope-note">同题多次复盘只列一次。待核对的题可以查看复盘，暂不参与作答和判分。</p>
+      </details>
 
       <p v-if="loadingCatalogue" class="catalog-loading" role="status">正在载入复盘题目…</p>
       <p v-else-if="catalogueError" class="catalog-loading catalog-loading--error" role="alert">{{ catalogueError }}</p>
@@ -437,9 +470,12 @@ onMounted(() => {
           </label>
         </fieldset>
 
+        <div v-if="canChoose" class="reader-actions">
+          <button v-for="key in ['guess','unsure']" :key="key" class="secondary-button" type="button" :disabled="submitted" :aria-pressed="flag === key" @click="flag = flag === key ? '' : key">{{ key === 'guess' ? '猜题' : '不确定' }}</button>
+        </div>
         <label v-if="isEssay" class="draft-label" for="essay-answer">我的作答 <span>草稿保存在当前浏览器</span></label>
         <textarea v-if="isEssay" id="essay-answer" v-model="draft" rows="9" placeholder="在这里写下你的答案……" @input="saveDraft"></textarea>
-        <p v-if="isEssay" class="draft-count">已写 {{ draft.replace(/\s/g, '').length }} 字符</p>
+        <p v-if="isEssay" class="draft-count">已写 {{ essayLength(draft) }} 字<template v-if="essayLimit(current.stemHtml)"> / 限 {{ essayLimit(current.stemHtml) }} 字{{ essayLength(draft) > essayLimit(current.stemHtml) ? ' · 已超出' : '' }}</template>（不计空白）</p>
 
         <div class="reader-actions">
           <button v-if="canChoose || isEssay" class="primary-button" type="button" :disabled="submitted || (canChoose && !picked) || (isEssay && !draft.trim())" @click="submitQuestion">{{ isEssay ? '完成作答，查看参考入口' : '提交作答' }}</button>
@@ -541,4 +577,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .dark .card-meta .evidence-chip--fenbi, .dark .answer-evidence--fenbi { color: #9fe1bd; background: #163d2d; }
 .dark .card-meta .evidence-chip--disputed, .dark .card-meta .evidence-chip--upstream, .dark .card-meta .evidence-chip--unknown, .dark .card-meta .evidence-chip--personal, .dark .card-meta .pending-chip { color: #f4ce83; background: #3b301a; }
 .dark .answer-evidence--disputed, .dark .answer-evidence--upstream, .dark .answer-evidence--unknown, .dark .answer-evidence--personal { border-left-color: var(--vp-c-divider); }
+.library-help summary { min-height: 44px; padding: 12px 0; font-size: var(--text-sm); color: var(--vp-c-brand-1); cursor: pointer; }
+.reader-actions [aria-pressed=true] { background: var(--vp-c-brand-soft); border-color: var(--vp-c-brand-1); }
+@media(max-width: 660px) {
+  .library-header { gap: 8px; padding-bottom: 12px; }
+  .library-header p { font-size: var(--text-sm); }
+  .library-header h1 { margin: 0 0 4px; }
+  .search-panel { margin: 12px 0 0; padding: 12px; }
+  .filter-list { gap: 4px; margin-top: 8px; }
+  .filter-list button { padding-inline: 8px; font-size: var(--text-xs); }
+}
 </style>

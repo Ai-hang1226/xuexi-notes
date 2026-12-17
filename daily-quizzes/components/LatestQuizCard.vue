@@ -21,8 +21,9 @@ const base = (path) => withBase(path)
       </template>
     </div>
     <div class="latest-card__actions">
-      <a v-if="latest?.testUrl" class="latest-card__primary" :href="base(latest.testUrl)">回看最近试卷</a>
-      <a class="latest-card__secondary" :href="base('/daily-quizzes/')">查看全部测验记录</a>
+      <a v-if="latest?.testUrl" class="latest-card__primary" :href="base(latest.testUrl)">{{ latest.status.startsWith('待作答') ? '打开试卷' : '回看试卷' }}</a>
+      <a v-if="latest?.reviewUrl && !latest.status.startsWith('待作答')" class="latest-card__secondary" :href="base(latest.reviewUrl)">回看复盘</a>
+      <a class="latest-card__secondary" :href="base('/daily-quizzes/#quiz-records-heading')">查看全部测验记录</a>
     </div>
   </section>
 </template>

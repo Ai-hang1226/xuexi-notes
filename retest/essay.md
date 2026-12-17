@@ -13,4 +13,12 @@ sidebar: false
 import EssayRetest from './EssayRetest.vue'
 </script>
 
+<div class="practice-search-intro">
+
+## 重写申论
+
+对照原材料重写申论答案，保存草稿或查看上次提交。
+
+</div>
+
 <EssayRetest />
